@@ -1,0 +1,34 @@
+Create a complete, responsive, single-page HTML/JS web application (ready to be packaged into an Android APK) in Bengali for an **"SSC Coaching Management, Routine, Subject-Locked Marks Entry & AI Question Generator App (এসএসসি কোচিং ম্যানেজমেন্ট, রুটিন, নাম্বার এন্ট্রি ও স্বয়ংক্রিয় প্রশ্নপত্র তৈরি)"**.
+
+### 1. Dual Dashboard Architecture (দুইটি ড্যাশবোর্ড ব্যবস্থা):
+Create two distinct role-based dashboards with a clean login/role-switcher screen:
+- **Dashboard 1: Admin / Director Dashboard (পরিচালক / অ্যাডমিন ড্যাশবোর্ড)**
+  - Manage SSC Coaching Class Routine (10:00 AM to 2:00 PM; First 3 periods = 45 mins each, Next periods = 40 mins each).
+  - Register Teachers with their **Name, PIN/Password, and Assigned Subject(s)** (e.g., `মোঃ রাশেদুল ইসলাম — ইংরেজি`, `নুরুজ্জামান হোসেন — গণিত`, `আফরোজা সুলতানা — ইসলাম ধর্ম`).
+  - Manage Student List (Roll, Name, Batch/Group) and view consolidated Marksheets/Tabulation Sheets across all subjects.
+- **Dashboard 2: Teacher Dashboard (শিক্ষক ড্যাশবোর্ড — সাবজেক্ট লকড)**
+  - **Strict Subject-Level Access Control (নিরাপত্তা ও সীমাবদ্ধতা):**
+    - A teacher logs in by selecting their **Name & Assigned Subject** and entering their **PIN/Password**.
+    - Once logged in, the teacher can **ONLY enter, view, and edit marks for their OWN assigned subject(s)**.
+    - **Strict Isolation:** Teachers **CANNOT view, enter, or edit marks** of any other teacher's subject (other subjects must be completely hidden or locked from their interface).
+    - Include auto-calculation of Total Marks, Grade (A+, A, A-, B, C, D, F), and GPA, plus print/export of their own subject mark sheet.
+
+### 2. SSC Coaching Routine Module (রুটিন মডিউল):
+- **Time Schedule:** Starts at **10:00 AM (সকাল ১০:০০)** and ends at **2:00 PM (দুপুর ২:০০)**.
+- **Period Durations:**
+  - Periods 1, 2, 3: **45 minutes each** (`১০:০০–১০:৪৫`, `১০:৪৫–১১:৩০`, `১১:৩০–১২:১৫`).
+  - Remaining periods: **40 minutes each** (`১২:১৫–১২:৫৫`, `১২:৫৫–০১:৩৫`, `০১:৩৫–০২:০০/০২:১৫` with toggleable break).
+- **Subject + Teacher Display:** Selecting a Teacher automatically binds and displays both **Subject Name (Bold) + Teacher Name** in each routine cell.
+
+### 3. AI-Powered Automatic Question Paper Generator (AI-এর মাধ্যমে স্বয়ংক্রিয় প্রশ্ন তৈরি):
+- Integrate an **AI Question Generator** tab (supporting Gemini API key input or built-in prompt/topic generator) where teachers/admin can select **Class (SSC), Subject, Chapter/Topic, Question Type (সৃজনশীল / MCQ / সংক্ষিপ্ত প্রশ্ন), and Number of Questions**.
+- **Multi-Column Printable Layout Selector (২, ৩ ও ৪ কলামের ব্যবস্থা):**
+  - Provide a one-click layout switcher allowing the user to format the generated question paper into **2 Columns (দুই কলাম)**, **3 Columns (তিন কলাম)**, or **4 Columns (চার কলাম — e.g., 4-column landscape cut-sheet layout for saving paper)** separated by clean vertical borders (`1px solid #000`).
+  - Include standard school/coaching exam header (`প্রতিষ্ঠানের নাম`, `পরীক্ষার নাম`, `বিষয়`, `সময়`, `পূর্ণমান`, `শিক্ষার্থীর নাম ও রোল`) and direct **A4 Print / PDF / Word (.doc)** export buttons.
+
+### 4. Mandatory Footer Credit on BOTH Dashboards (উভয় ড্যাশবোর্ডের নিচে প্রস্তুতকারীর নাম):
+- At the very bottom of **BOTH Dashboard 1 (Admin Dashboard) and Dashboard 2 (Teacher Dashboard)**, display a prominent, permanently visible footer badge/credit bar showing the App Developer's Name (e.g., **"অ্যাপস প্রস্তুতকারক: [আপনার নাম / প্রতিষ্ঠানের নাম]"** — provide an easy editable setting in Admin panel so the developer's name appears clearly at the bottom of both dashboards).
+
+### 5. Technical & APK Readiness:
+- Use `Hind Siliguri` / `Noto Sans Bengali` Google Fonts for crisp Bengali rendering.
+- Persist all routines, teachers, students, marks, and generated questions in `localStorage` with JSON Backup/Restore so it runs seamlessly offline inside an Android APK wrapper.

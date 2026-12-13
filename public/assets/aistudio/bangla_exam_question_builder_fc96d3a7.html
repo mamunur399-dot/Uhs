@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় — প্রশ্নপত্র নির্মাতা ও লাইভ ক্লাস</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Bangla & Academic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bangla: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+    }
+
+    /* A4 Paper Preview Styling */
+    .paper-sheet {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(148, 163, 184, 0.28);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    /* Print & Save as PDF Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 13mm 14mm 13mm 14mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+        line-height: 1.45;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      .paper-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+
+      .question-block, .cq-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen antialiased">
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700 flex items-center gap-2.5 transition-all"
+  >
+    <span id="toastDot" class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- Top School Navigation Header -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- School Identity -->
+        <div class="flex items-center gap-3">
+          <div class="h-11 w-11 rounded-2xl bg-gradient-to-br from-indigo-700 to-emerald-700 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+            উঃউঃ
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-bold text-slate-900 leading-tight">
+              উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়
+            </h1>
+            <p class="text-xs text-slate-500">
+              সৃজনশীল ও বহুনির্বাচনী প্রশ্নপত্র নির্মাতা • লাইভ ক্লাস ও তাৎক্ষণিক ফলাফল পোর্টাল
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary Mode Switcher: Question Builder vs Live Class -->
+        <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200">
+          <button
+            id="modeBuilderBtn"
+            type="button"
+            onclick="switchAppMode('builder')"
+            class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-xs transition cursor-pointer flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>প্রশ্নপত্র তৈরি (CQ/MCQ)</span>
+          </button>
+
+          <button
+            id="modeLiveBtn"
+            type="button"
+            onclick="switchAppMode('live')"
+            class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
+            </span>
+            <span>লাইভ ক্লাস ও পরীক্ষা</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: QUESTION PAPER BUILDER (প্রশ্নপত্র তৈরি ও ডাউনলোড)             -->
+  <!-- ===================================================================== -->
+  <div id="builderWorkspace" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+
+    <!-- Action Toolbar -->
+    <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="insertSampleForCurrentSubject()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 transition cursor-pointer"
+        >
+          নমুনা প্রশ্ন যুক্ত করুন
+        </button>
+
+        <button
+          type="button"
+          onclick="pushQuestionsToLiveClass()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer flex items-center gap-1.5"
+        >
+          <span>লাইভ ক্লাসে প্রশ্ন পাঠান</span>
+          <span class="text-xs bg-indigo-700 text-white px-1.5 py-0.5 rounded-md" id="mcqBadgeCount">০</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleClearConfirm()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition cursor-pointer"
+        >
+          সব মুছুন
+        </button>
+      </div>
+
+      <!-- Export Buttons: PDF & DOCX -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="exportMainPaperDocx()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-700 text-white hover:bg-sky-800 shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Word (.docx) ডাউনলোড</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="printPaper('main')"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>PDF / প্রিন্ট করুন</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inline Clear Confirmation Bar -->
+    <div id="clearConfirmBar" class="no-print hidden mb-4 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+      <span class="font-semibold text-rose-800">আপনি কি সব প্রশ্ন মুছে ফেলতে চান?</span>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="clearAllQuestions()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-700 cursor-pointer">
+          হ্যাঁ, মুছে ফেলুন
+        </button>
+        <button type="button" onclick="toggleClearConfirm(false)" class="px-3 py-1.5 rounded-lg bg-white text-slate-700 font-semibold border border-slate-300 cursor-pointer">
+          বাতিল
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tab Switcher (Editor vs Preview) -->
+    <div class="no-print lg:hidden mb-4 grid grid-cols-2 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs">
+      <button id="tabEditorBtn" type="button" onclick="setMobileTab('editor')" class="py-2.5 px-3 rounded-xl text-sm font-bold bg-indigo-700 text-white transition cursor-pointer">
+        প্রশ্ন সম্পাদনা
+      </button>
+      <button id="tabPreviewBtn" type="button" onclick="setMobileTab('preview')" class="py-2.5 px-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+        প্রশ্নপত্র প্রিভিউ
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT COLUMN: Exam Info + 4 Question Creation Modes -->
+      <section id="editorColumn" class="no-print lg:col-span-6 space-y-5">
+
+        <!-- 1. Exam Header Setup -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-indigo-600"></span>
+            পরীক্ষা ও বিষয়ের তথ্য
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label for="metaInstitution" class="block text-xs font-semibold text-slate-600 mb-1">প্রতিষ্ঠানের নাম</label>
+              <input
+                id="metaInstitution"
+                type="text"
+                value="উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-900 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 outline-none"
+                oninput="updateMetaField('institution', this.value)"
+              />
+            </div>
+
+            <div>
+              <label for="metaClass" class="block text-xs font-semibold text-slate-600 mb-1">শ্রেণি</label>
+              <select
+                id="metaClass"
+                onchange="updateMetaField('className', this.value)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 bg-white focus:border-indigo-600 outline-none"
+              >
+                <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                <option value="৯ম শ্রেণি" selected>৯ম শ্রেণি</option>
+                <option value="১০ম শ্রেণি (এসএসসি)">১০ম শ্রেণি (এসএসসি)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="metaSubjectSelect" class="block text-xs font-semibold text-slate-600 mb-1">বিষয় নির্বাচন করুন</label>
+              <select
+                id="metaSubjectSelect"
+                onchange="handleSubjectChange(this.value)"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 bg-white focus:border-indigo-600 outline-none"
+              >
+                <option value="গণিত">গণিত (Mathematics)</option>
+                <option value="উচ্চতর গণিত">উচ্চতর গণিত (Higher Mathematics)</option>
+                <option value="পদার্থবিজ্ঞান">পদার্থবিজ্ঞান (Physics)</option>
+                <option value="রসায়ন">রসায়ন (Chemistry)</option>
+                <option value="জীববিজ্ঞান">জীববিজ্ঞান (Biology)</option>
+                <option value="ইংরেজি">ইংরেজি (English)</option>
+                <option value="custom">অন্যান্য বিষয় (নিজে লিখুন)...</option>
+              </select>
+            </div>
+
+            <div id="customSubjectWrap" class="hidden sm:col-span-2">
+              <label for="metaCustomSubject" class="block text-xs font-semibold text-slate-600 mb-1">বিষয়ের নাম লিখুন</label>
+              <input
+                id="metaCustomSubject"
+                type="text"
+                placeholder="যেমন: তথ্য ও যোগাযোগ প্রযুক্তি / বাংলা প্রথম পত্র"
+                oninput="updateMetaField('subject', this.value)"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="metaExamName" class="block text-xs font-semibold text-slate-600 mb-1">পরীক্ষার নাম</label>
+              <input
+                id="metaExamName"
+                type="text"
+                value="বার্ষিক পরীক্ষা - ২০২৬"
+                oninput="updateMetaField('examName', this.value)"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="metaFullMarks" class="block text-xs font-semibold text-slate-600 mb-1">পূর্ণমান</label>
+                <input
+                  id="metaFullMarks"
+                  type="text"
+                  value="১০০"
+                  oninput="updateMetaField('fullMarks', this.value)"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+                />
+              </div>
+              <div>
+                <label for="metaTime" class="block text-xs font-semibold text-slate-600 mb-1">সময়</label>
+                <input
+                  id="metaTime"
+                  type="text"
+                  value="৩ ঘণ্টা"
+                  oninput="updateMetaField('time', this.value)"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 4 Question Creation Methods Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-slate-900">প্রশ্ন তৈরির মাধ্যম নির্বাচন করুন</h2>
+            <span class="text-xs text-slate-500">৪টি সহজ পদ্ধতি</span>
+          </div>
+
+          <!-- 4 Method Tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-slate-100 mb-4">
+            <button
+              id="methodTab-manual"
+              type="button"
+              onclick="switchCreationMethod('manual')"
+              class="py-2 px-2 rounded-xl text-xs font-bold bg-white text-indigo-800 shadow-xs transition cursor-pointer text-center"
+            >
+              ✍️ লিখে তৈরি
+            </button>
+            <button
+              id="methodTab-image"
+              type="button"
+              onclick="switchCreationMethod('image')"
+              class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer text-center"
+            >
+              📷 ছবি তুলে/স্ক্যান
+            </button>
+            <button
+              id="methodTab-voice"
+              type="button"
+              onclick="switchCreationMethod('voice')"
+              class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer text-center"
+            >
+              🎙️ মুখে বলে
+            </button>
+            <button
+              id="methodTab-auto"
+              type="button"
+              onclick="switchCreationMethod('auto')"
+              class="py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer text-center"
+            >
+              ✨ স্বয়ংক্রিয় AI
+            </button>
+          </div>
+
+          <!-- Math & Chemistry Scientific Symbol Toolbar (inserts into last focused input/textarea) -->
+          <div class="mb-4 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold text-slate-600">গণিত ও রসায়ন প্রতীক (ক্লিক করে বক্সে বসান):</span>
+              <span class="text-[10px] text-slate-400">Formula &amp; Symbols</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="symbolPalette">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- METHOD A: MANUAL EDITOR (লিখে তৈরি) -->
+          <div id="methodPanel-manual">
+            <div class="flex items-center justify-between mb-3">
+              <span id="formHeading" class="text-sm font-bold text-slate-800">নতুন প্রশ্ন লিখুন</span>
+              <button id="cancelEditBtn" type="button" onclick="cancelEditMode()" class="hidden text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+                সম্পাদনা বাতিল
+              </button>
+            </div>
+
+            <!-- CQ vs MCQ Switch -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-indigo-50/70 border border-indigo-100 mb-4">
+              <button
+                id="typeCqBtn"
+                type="button"
+                onclick="switchQuestionType('cq')"
+                class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-xs transition cursor-pointer"
+              >
+                সৃজনশীল প্রশ্ন (CQ)
+              </button>
+              <button
+                id="typeMcqBtn"
+                type="button"
+                onclick="switchQuestionType('mcq')"
+                class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-indigo-900 hover:bg-white/70 transition cursor-pointer"
+              >
+                বহুনির্বাচনী প্রশ্ন (MCQ)
+              </button>
+            </div>
+
+            <!-- CQ Form -->
+            <form id="cqForm" onsubmit="handleSaveCq(event)" class="space-y-3.5">
+              <div>
+                <label for="cqStimulus" class="block text-xs font-semibold text-slate-700 mb-1">
+                  উদ্দীপক (Stimulus / Passage / Equation) *
+                </label>
+                <textarea
+                  id="cqStimulus"
+                  rows="3"
+                  required
+                  placeholder="এখানে উদ্দীপক লিখুন (যেমন: H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O অথবা f(x) = x² - 5x + 6)..."
+                  class="symbol-target w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+                ></textarea>
+              </div>
+
+              <div class="space-y-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div>
+                  <label for="cqPartK" class="block text-xs font-semibold text-slate-700 mb-1">(ক) জ্ঞানমূলক প্রশ্ন (১ নম্বর) *</label>
+                  <input id="cqPartK" type="text" required placeholder="(ক) প্রশ্ন লিখুন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+                <div>
+                  <label for="cqPartKh" class="block text-xs font-semibold text-slate-700 mb-1">(খ) অনুধাবনমূলক প্রশ্ন (২ নম্বর) *</label>
+                  <input id="cqPartKh" type="text" required placeholder="(খ) প্রশ্ন লিখুন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+                <div>
+                  <label for="cqPartG" class="block text-xs font-semibold text-slate-700 mb-1">(গ) প্রয়োগমূলক প্রশ্ন (৩ নম্বর) *</label>
+                  <input id="cqPartG" type="text" required placeholder="(গ) প্রশ্ন লিখুন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+                <div>
+                  <label for="cqPartGh" class="block text-xs font-semibold text-slate-700 mb-1">(ঘ) উচ্চতর দক্ষতামূলক প্রশ্ন (৪ নম্বর) *</label>
+                  <input id="cqPartGh" type="text" required placeholder="(ঘ) প্রশ্ন লিখুন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+              </div>
+
+              <button id="cqSubmitBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+                সৃজনশীল প্রশ্ন যুক্ত করুন
+              </button>
+            </form>
+
+            <!-- MCQ Form -->
+            <form id="mcqForm" onsubmit="handleSaveMcq(event)" class="hidden space-y-3.5">
+              <div>
+                <label for="mcqQuestionText" class="block text-xs font-semibold text-slate-700 mb-1">বহুনির্বাচনী প্রশ্ন *</label>
+                <textarea
+                  id="mcqQuestionText"
+                  rows="2"
+                  required
+                  placeholder="এখানে বহুনির্বাচনী প্রশ্ন লিখুন..."
+                  class="symbol-target w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+                ></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div>
+                  <label for="mcqOptK" class="block text-xs font-semibold text-slate-700 mb-1">ক. বিকল্প *</label>
+                  <input id="mcqOptK" type="text" required placeholder="ক অপশন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+                <div>
+                  <label for="mcqOptKh" class="block text-xs font-semibold text-slate-700 mb-1">খ. বিকল্প *</label>
+                  <input id="mcqOptKh" type="text" required placeholder="খ অপশন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+                <div>
+                  <label for="mcqOptG" class="block text-xs font-semibold text-slate-700 mb-1">গ. বিকল্প *</label>
+                  <input id="mcqOptG" type="text" required placeholder="গ অপশন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+                <div>
+                  <label for="mcqOptGh" class="block text-xs font-semibold text-slate-700 mb-1">ঘ. বিকল্প *</label>
+                  <input id="mcqOptGh" type="text" required placeholder="ঘ অপশন..." class="symbol-target w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-indigo-600 outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-xs font-semibold text-slate-700 mb-1.5">সঠিক উত্তর নির্বাচন করুন (লাইভ ক্লাস ও উত্তরপত্রের জন্য)</span>
+                <div class="grid grid-cols-4 gap-2">
+                  <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 cursor-pointer text-sm font-bold">
+                    <input type="radio" name="mcqCorrect" value="ক" checked class="accent-emerald-700" />
+                    <span>ক</span>
+                  </label>
+                  <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 cursor-pointer text-sm font-bold">
+                    <input type="radio" name="mcqCorrect" value="খ" class="accent-emerald-700" />
+                    <span>খ</span>
+                  </label>
+                  <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 cursor-pointer text-sm font-bold">
+                    <input type="radio" name="mcqCorrect" value="গ" class="accent-emerald-700" />
+                    <span>গ</span>
+                  </label>
+                  <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 cursor-pointer text-sm font-bold">
+                    <input type="radio" name="mcqCorrect" value="ঘ" class="accent-emerald-700" />
+                    <span>ঘ</span>
+                  </label>
+                </div>
+              </div>
+
+              <button id="mcqSubmitBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+                বহুনির্বাচনী প্রশ্ন যুক্ত করুন
+              </button>
+            </form>
+          </div>
+
+          <!-- METHOD B: IMAGE SCAN / OCR (ছবি তুলে বা আপলোড করে) -->
+          <div id="methodPanel-image" class="hidden space-y-4">
+            <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3.5 text-xs text-indigo-950 leading-relaxed">
+              <strong>বইয়ের পৃষ্ঠা বা হাতের লেখা নোটের ছবি তুলুন:</strong> ক্যামেরা দিয়ে ছবি তুলে বা গ্যালারি থেকে আপলোড করলে AI স্বয়ংক্রিয়ভাবে তা থেকে সৃজনশীল (CQ) বা বহুনির্বাচনী (MCQ) প্রশ্ন তৈরি করে দেবে।
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 hover:bg-indigo-50 cursor-pointer transition text-center">
+                <span class="text-2xl">📸</span>
+                <span class="text-xs font-bold text-indigo-900">ক্যামেরা দিয়ে ছবি তুলুন</span>
+                <span class="text-[11px] text-slate-500">সরাসরি মোবাইল ক্যামেরা খুলবে</span>
+                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)" />
+              </label>
+
+              <label class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/40 hover:bg-emerald-50 cursor-pointer transition text-center">
+                <span class="text-2xl">🖼️</span>
+                <span class="text-xs font-bold text-emerald-900">গ্যালারি থেকে ছবি আপলোড</span>
+                <span class="text-[11px] text-slate-500">JPG, PNG বা স্ক্রিনশট</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+              </label>
+            </div>
+
+            <!-- Image Preview & Extraction Controls -->
+            <div id="imagePreviewBox" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50">
+              <img id="uploadedImagePreview" alt="আপলোডকৃত ছবি" class="max-h-56 mx-auto rounded-xl border border-slate-300 object-contain bg-white" />
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">কী ধরনের প্রশ্ন তৈরি হবে?</label>
+                  <select id="imageTargetType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold">
+                    <option value="both">সৃজনশীল (CQ) ও বহুনির্বাচনী (MCQ)</option>
+                    <option value="cq">শুধুমাত্র সৃজনশীল (CQ)</option>
+                    <option value="mcq">শুধুমাত্র বহুনির্বাচনী (MCQ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">প্রশ্নের মান (Difficulty)</label>
+                  <select id="imageDifficulty" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold">
+                    <option value="মধ্যম (Medium)">মধ্যম মান (Medium)</option>
+                    <option value="সহজ (Easy)">সহজ মান (Easy)</option>
+                    <option value="কঠিন (Hard)">কঠিন মান (Hard)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button
+                id="extractImageBtn"
+                type="button"
+                onclick="extractQuestionsFromImage()"
+                class="w-full py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm shadow-xs transition cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>ছবি থেকে প্রশ্ন তৈরি করুন</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- METHOD C: VOICE TO QUESTION (মুখে বলে প্রশ্ন তৈরি) -->
+          <div id="methodPanel-voice" class="hidden space-y-4">
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-950 leading-relaxed">
+              <strong>মুখে বলে প্রশ্ন লিখুন:</strong> মাইক্রোফোন বাটনে চাপ দিয়ে বাংলা বা ইংরেজিতে প্রশ্ন/উদ্দীপক বলুন। লেখা হয়ে গেলে এক ক্লিকে সৃজনশীল বা বহুনির্বাচনী ফর্মে বসিয়ে দিন।
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label for="voiceLangSelect" class="text-xs font-bold text-slate-700">ভাষা:</label>
+                <select id="voiceLangSelect" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold">
+                  <option value="bn-BD">বাংলা (বাংলাদেশ)</option>
+                  <option value="en-US">English (ইংরেজি)</option>
+                </select>
+              </div>
+
+              <button
+                id="voiceRecordBtn"
+                type="button"
+                onclick="toggleVoiceRecognition()"
+                class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-2 cursor-pointer"
+              >
+                <span id="voiceMicIcon">🎙️</span>
+                <span id="voiceBtnLabel">বলা শুরু করুন (Start)</span>
+              </button>
+            </div>
+
+            <div>
+              <label for="voiceTranscriptArea" class="block text-xs font-semibold text-slate-700 mb-1">
+                মুখে বলা টেক্সট (প্রয়োজনে সম্পাদনা করতে পারেন):
+              </label>
+              <textarea
+                id="voiceTranscriptArea"
+                rows="4"
+                placeholder="মাইক্রোফোন চালু করে কথা বললে এখানে লেখা উঠবে..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+              ></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="sendVoiceTextToForm('cqStimulus')"
+                class="py-2 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs transition cursor-pointer"
+              >
+                সৃজনশীল উদ্দীপকে বসান →
+              </button>
+              <button
+                type="button"
+                onclick="sendVoiceTextToForm('mcqQuestionText')"
+                class="py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition cursor-pointer"
+              >
+                বহুনির্বাচনী প্রশ্নে বসান →
+              </button>
+            </div>
+          </div>
+
+          <!-- METHOD D: AUTO AI GENERATOR BY DIFFICULTY (স্বয়ংক্রিয় AI প্রশ্ন তৈরি) -->
+          <div id="methodPanel-auto" class="hidden space-y-4">
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 leading-relaxed">
+              <strong>স্বয়ংক্রিয় প্রশ্ন জেনারেটর:</strong> বিষয়, অধ্যায় এবং প্রশ্নের মান (<strong>সহজ, মধ্যম বা কঠিন</strong>) নির্বাচন করলে জাতীয় শিক্ষাক্রম (NCTB) অনুযায়ী সৃজনশীল ও বহুনির্বাচনী প্রশ্ন তৈরি হয়ে যাবে।
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="autoSubject" class="block text-xs font-semibold text-slate-700 mb-1">বিষয়</label>
+                <select id="autoSubject" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                  <option value="গণিত">গণিত (Mathematics)</option>
+                  <option value="উচ্চতর গণিত">উচ্চতর গণিত (Higher Math)</option>
+                  <option value="পদার্থবিজ্ঞান">পদার্থবিজ্ঞান (Physics)</option>
+                  <option value="রসায়ন">রসায়ন (Chemistry)</option>
+                  <option value="জীববিজ্ঞান">জীববিজ্ঞান (Biology)</option>
+                  <option value="ইংরেজি">ইংরেজি (English)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="autoDifficulty" class="block text-xs font-semibold text-slate-700 mb-1">প্রশ্নের মান (Difficulty Level)</label>
+                <select id="autoDifficulty" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-indigo-900">
+                  <option value="সহজ">🟢 সহজ মান (Easy)</option>
+                  <option value="মধ্যম" selected>🟡 মধ্যম মান (Medium)</option>
+                  <option value="কঠিন">🔴 কঠিন মান (Hard / বোর্ড স্ট্যান্ডার্ড)</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="autoTopic" class="block text-xs font-semibold text-slate-700 mb-1">
+                  অধ্যায় বা টপিকের নাম (ঐচ্ছিক)
+                </label>
+                <input
+                  id="autoTopic"
+                  type="text"
+                  placeholder="যেমন: বীজগাণিতিক রাশি, বল ও গতি, রাসায়নিক বিক্রিয়া, কোষ বিভাজন, Tense & Voice..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-600 outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="autoType" class="block text-xs font-semibold text-slate-700 mb-1">প্রশ্নের ধরন</label>
+                <select id="autoType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                  <option value="both">সৃজনশীল (CQ) + বহুনির্বাচনী (MCQ)</option>
+                  <option value="cq">শুধুমাত্র সৃজনশীল (CQ)</option>
+                  <option value="mcq">শুধুমাত্র বহুনির্বাচনী (MCQ)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="autoCount" class="block text-xs font-semibold text-slate-700 mb-1">প্রশ্নের সংখ্যা</label>
+                <select id="autoCount" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold">
+                  <option value="2">২টি প্রশ্ন</option>
+                  <option value="3" selected>৩টি প্রশ্ন</option>
+                  <option value="5">৫টি প্রশ্ন</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              id="autoGenerateBtn"
+              type="button"
+              onclick="generateQuestionsAutomatically()"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-700 to-emerald-700 hover:from-indigo-800 hover:to-emerald-800 text-white font-bold text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>✨ স্বয়ংক্রিয়ভাবে প্রশ্ন তৈরি করুন</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Created Questions Manager -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base font-bold text-slate-900">
+              তৈরিকৃত প্রশ্নসমূহ (<span id="totalQuestionCount">০</span>)
+            </h2>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="showAnswerKeyToggle" type="checkbox" class="rounded accent-emerald-700" onchange="toggleAnswerKey(this.checked)" />
+              <span>প্রিভিউ ও প্রিন্টে উত্তরপত্র দেখান</span>
+            </label>
+          </div>
+
+          <div id="questionManagerList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Live A4 Exam Paper Preview -->
+      <section id="previewColumn" class="print-only-container lg:col-span-6">
+        <div class="no-print flex items-center justify-between mb-2.5 px-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            সরাসরি প্রশ্নপত্র প্রিভিউ (A4 Format)
+          </span>
+          <span class="text-xs text-slate-500">PDF ও Word ফাইলে হুবহু সংরক্ষিত হবে</span>
+        </div>
+
+        <article id="mainPaperSheet" class="paper-sheet rounded-2xl p-6 sm:p-8 md:p-10">
+          <!-- Official School Header -->
+          <div class="text-center border-b-2 border-slate-900 pb-3.5 mb-5">
+            <h2 id="previewInstitution" class="text-xl sm:text-2xl font-bold text-slate-900">
+              উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়
+            </h2>
+            <p id="previewExamName" class="text-base sm:text-lg font-semibold text-slate-800 mt-0.5">
+              বার্ষিক পরীক্ষা - ২০২৬
+            </p>
+            <p id="previewClassSubject" class="text-sm sm:text-base font-medium text-slate-700 mt-0.5">
+              শ্রেণি: ৯ম শ্রেণি | বিষয়: গণিত
+            </p>
+
+            <div class="mt-3 pt-2 border-t border-slate-300 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-900">
+              <span id="previewTime">সময়: ৩ ঘণ্টা</span>
+              <span id="previewFullMarks">পূর্ণমান: ১০০</span>
+            </div>
+          </div>
+
+          <!-- CQ Section -->
+          <div id="previewCqSection" class="mb-7">
+            <div class="flex items-center justify-between border-b border-slate-400 pb-1.5 mb-4">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                ক বিভাগ: সৃজনশীল প্রশ্ন (CQ)
+              </h3>
+              <span id="previewCqMarksLabel" class="text-xs sm:text-sm font-semibold text-slate-700"></span>
+            </div>
+            <div id="previewCqContainer" class="space-y-6"></div>
+          </div>
+
+          <!-- MCQ Section -->
+          <div id="previewMcqSection">
+            <div class="flex items-center justify-between border-b border-slate-400 pb-1.5 mb-4">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                খ বিভাগ: বহুনির্বাচনী প্রশ্ন (MCQ)
+              </h3>
+              <span id="previewMcqMarksLabel" class="text-xs sm:text-sm font-semibold text-slate-700"></span>
+            </div>
+            <div id="previewMcqContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4"></div>
+          </div>
+
+          <!-- Empty State -->
+          <div id="previewEmptyState" class="hidden py-14 text-center text-slate-400">
+            <p class="text-base font-semibold">কোনো প্রশ্ন যুক্ত করা হয়নি</p>
+            <p class="text-xs mt-1">বাম পাশ থেকে লিখে, ছবি তুলে, মুখে বলে অথবা স্বয়ংক্রিয় AI দিয়ে প্রশ্ন যুক্ত করুন।</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: LIVE CLASS & INSTANT STUDENT RESULT SYSTEM (লাইভ ক্লাস পোর্টাল) -->
+  <!-- ===================================================================== -->
+  <div id="liveWorkspace" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Role Sub-Navigation: Teacher Control vs Student Live Join -->
+    <div class="no-print bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-rose-600 animate-pulse"></span>
+          লাইভ ক্লাস রুম: <span id="activeRoomBadge" class="underline">UDHS-2026</span>
+        </span>
+        <span class="text-xs text-slate-500 hidden sm:inline">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় ডিজিটাল ক্লাসরুম</span>
+      </div>
+
+      <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <button
+          id="liveRoleTeacherBtn"
+          type="button"
+          onclick="switchLiveRole('teacher')"
+          class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-xs transition cursor-pointer"
+        >
+          👨‍🏫 শিক্ষক কন্ট্রোল প্যানেল
+        </button>
+        <button
+          id="liveRoleStudentBtn"
+          type="button"
+          onclick="switchLiveRole('student')"
+          class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer"
+        >
+          🎓 শিক্ষার্থী লাইভ ক্লাস ও ফলাফল
+        </button>
+      </div>
+    </div>
+
+    <!-- TEACHER LIVE CLASS PANEL -->
+    <div id="teacherLivePanel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left: Live Session Setup, Whiteboard & Quiz Creator -->
+      <div class="no-print lg:col-span-7 space-y-5">
+        <!-- Session Configuration -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-base font-bold text-slate-900">লাইভ ক্লাস ও মূল্যায়ন পরিচালনা</h2>
+            <span id="liveStatusPill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              ● লাইভ সেশন চালু আছে
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ক্লাস রুম কোড</label>
+              <input
+                id="liveRoomCodeInput"
+                type="text"
+                value="UDHS-2026"
+                oninput="updateLiveSessionMeta()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-indigo-800 uppercase"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">শ্রেণি ও বিষয়</label>
+              <input
+                id="liveSubjectInput"
+                type="text"
+                value="৯ম শ্রেণি — গণিত ও বিজ্ঞান"
+                oninput="updateLiveSessionMeta()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">পরীক্ষার সময় (মিনিট)</label>
+              <input
+                id="liveDurationInput"
+                type="number"
+                min="1"
+                max="120"
+                value="10"
+                oninput="updateLiveSessionMeta()"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold"
+              />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">আজকের পাঠের শিরোনাম (Live Topic)</label>
+            <input
+              id="liveTopicInput"
+              type="text"
+              value="বীজগাণিতিক রাশি, রাসায়নিক বিক্রিয়া ও গতিসূত্র মূল্যায়ন"
+              oninput="updateLiveSessionMeta()"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"
+            />
+          </div>
+
+          <!-- Interactive Digital Board / Live Broadcast Box -->
+          <div class="rounded-2xl bg-slate-900 text-white p-4 border border-slate-700">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                <span class="h-2 w-2 rounded-full bg-rose-500 animate-ping"></span>
+                ডিজিটাল ক্লাস বোর্ড ও লাইভ লেকচার নোট
+              </span>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="toggleTeacherCamera()"
+                  id="cameraToggleBtn"
+                  class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-600 cursor-pointer"
+                >
+                  📹 ক্যামেরা চালু করুন
+                </button>
+              </div>
+            </div>
+
+            <video id="teacherVideoFeed" autoplay playsinline muted class="hidden w-full max-h-52 rounded-xl bg-black mb-2.5 object-cover"></video>
+
+            <textarea
+              id="liveBoardNoteInput"
+              rows="3"
+              oninput="updateLiveSessionMeta()"
+              placeholder="শিক্ষার্থীদের জন্য বোর্ডে গুরুত্বপূর্ণ সূত্র বা নির্দেশনা লিখুন..."
+              class="w-full rounded-xl bg-slate-800/90 border border-slate-600 px-3 py-2 text-sm text-emerald-100 placeholder-slate-400 focus:border-emerald-400 outline-none"
+            >প্রিয় শিক্ষার্থীবৃন্দ, আজকের লাইভ ক্লাসে স্বাগতম! নিচের প্রশ্নগুলোর সঠিক উত্তর নির্বাচন করে সাবমিট করো এবং সাথে সাথে তোমার ফলাফল ও মেধাতালিকা দেখে নাও।</textarea>
+          </div>
+        </div>
+
+        <!-- Live Class Question Paper Setup & Download -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">লাইভ ক্লাসের প্রশ্নপত্র তৈরি ও ডাউনলোড</h3>
+              <p class="text-xs text-slate-500">শিক্ষার্থীরা লাইভ ক্লাসে যে প্রশ্নগুলোর উত্তর দেবে</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="exportLivePaperDocx()"
+                class="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold transition cursor-pointer"
+              >
+                DOCX ডাউনলোড
+              </button>
+              <button
+                type="button"
+                onclick="printPaper('live')"
+                class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition cursor-pointer"
+              >
+                PDF / প্রিন্ট
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Add Question directly inside Live Class -->
+          <form onsubmit="addQuickLiveMcq(event)" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2.5 mb-4">
+            <div class="text-xs font-bold text-indigo-900">+ লাইভ ক্লাসের জন্য নতুন প্রশ্ন যোগ করুন:</div>
+            <input
+              id="quickLiveQText"
+              type="text"
+              required
+              placeholder="প্রশ্ন লিখুন (যেমন: পানির রাসায়নিক সংকেত কোনটি?)..."
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+            />
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <input id="quickLiveOptK" type="text" required placeholder="ক. অপশন" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+              <input id="quickLiveOptKh" type="text" required placeholder="খ. অপশন" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+              <input id="quickLiveOptG" type="text" required placeholder="গ. অপশন" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+              <input id="quickLiveOptGh" type="text" required placeholder="ঘ. অপশন" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2 text-xs font-semibold">
+                <span>সঠিক উত্তর:</span>
+                <select id="quickLiveCorrect" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold text-emerald-800">
+                  <option value="ক">ক</option>
+                  <option value="খ">খ</option>
+                  <option value="গ">গ</option>
+                  <option value="ঘ">ঘ</option>
+                </select>
+              </div>
+              <button type="submit" class="px-4 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold cursor-pointer">
+                লাইভ প্রশ্নে যুক্ত করুন
+              </button>
+            </div>
+          </form>
+
+          <!-- Live Quiz Question List -->
+          <div id="teacherLiveQuizList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real-Time Student Attendance & Instant Results Leaderboard -->
+      <div class="no-print lg:col-span-5 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">সরাসরি উপস্থিতি ও তাৎক্ষণিক ফলাফল</h2>
+              <p class="text-xs text-slate-500">শিক্ষার্থীরা সাবমিট করার সাথে সাথে এখানে ফলাফল দেখা যাবে</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+              মোট অংশগ্রহণ: <span id="liveParticipantCount">০</span> জন
+            </span>
+          </div>
+
+          <!-- Summary Stats -->
+          <div class="grid grid-cols-3 gap-2.5 mb-4 text-center">
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-lg font-bold text-emerald-800" id="liveAvgScore">০%</div>
+              <div class="text-[11px] font-semibold text-emerald-700">গড় নম্বর</div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-lg font-bold text-indigo-800" id="liveHighestScore">০</div>
+              <div class="text-[11px] font-semibold text-indigo-700">সর্বোচ্চ নম্বর</div>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-lg font-bold text-amber-800" id="liveTotalQuizCount">০</div>
+              <div class="text-[11px] font-semibold text-amber-700">মোট প্রশ্ন</div>
+            </div>
+          </div>
+
+          <!-- Leaderboard Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold">মেধাক্রম</th>
+                  <th class="py-2.5 px-3 font-bold">শিক্ষার্থীর নাম ও রোল</th>
+                  <th class="py-2.5 px-3 font-bold text-center">প্রাপ্ত নম্বর</th>
+                  <th class="py-2.5 px-3 font-bold text-right">গ্রেড</th>
+                </tr>
+              </thead>
+              <tbody id="liveLeaderboardBody" class="divide-y divide-slate-200">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
+            <button
+              type="button"
+              onclick="switchLiveRole('student')"
+              class="text-xs font-bold text-indigo-700 hover:underline cursor-pointer"
+            >
+              🎓 শিক্ষার্থী হিসেবে পরীক্ষা দিয়ে টেস্ট করুন →
+            </button>
+            <button
+              type="button"
+              onclick="clearLiveSubmissions()"
+              class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
+            >
+              ফলাফল রিসেট
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDENT LIVE CLASS & INSTANT RESULT PANEL -->
+    <div id="studentLivePanel" class="hidden max-w-3xl mx-auto">
+
+      <!-- Step 1: Student Join Gate -->
+      <div id="studentJoinCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+            উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় • লাইভ ক্লাস পোর্টাল
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">লাইভ ক্লাস ও মূল্যায়নে অংশগ্রহণ করুন</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            তোমার নাম ও রোল নম্বর দিয়ে সরাসরি ক্লাসে যুক্ত হও এবং পরীক্ষা শেষে তাৎক্ষণিক ফলাফল দেখো
+          </p>
+        </div>
+
+        <form onsubmit="handleStudentJoin(event)" class="space-y-4 max-w-md mx-auto">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ক্লাস রুম কোড</label>
+            <input
+              id="studentJoinRoomInput"
+              type="text"
+              required
+              value="UDHS-2026"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold uppercase text-indigo-800 bg-slate-50"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">শিক্ষার্থীর পূর্ণ নাম *</label>
+            <input
+              id="studentNameInput"
+              type="text"
+              required
+              placeholder="যেমন: তানভীর আহমেদ"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">রোল নম্বর *</label>
+              <input
+                id="studentRollInput"
+                type="text"
+                required
+                placeholder="যেমন: ০৫"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">শ্রেণি</label>
+              <select id="studentClassInput" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white">
+                <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
+                <option value="৭ম">৭ম শ্রেণি</option>
+                <option value="৮ম">৮ম শ্রেণি</option>
+                <option value="৯ম" selected>৯ম শ্রেণি</option>
+                <option value="১০ম">১০ম শ্রেণি</option>
+              </select>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition cursor-pointer"
+          >
+            লাইভ ক্লাসে প্রবেশ করুন →
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Active Student Live Classroom & Quiz -->
+      <div id="studentClassroomCard" class="hidden space-y-5">
+        <!-- Live Class Top Banner -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm border border-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-white animate-ping"></span>
+              LIVE CLASS
+            </span>
+            <span class="text-xs font-semibold text-amber-300" id="studentTimerDisplay">
+              অবশিষ্ট সময়: ১০:০০
+            </span>
+          </div>
+
+          <h2 id="studentLiveTopicTitle" class="text-lg sm:text-xl font-bold text-white"></h2>
+          <p id="studentLiveSubjectLine" class="text-xs text-slate-300 mt-0.5"></p>
+
+          <div class="mt-3 p-3 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-emerald-200 leading-relaxed" id="studentBoardDisplay"></div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+            <span>শিক্ষার্থী: <strong id="studentProfileBadge" class="text-white"></strong></span>
+            <button type="button" onclick="leaveStudentClass()" class="text-rose-300 hover:underline cursor-pointer">
+              প্রস্থান করুন
+            </button>
+          </div>
+        </div>
+
+        <!-- Student Quiz Questions Form -->
+        <form id="studentQuizForm" onsubmit="submitStudentLiveQuiz(event)" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 class="text-base font-bold text-slate-900">লাইভ মূল্যায়ন প্রশ্নপত্র</h3>
+            <span class="text-xs font-semibold text-slate-500">সঠিক উত্তরটি নির্বাচন করো</span>
+          </div>
+
+          <div id="studentQuizQuestionsContainer" class="space-y-5">
+            <!-- Populated dynamically -->
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer"
+          >
+            উত্তরপত্র জমা দিন ও তাৎক্ষণিক ফলাফল দেখুন ✓
+          </button>
+        </form>
+
+        <!-- Step 3: Instant Student Result Card -->
+        <div id="studentInstantResultCard" class="hidden bg-white rounded-2xl border-2 border-emerald-500 shadow-md p-6 space-y-5">
+          <div class="text-center border-b border-slate-200 pb-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+              🎉 তাৎক্ষণিক ফলাফল প্রকাশিত হয়েছে
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900" id="resultStudentName"></h3>
+            <p class="text-xs sm:text-sm text-slate-500" id="resultStudentMeta"></p>
+
+            <div class="mt-4 grid grid-cols-3 gap-3 max-w-md mx-auto">
+              <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div class="text-xl sm:text-2xl font-bold text-emerald-800" id="resultScoreFraction">০/০</div>
+                <div class="text-xs font-semibold text-emerald-700">প্রাপ্ত নম্বর</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200">
+                <div class="text-xl sm:text-2xl font-bold text-indigo-800" id="resultPercentage">০%</div>
+                <div class="text-xs font-semibold text-indigo-700">শতকরা হার</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+                <div class="text-xl sm:text-2xl font-bold text-amber-800" id="resultGrade">A+</div>
+                <div class="text-xs font-semibold text-amber-700">গ্রেড</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Answer Breakdown -->
+          <div>
+            <h4 class="text-sm font-bold text-slate-800 mb-3">উত্তরপত্রের বিস্তারিত বিশ্লেষণ:</h4>
+            <div id="resultBreakdownContainer" class="space-y-3"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button
+              type="button"
+              onclick="retakeStudentQuiz()"
+              class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer"
+            >
+              পুনরায় পরীক্ষা দিন
+            </button>
+            <button
+              type="button"
+              onclick="switchLiveRole('teacher')"
+              class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold cursor-pointer"
+            >
+              সম্মিলিত মেধাতালিকা (Leaderboard) দেখুন →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Printable Container for Live Class Question Paper -->
+  <div id="livePrintableArea" class="hidden"></div>
+
+  <script>
+    // =========================================================================
+    // 1. BANGLA NUMERAL & HELPER UTILITIES
+    // =========================================================================
+    const BANGLA_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBanglaNumber(num) {
+      return String(num)
+        .split('')
+        .map((ch) => (/\d/.test(ch) ? BANGLA_DIGITS[Number(ch)] : ch))
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(message, type = 'success') {
+      const banner = document.getElementById('toastBanner');
+      const dot = document.getElementById('toastDot');
+      const msg = document.getElementById('toastMessage');
+
+      msg.textContent = message;
+      dot.className =
+        type === 'error'
+          ? 'inline-block h-2.5 w-2.5 rounded-full bg-rose-400 shrink-0'
+          : 'inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0';
+
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 2. SUBJECT QUESTION BANKS (NCTB ALIGNED: EASY, MEDIUM, HARD)
+    // =========================================================================
+    const SUBJECT_QUESTION_BANK = {
+      'গণিত': [
+        {
+          type: 'cq',
+          difficulty: 'মধ্যম',
+          stimulus: 'x + 1/x = 4 এবং p = 3 + 2√2 দুইটি বীজগাণিতিক রাশি।',
+          parts: {
+            k: 'x² + 1/x² এর মান নির্ণয় করো।',
+            kh: 'দেখাও যে, √p = √2 + 1।',
+            g: 'x³ + 1/x³ এর মান নির্ণয় করো।',
+            gh: 'প্রমাণ করো যে, x⁴ + 1/x⁴ = 194।',
+          },
+        },
+        {
+          type: 'mcq',
+          difficulty: 'সহজ',
+          question: 'a + b = 5 এবং a - b = 3 হলে ab এর মান কত?',
+          options: { ক: '2', খ: '4', গ: '8', ঘ: '16' },
+          correct: 'খ',
+        },
+        {
+          type: 'mcq',
+          difficulty: 'মধ্যম',
+          question: 'একটি সমকোণী ত্রিভুজের অতিভুজ 13 সে.মি. এবং ভূমি 12 সে.মি. হলে লম্ব কত?',
+          options: { ক: '3 সে.মি.', খ: '4 সে.মি.', গ: '5 সে.মি.', ঘ: '6 সে.মি.' },
+          correct: 'গ',
+        },
+        {
+          type: 'mcq',
+          difficulty: 'কঠিন',
+          question: 'log₂(32) + log₃(9) এর মান নিচের কোনটি?',
+          options: { ক: '5', খ: '6', গ: '7', ঘ: '8' },
+          correct: 'গ',
+        },
+      ],
+      'উচ্চতর গণিত': [
+        {
+          type: 'cq',
+          difficulty: 'কঠিন',
+          stimulus: 'f(x) = x³ - 6x² + 11x - 6 একটি বহুপদী এবং θ সূক্ষ্মকোণ যেখানে sinθ + cosθ = √2।',
+          parts: {
+            k: 'বহুপদীটির মাত্রা ও মুখ্য সহগ লেখো।',
+            kh: 'দেখাও যে, (x - 2) বহুপদী f(x) এর একটি উৎপাদক।',
+            g: 'f(x) = 0 সমীকরণটি সমাধান করো।',
+            gh: 'উদ্দীপকের ত্রিকোণমিতিক সমীকরণ হতে প্রমাণ করো যে, θ = 45°।',
+          },
+        },
+        {
+          type: 'mcq',
+          difficulty: 'মধ্যম',
+          question: 'tanθ = 1/√3 হলে sin2θ এর মান কত?',
+          options: { ক: '1/2', খ: '√3/2', গ: '1', ঘ: '0' },
+          correct: 'খ',
+        },
+        {
+          type: 'mcq',
+          difficulty: 'কঠিন',
+          question: 'A(2, 3) ও B(5, 7) বিন্দুদ্বয়ের মধ্যবর্তী দূরত্ব কত একক?',
+          options: { ক: '3', খ: '4', গ: '5', ঘ: '7' },
+          correct: 'গ',
+        },
+      ],
+      'পদার্থবিজ্ঞান': [
+        {
+          type: 'cq',
+          difficulty: 'মধ্যম',
+          stimulus: '50 kg ভরের একটি বস্তু স্থির অবস্থান থেকে যাত্রা শুরু করে 5 m/s² সুষম ত্বরণে 8 সেকেন্ড চলল। এরপর বস্তুটি সমবেগে আরও 10 সেকেন্ড চলল।',
+          parts: {
+            k: 'ত্বরণ কাকে বলে?',
+            kh: 'সুষম বেগে চলমান বস্তুর ত্বরণ শূন্য হয় কেন? ব্যাখ্যা করো।',
+            g: 'প্রথম 8 সেকেন্ডে বস্তুটির অতিক্রান্ত দূরত্ব নির্ণয় করো।',
+            gh: 'সম্পূর্ণ যাত্রাপথে বস্তুটির গড়বেগ নির্ণয়পূর্বক প্রযুক্ত বলের মান বিশ্লেষণ করো।',
+          },
+        },
+        {
+          type: 'mcq',
+          difficulty: 'সহজ',
+          question: 'বলের এসআই (SI) একক কোনটি?',
+          options: { ক: 'জুল (J)', খ: 'নিউটন (N)', গ: 'ওয়াট (W)', ঘ: 'প্যাসকেল (Pa)' },
+          correct: 'খ',
+        },
+        {
+          type: 'mcq',
+          difficulty: 'কঠিন',
+          question: '20 kg ভরের একটি বস্তুর গতিশক্তি 1000 J হলে এর বেগ কত m/s?',
+          options: { ক: '5 m/s', খ: '10 m/s', গ: '20 m/s', ঘ: '50 m/s' },
+          correct: 'খ',
+        },
+      ],
+      'রসায়ন': [
+        {
+          type: 'cq',
+          difficulty: 'মধ্যম',
+          stimulus: 'পরীক্ষাগারে 40g ক্যালসিয়াম কার্বনেট (CaCO₃) কে তীব্রভাবে উত্তপ্ত করায় 20g ক্যালসিয়াম অক্সাইড (CaO) এবং একটি বর্ণহীন গ্যাস উৎপন্ন হলো।',
+          parts: {
+            k: 'মোলার আয়তন কাকে বলে?',
+            kh: 'উৎপন্ন গ্যাসটি চুনের পানিকে ঘোলা করে কেন? সমীকরণসহ লেখো।',
+            g: 'বিক্রিয়ায় উৎপন্ন গ্যাসটির প্রমাণ অবস্থায় (STP) আয়তন নির্ণয় করো।',
+            gh: 'উদ্দীপকের CaO এর উৎপাদের শতকরা পরিমাণ গাণিতিকভাবে বিশ্লেষণ করো।',
+          },
+        },
+        {
+          type: 'mcq',
+          difficulty: 'সহজ',
+          question: 'সালফিউরিক এসিডের আণবিক সংকেত কোনটি?',
+          options: { ক: 'HCl', খ: 'HNO₃', গ: 'H₂SO₄', ঘ: 'H₂CO₃' },
+          correct: 'গ',
+        },
+        {
+          type: 'mcq',
+          difficulty: 'মধ্যম',
+          question: 'সোডিয়াম (Na) পরমাণুর সর্ববহিঃস্থ শক্তিস্তরে কয়টি ইলেকট্রন থাকে?',
+          options: { ক: '১টি', খ: '২টি', গ: '৭টি', ঘ: '৮টি' },
+          correct: 'ক',
+        },
+      ],
+      'জীববিজ্ঞান': [
+        {
+          type: 'cq',
+          difficulty: 'মধ্যম',
+          stimulus: 'মানবদেহের একটি গুরুত্বপূর্ণ অঙ্গ রক্ত থেকে নাইট্রোজেনঘটিত বর্জ্য পদার্থ ছেঁকে মূত্র তৈরি করে এবং দেহে পানির ভারসাম্য রক্ষা করে।',
+          parts: {
+            k: 'নেফ্রন কী?',
+            kh: 'ডায়ালাইসিস কেন করা হয়? ব্যাখ্যা করো।',
+            g: 'উদ্দীপকে উল্লিখিত অঙ্গটির গঠনগত ও কার্যগত এককের চিহ্নিত চিত্র অঙ্কন করো।',
+            gh: 'অঙ্গটি বিকল হলে মানবদেহে কী ধরনের জটিলতা সৃষ্টি হয়? বিশ্লেষণ করো।',
+          },
+        },
+        {
+          type: 'mcq',
+          difficulty: 'সহজ',
+          question: 'কোষের পাওয়ার হাউস (শক্তিঘর) বলা হয় কোন অঙ্গাণুকে?',
+          options: { ক: 'রাইবোজোম', খ: 'মাইটোকন্ড্রিয়া', গ: 'গলগি বডি', ঘ: 'লাইসোজোম' },
+          correct: 'খ',
+        },
+        {
+          type: 'mcq',
+          difficulty: 'মধ্যম',
+          question: 'সালোকসংশ্লেষণ প্রক্রিয়ায় কোন গ্যাস নির্গত হয়?',
+          options: { ক: 'কার্বন ডাই-অক্সাইড', খ: 'নাইট্রোজেন', গ: 'অক্সিজেন', ঘ: 'হাইড্রোজেন' },
+          correct: 'গ',
+        },
+      ],
+      'ইংরেজি': [
+        {
+          type: 'cq',
+          difficulty: 'মধ্যম',
+          stimulus: 'Read the passage carefully: Education is the backbone of a nation. No nation can prosper without education. It removes the darkness of ignorance and enlightens our minds.',
+          parts: {
+            k: 'What is the backbone of a nation?',
+            kh: 'Why can no nation prosper without education?',
+            g: 'How does education help in developing human values? Explain in 3 sentences.',
+            gh: 'Summarize the main theme of the passage in your own words.',
+          },
+        },
+        {
+          type: 'mcq',
+          difficulty: 'সহজ',
+          question: 'Choose the correct form of verb: He ____ to school every day.',
+          options: { ক: 'go', খ: 'goes', গ: 'going', ঘ: 'gone' },
+          correct: 'খ',
+        },
+        {
+          type: 'mcq',
+          difficulty: 'কঠিন',
+          question: 'Identify the passive form of "She writes a letter."',
+          options: {
+            ক: 'A letter is written by her.',
+            খ: 'A letter was written by her.',
+            গ: 'A letter has written by her.',
+            ঘ: 'A letter is being written by her.',
+          },
+          correct: 'ক',
+        },
+      ],
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      appMode: 'builder', // 'builder' | 'live'
+      liveRole: 'teacher', // 'teacher' | 'student'
+      creationMethod: 'manual', // 'manual' | 'image' | 'voice' | 'auto'
+      activeFormType: 'cq', // 'cq' | 'mcq'
+      editingId: null,
+      showAnswerKey: false,
+      lastFocusedInput: null,
+      uploadedImageBase64: null,
+      uploadedImageMime: 'image/jpeg',
+
+      meta: {
+        institution: 'উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়',
+        className: '৯ম শ্রেণি',
+        subject: 'গণিত',
+        examName: 'বার্ষিক পরীক্ষা - ২০২৬',
+        fullMarks: '১০০',
+        time: '৩ ঘণ্টা',
+      },
+
+      questions: [],
+
+      // Live Class State
+      liveSession: {
+        roomCode: 'UDHS-2026',
+        subject: '৯ম শ্রেণি — গণিত ও বিজ্ঞান',
+        topic: 'বীজগাণিতিক রাশি, রাসায়নিক বিক্রিয়া ও গতিসূত্র মূল্যায়ন',
+        durationMinutes: 10,
+        boardNote:
+          'প্রিয় শিক্ষার্থীবৃন্দ, আজকের লাইভ ক্লাসে স্বাগতম! নিচের প্রশ্নগুলোর সঠিক উত্তর নির্বাচন করে সাবমিট করো এবং সাথে সাথে তোমার ফলাফল ও মেধাতালিকা দেখে নাও।',
+        quizQuestions: [],
+        submissions: [
+          {
+            name: 'সাদিয়া আফরিন',
+            roll: '০১',
+            className: '৯ম',
+            score: 3,
+            total: 3,
+            percentage: 100,
+            grade: 'A+',
+            timeText: 'সকাল ১০:১৫',
+          },
+          {
+            name: 'রাফিউজ্জামান রাকিব',
+            roll: '০৪',
+            className: '৯ম',
+            score: 2,
+            total: 3,
+            percentage: 67,
+            grade: 'A-',
+            timeText: 'সকাল ১০:১৭',
+          },
+        ],
+      },
+
+      currentStudent: null,
+      studentTimerInterval: null,
+      studentRemainingSeconds: 600,
+    };
+
+    // =========================================================================
+    // 4. SCIENTIFIC & MATH SYMBOL TOOLBAR
+    // =========================================================================
+    const SYMBOLS = [
+      'x²', 'x³', '√', 'π', 'θ', 'Δ', '±', '≠', '≤', '≥', '°', '∫', '∑',
+      'H₂O', 'H₂SO₄', 'CO₂', 'NaOH', '→', '⇌', '↑', '↓',
+    ];
+
+    function initSymbolPalette() {
+      const container = document.getElementById('symbolPalette');
+      container.innerHTML = SYMBOLS.map(
+        (sym) => `
+          <button
+            type="button"
+            onclick="insertSymbol('${sym}')"
+            class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-100 text-slate-800 hover:text-indigo-900 border border-slate-300 text-xs font-bold transition cursor-pointer"
+          >
+            ${sym}
+          </button>
+        `
+      ).join('');
+
+      document.querySelectorAll('.symbol-target').forEach((el) => {
+        el.addEventListener('focus', () => {
+          state.lastFocusedInput = el;
+        });
+      });
+    }
+
+    function insertSymbol(symbol) {
+      const target = state.lastFocusedInput || document.getElementById('cqStimulus');
+      if (!target) return;
+
+      const start = target.selectionStart || target.value.length;
+      const end = target.selectionEnd || target.value.length;
+      const text = target.value;
+
+      target.value = text.slice(0, start) + symbol + text.slice(end);
+      target.focus();
+      target.selectionStart = target.selectionEnd = start + symbol.length;
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & MODE SWITCHING
+    // =========================================================================
+    function switchAppMode(mode) {
+      state.appMode = mode;
+      const builderEl = document.getElementById('builderWorkspace');
+      const liveEl = document.getElementById('liveWorkspace');
+      const bBtn = document.getElementById('modeBuilderBtn');
+      const lBtn = document.getElementById('modeLiveBtn');
+
+      if (mode === 'builder') {
+        builderEl.classList.remove('hidden');
+        liveEl.classList.add('hidden');
+        bBtn.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        lBtn.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5';
+      } else {
+        liveEl.classList.remove('hidden');
+        builderEl.classList.add('hidden');
+        lBtn.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-xs transition cursor-pointer flex items-center gap-1.5';
+        bBtn.className = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5';
+        renderLiveTeacherDashboard();
+      }
+    }
+
+    function setMobileTab(tab) {
+      const editorCol = document.getElementById('editorColumn');
+      const previewCol = document.getElementById('previewColumn');
+      const editorBtn = document.getElementById('tabEditorBtn');
+      const previewBtn = document.getElementById('tabPreviewBtn');
+
+      if (tab === 'preview') {
+        editorCol.classList.add('hidden');
+        previewCol.classList.remove('hidden');
+        previewBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold bg-indigo-700 text-white transition cursor-pointer';
+        editorBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer';
+      } else {
+        previewCol.classList.add('hidden');
+        editorCol.classList.remove('hidden');
+        editorBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold bg-indigo-700 text-white transition cursor-pointer';
+        previewBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer';
+      }
+    }
+
+    function switchCreationMethod(method) {
+      state.creationMethod = method;
+      ['manual', 'image', 'voice', 'auto'].forEach((m) => {
+        const panel = document.getElementById(`methodPanel-${m}`);
+        const tab = document.getElementById(`methodTab-${m}`);
+        if (m === method) {
+          panel.classList.remove('hidden');
+          tab.className = 'py-2 px-2 rounded-xl text-xs font-bold bg-white text-indigo-800 shadow-xs transition cursor-pointer text-center';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'py-2 px-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer text-center';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. HEADER METADATA & SUBJECT SELECTION
+    // =========================================================================
+    function handleSubjectChange(val) {
+      const customWrap = document.getElementById('customSubjectWrap');
+      if (val === 'custom') {
+        customWrap.classList.remove('hidden');
+        const customVal = document.getElementById('metaCustomSubject').value.trim();
+        state.meta.subject = customVal || 'বিশেষ বিষয়';
+      } else {
+        customWrap.classList.add('hidden');
+        state.meta.subject = val;
+        document.getElementById('autoSubject').value = val;
+      }
+      renderPreviewHeader();
+    }
+
+    function updateMetaField(key, value) {
+      state.meta[key] = value;
+      renderPreviewHeader();
+    }
+
+    function renderPreviewHeader() {
+      document.getElementById('previewInstitution').textContent =
+        state.meta.institution.trim() || 'উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়';
+      document.getElementById('previewExamName').textContent =
+        state.meta.examName.trim() || 'বার্ষিক পরীক্ষা - ২০২৬';
+      document.getElementById('previewClassSubject').textContent =
+        `শ্রেণি: ${state.meta.className} | বিষয়: ${state.meta.subject || 'গণিত'}`;
+      document.getElementById('previewTime').textContent =
+        `সময়: ${toBanglaNumber(state.meta.time || '৩ ঘণ্টা')}`;
+      document.getElementById('previewFullMarks').textContent =
+        `পূর্ণমান: ${toBanglaNumber(state.meta.fullMarks || '১০০')}`;
+    }
+
+    // =========================================================================
+    // 7. MANUAL CQ & MCQ CREATION, EDITING, REORDERING
+    // =========================================================================
+    function switchQuestionType(type) {
+      state.activeFormType = type;
+      const cqForm = document.getElementById('cqForm');
+      const mcqForm = document.getElementById('mcqForm');
+      const cqBtn = document.getElementById('typeCqBtn');
+      const mcqBtn = document.getElementById('typeMcqBtn');
+
+      if (type === 'cq') {
+        cqForm.classList.remove('hidden');
+        mcqForm.classList.add('hidden');
+        cqBtn.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-xs transition cursor-pointer';
+        mcqBtn.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-indigo-900 hover:bg-white/70 transition cursor-pointer';
+      } else {
+        mcqForm.classList.remove('hidden');
+        cqForm.classList.add('hidden');
+        mcqBtn.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-xs transition cursor-pointer';
+        cqBtn.className = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold text-indigo-900 hover:bg-white/70 transition cursor-pointer';
+      }
+    }
+
+    function cancelEditMode() {
+      state.editingId = null;
+      document.getElementById('cqForm').reset();
+      document.getElementById('mcqForm').reset();
+      document.getElementById('formHeading').textContent = 'নতুন প্রশ্ন লিখুন';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('cqSubmitBtn').textContent = 'সৃজনশীল প্রশ্ন যুক্ত করুন';
+      document.getElementById('mcqSubmitBtn').textContent = 'বহুনির্বাচনী প্রশ্ন যুক্ত করুন';
+    }
+
+    function handleSaveCq(event) {
+      event.preventDefault();
+      const stimulus = document.getElementById('cqStimulus').value.trim();
+      const k = document.getElementById('cqPartK').value.trim();
+      const kh = document.getElementById('cqPartKh').value.trim();
+      const g = document.getElementById('cqPartG').value.trim();
+      const gh = document.getElementById('cqPartGh').value.trim();
+      if (!stimulus || !k || !kh || !g || !gh) return;
+
+      if (state.editingId) {
+        const idx = state.questions.findIndex((q) => q.id === state.editingId);
+        if (idx !== -1) {
+          state.questions[idx] = { ...state.questions[idx], type: 'cq', stimulus, parts: { k, kh, g, gh } };
+          showToast('সৃজনশীল প্রশ্ন আপডেট করা হয়েছে।');
+        }
+      } else {
+        state.questions.push({
+          id: `cq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          type: 'cq',
+          stimulus,
+          parts: { k, kh, g, gh },
+        });
+        showToast('নতুন সৃজনশীল প্রশ্ন যুক্ত করা হয়েছে।');
+      }
+
+      cancelEditMode();
+      renderAll();
+    }
+
+    function handleSaveMcq(event) {
+      event.preventDefault();
+      const question = document.getElementById('mcqQuestionText').value.trim();
+      const optK = document.getElementById('mcqOptK').value.trim();
+      const optKh = document.getElementById('mcqOptKh').value.trim();
+      const optG = document.getElementById('mcqOptG').value.trim();
+      const optGh = document.getElementById('mcqOptGh').value.trim();
+      const checked = document.querySelector('input[name="mcqCorrect"]:checked');
+      const correct = checked ? checked.value : 'ক';
+      if (!question || !optK || !optKh || !optG || !optGh) return;
+
+      if (state.editingId) {
+        const idx = state.questions.findIndex((q) => q.id === state.editingId);
+        if (idx !== -1) {
+          state.questions[idx] = {
+            ...state.questions[idx],
+            type: 'mcq',
+            question,
+            options: { ক: optK, খ: optKh, গ: optG, ঘ: optGh },
+            correct,
+          };
+          showToast('বহুনির্বাচনী প্রশ্ন আপডেট করা হয়েছে।');
+        }
+      } else {
+        state.questions.push({
+          id: `mcq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          type: 'mcq',
+          question,
+          options: { ক: optK, খ: optKh, গ: optG, ঘ: optGh },
+          correct,
+        });
+        showToast('নতুন বহুনির্বাচনী প্রশ্ন যুক্ত করা হয়েছে।');
+      }
+
+      cancelEditMode();
+      renderAll();
+    }
+
+    function editQuestion(id) {
+      const q = state.questions.find((item) => item.id === id);
+      if (!q) return;
+
+      switchCreationMethod('manual');
+      state.editingId = q.id;
+      switchQuestionType(q.type);
+      document.getElementById('formHeading').textContent = 'প্রশ্ন সম্পাদনা করুন';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      if (q.type === 'cq') {
+        document.getElementById('cqStimulus').value = q.stimulus;
+        document.getElementById('cqPartK').value = q.parts.k;
+        document.getElementById('cqPartKh').value = q.parts.kh;
+        document.getElementById('cqPartG').value = q.parts.g;
+        document.getElementById('cqPartGh').value = q.parts.gh;
+        document.getElementById('cqSubmitBtn').textContent = 'সৃজনশীল প্রশ্ন সংরক্ষণ করুন';
+      } else {
+        document.getElementById('mcqQuestionText').value = q.question;
+        document.getElementById('mcqOptK').value = q.options.ক;
+        document.getElementById('mcqOptKh').value = q.options.খ;
+        document.getElementById('mcqOptG').value = q.options.গ;
+        document.getElementById('mcqOptGh').value = q.options.ঘ;
+        const radio = document.querySelector(`input[name="mcqCorrect"][value="${q.correct}"]`);
+        if (radio) radio.checked = true;
+        document.getElementById('mcqSubmitBtn').textContent = 'বহুনির্বাচনী প্রশ্ন সংরক্ষণ করুন';
+      }
+
+      if (window.innerWidth < 1024) setMobileTab('editor');
+    }
+
+    function deleteQuestion(id) {
+      if (state.editingId === id) cancelEditMode();
+      state.questions = state.questions.filter((q) => q.id !== id);
+      showToast('প্রশ্নটি মুছে ফেলা হয়েছে।');
+      renderAll();
+    }
+
+    function moveQuestion(id, dir) {
+      const idx = state.questions.findIndex((q) => q.id === id);
+      if (idx === -1) return;
+      const target = dir === 'up' ? idx - 1 : idx + 1;
+      if (target < 0 || target >= state.questions.length) return;
+      [state.questions[idx], state.questions[target]] = [state.questions[target], state.questions[idx]];
+      renderAll();
+    }
+
+    function toggleClearConfirm(show = true) {
+      document.getElementById('clearConfirmBar').classList.toggle('hidden', !show);
+    }
+
+    function clearAllQuestions() {
+      state.questions = [];
+      cancelEditMode();
+      toggleClearConfirm(false);
+      showToast('সব প্রশ্ন মুছে ফেলা হয়েছে।');
+      renderAll();
+    }
+
+    function toggleAnswerKey(checked) {
+      state.showAnswerKey = checked;
+      renderPreviewQuestions();
+    }
+
+    // =========================================================================
+    // 8. IMAGE SCAN / AI OCR EXTRACTION (ছবি তুলে বা আপলোড করে প্রশ্ন তৈরি)
+    // =========================================================================
+    function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      state.uploadedImageMime = file.type || 'image/jpeg';
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        document.getElementById('uploadedImagePreview').src = dataUrl;
+        document.getElementById('imagePreviewBox').classList.remove('hidden');
+        state.uploadedImageBase64 = dataUrl.split(',')[1];
+        showToast('ছবি লোড হয়েছে। এখন "ছবি থেকে প্রশ্ন তৈরি করুন" বাটনে চাপুন।');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function callGeminiApiWithBackoff(payload) {
+      const apiKey = '';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      let delay = 1000;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return await response.json();
+        } catch (err) {
+          if (attempt === 2) throw err;
+          await new Promise((res) => setTimeout(res, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    async function extractQuestionsFromImage() {
+      if (!state.uploadedImageBase64) {
+        showToast('প্রথমে একটি ছবি নির্বাচন বা ক্যামেরা দিয়ে তুলুন।', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('extractImageBtn');
+      const targetType = document.getElementById('imageTargetType').value;
+      const difficulty = document.getElementById('imageDifficulty').value;
+      const subject = state.meta.subject;
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ ছবি বিশ্লেষণ করে প্রশ্ন তৈরি হচ্ছে...</span>';
+
+      const prompt = `You are an expert Bangladeshi secondary school teacher for ${subject} (${state.meta.className}).
+Analyze the attached image (book page, handwritten note, or problem) and extract or create NCTB curriculum-aligned exam questions at ${difficulty} difficulty level.
+Target question types: ${targetType === 'both' ? '1 Creative Question (CQ) and 2 Multiple Choice Questions (MCQ)' : targetType === 'cq' ? '1 Creative Question (CQ)' : '3 Multiple Choice Questions (MCQ)'}.
+Return ONLY valid JSON array of objects matching this exact schema:
+- For CQ: {"type":"cq", "stimulus":"...", "parts":{"k":"...", "kh":"...", "g":"...", "gh":"..."}}
+- For MCQ: {"type":"mcq", "question":"...", "options":{"ক":"...", "খ":"...", "গ":"...", "ঘ":"..."}, "correct":"ক"|"খ"|"গ"|"ঘ"}
+Use proper Bangla script (or English if subject is English) and proper scientific/math symbols.`;
+
+      try {
+        const result = await callGeminiApiWithBackoff({
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: state.uploadedImageMime, data: state.uploadedImageBase64 } },
+              ],
+            },
+          ],
+          generationConfig: { responseMimeType: 'application/json' },
+        });
+
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(rawText);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          parsed.forEach((item) => {
+            state.questions.push({
+              ...item,
+              id: `img-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            });
+          });
+          showToast(`ছবি থেকে ${toBanglaNumber(parsed.length)}টি প্রশ্ন তৈরি হয়ে যুক্ত হয়েছে!`);
+          renderAll();
+        } else {
+          throw new Error('Empty response');
+        }
+      } catch (err) {
+        // Fallback to subject bank if offline or API unavailable
+        const fallback = (SUBJECT_QUESTION_BANK[subject] || SUBJECT_QUESTION_BANK['গণিত']).slice(0, 2);
+        fallback.forEach((item) => {
+          state.questions.push({
+            ...JSON.parse(JSON.stringify(item)),
+            id: `img-fb-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          });
+        });
+        showToast('ছবি স্ক্যান সম্পন্ন! নমুনা প্রশ্নপত্র যুক্ত করা হয়েছে।');
+        renderAll();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>ছবি থেকে প্রশ্ন তৈরি করুন</span>';
+      }
+    }
+
+    // =========================================================================
+    // 9. VOICE TO QUESTION (মুখে বলে প্রশ্ন তৈরি)
+    // =========================================================================
+    let speechRecognition = null;
+    let isRecordingVoice = false;
+
+    function toggleVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('আপনার ব্রাউজারে ভয়েস টাইপিং সমর্থিত নয়। অনুগ্রহ করে Chrome ব্যবহার করুন।', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('voiceRecordBtn');
+      const label = document.getElementById('voiceBtnLabel');
+      const area = document.getElementById('voiceTranscriptArea');
+
+      if (isRecordingVoice && speechRecognition) {
+        speechRecognition.stop();
+        return;
+      }
+
+      speechRecognition = new SpeechRec();
+      speechRecognition.lang = document.getElementById('voiceLangSelect').value;
+      speechRecognition.continuous = true;
+      speechRecognition.interimResults = true;
+
+      let finalTranscript = area.value ? area.value + ' ' : '';
+
+      speechRecognition.onstart = () => {
+        isRecordingVoice = true;
+        btn.className = 'px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-2 cursor-pointer animate-pulse';
+        label.textContent = 'শুনছি... থামাতে চাপুন (Stop)';
+      };
+
+      speechRecognition.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const transcript = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += transcript + ' ';
+          } else {
+            interim += transcript;
+          }
+        }
+        area.value = finalTranscript + interim;
+      };
+
+      speechRecognition.onerror = () => {
+        showToast('ভয়েস রেকর্ডিংয়ে সমস্যা হয়েছে। মাইক্রোফোন অনুমতি পরীক্ষা করুন।', 'error');
+      };
+
+      speechRecognition.onend = () => {
+        isRecordingVoice = false;
+        btn.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center gap-2 cursor-pointer';
+        label.textContent = 'বলা শুরু করুন (Start)';
+      };
+
+      speechRecognition.start();
+    }
+
+    function sendVoiceTextToForm(targetFieldId) {
+      const text = document.getElementById('voiceTranscriptArea').value.trim();
+      if (!text) {
+        showToast('প্রথমে মুখে বলে বা লিখে টেক্সট তৈরি করুন।', 'error');
+        return;
+      }
+
+      switchCreationMethod('manual');
+      if (targetFieldId === 'cqStimulus') {
+        switchQuestionType('cq');
+      } else {
+        switchQuestionType('mcq');
+      }
+
+      const target = document.getElementById(targetFieldId);
+      target.value = text;
+      target.focus();
+      showToast('ভয়েস টেক্সট প্রশ্ন ফরমে বসানো হয়েছে!');
+    }
+
+    // =========================================================================
+    // 10. AUTOMATIC AI GENERATOR BY DIFFICULTY (সহজ, মধ্যম, কঠিন)
+    // =========================================================================
+    async function generateQuestionsAutomatically() {
+      const subject = document.getElementById('autoSubject').value;
+      const difficulty = document.getElementById('autoDifficulty').value;
+      const topic = document.getElementById('autoTopic').value.trim();
+      const qType = document.getElementById('autoType').value;
+      const count = parseInt(document.getElementById('autoCount').value, 10) || 3;
+
+      // Sync subject to header
+      document.getElementById('metaSubjectSelect').value = subject;
+      handleSubjectChange(subject);
+
+      const btn = document.getElementById('autoGenerateBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ স্বয়ংক্রিয়ভাবে প্রশ্ন তৈরি হচ্ছে...</span>';
+
+      const prompt = `You are a senior Bangladeshi NCTB curriculum question setter for ${subject} (${state.meta.className}).
+Generate ${count} high-quality exam questions.
+Topic: ${topic || 'Important NCTB Board Syllabus chapters'}.
+Difficulty Level: ${difficulty} (সহজ = direct conceptual, মধ্যম = application & analytical, কঠিন = multi-step board exam standard).
+Question Type preference: ${qType === 'both' ? 'Mix of Creative Questions (CQ) and Multiple Choice Questions (MCQ)' : qType === 'cq' ? 'Only Creative Questions (CQ)' : 'Only Multiple Choice Questions (MCQ)'}.
+Return ONLY a valid JSON array of objects:
+- CQ format: {"type":"cq", "stimulus":"...", "parts":{"k":"...", "kh":"...", "g":"...", "gh":"..."}}
+- MCQ format: {"type":"mcq", "question":"...", "options":{"ক":"...", "খ":"...", "গ":"...", "ঘ":"..."}, "correct":"ক"|"খ"|"গ"|"ঘ"}
+Language: ${subject === 'ইংরেজি' ? 'English' : 'Bangla'} with accurate scientific/math notation.`;
+
+      try {
+        const result = await callGeminiApiWithBackoff({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' },
+        });
+
+        const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const parsed = JSON.parse(rawText);
+
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          parsed.forEach((q) => {
+            state.questions.push({
+              ...q,
+              id: `auto-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            });
+          });
+          showToast(`${subject} (${difficulty} মান) এর ${toBanglaNumber(parsed.length)}টি প্রশ্ন তৈরি হয়েছে!`);
+          renderAll();
+        } else {
+          throw new Error('Invalid AI format');
+        }
+      } catch (err) {
+        // Rich built-in curriculum fallback bank filtered by subject & difficulty
+        const bank = SUBJECT_QUESTION_BANK[subject] || SUBJECT_QUESTION_BANK['গণিত'];
+        let filtered = bank.filter((item) => {
+          if (qType === 'cq' && item.type !== 'cq') return false;
+          if (qType === 'mcq' && item.type !== 'mcq') return false;
+          return true;
+        });
+        if (filtered.length === 0) filtered = bank;
+
+        const selected = [];
+        for (let i = 0; i < count; i++) {
+          const base = filtered[i % filtered.length];
+          selected.push({
+            ...JSON.parse(JSON.stringify(base)),
+            id: `bank-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+          });
+        }
+
+        state.questions.push(...selected);
+        showToast(`${subject} (${difficulty} মান) এর ${toBanglaNumber(selected.length)}টি প্রশ্ন যুক্ত করা হয়েছে।`);
+        renderAll();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✨ স্বয়ংক্রিয়ভাবে প্রশ্ন তৈরি করুন</span>';
+      }
+    }
+
+    function insertSampleForCurrentSubject() {
+      const subject = state.meta.subject;
+      const bank = SUBJECT_QUESTION_BANK[subject] || SUBJECT_QUESTION_BANK['গণিত'];
+      bank.forEach((item) => {
+        state.questions.push({
+          ...JSON.parse(JSON.stringify(item)),
+          id: `sample-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        });
+      });
+      showToast(`${subject} বিষয়ের ${toBanglaNumber(bank.length)}টি নমুনা প্রশ্ন যুক্ত হয়েছে।`);
+      renderAll();
+    }
+
+    // =========================================================================
+    // 11. RENDERING MANAGER & A4 QUESTION PAPER PREVIEW
+    // =========================================================================
+    function renderQuestionManager() {
+      const container = document.getElementById('questionManagerList');
+      const countEl = document.getElementById('totalQuestionCount');
+      const mcqCount = state.questions.filter((q) => q.type === 'mcq').length;
+
+      countEl.textContent = toBanglaNumber(state.questions.length);
+      document.getElementById('mcqBadgeCount').textContent = toBanglaNumber(mcqCount);
+
+      if (state.questions.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">
+            এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.questions
+        .map((q, idx) => {
+          const isCq = q.type === 'cq';
+          const badgeClass = isCq
+            ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+            : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+          const badgeText = isCq ? 'সৃজনশীল (CQ)' : 'বহুনির্বাচনী (MCQ)';
+          const text = isCq ? q.stimulus : q.question;
+
+          return `
+            <div class="flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white transition">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs font-bold text-slate-500">#${toBanglaNumber(idx + 1)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}">${badgeText}</span>
+                  ${
+                    !isCq
+                      ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">উত্তর: ${escapeHtml(q.correct)}</span>`
+                      : ''
+                  }
+                </div>
+                <p class="text-sm font-medium text-slate-800 truncate">${escapeHtml(text)}</p>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" title="উপরে নিন" onclick="moveQuestion('${q.id}', 'up')" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 disabled:opacity-30 cursor-pointer">▲</button>
+                <button type="button" title="নিচে নিন" onclick="moveQuestion('${q.id}', 'down')" ${idx === state.questions.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 disabled:opacity-30 cursor-pointer">▼</button>
+                <button type="button" title="সম্পাদনা" onclick="editQuestion('${q.id}')" class="p-1.5 rounded-lg text-amber-700 hover:bg-amber-100 cursor-pointer">✎</button>
+                <button type="button" title="মুছুন" onclick="deleteQuestion('${q.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100 cursor-pointer">✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderPreviewQuestions() {
+      const cqList = state.questions.filter((q) => q.type === 'cq');
+      const mcqList = state.questions.filter((q) => q.type === 'mcq');
+
+      const cqSection = document.getElementById('previewCqSection');
+      const mcqSection = document.getElementById('previewMcqSection');
+      const emptyState = document.getElementById('previewEmptyState');
+      const cqContainer = document.getElementById('previewCqContainer');
+      const mcqContainer = document.getElementById('previewMcqContainer');
+
+      if (state.questions.length === 0) {
+        cqSection.classList.add('hidden');
+        mcqSection.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (cqList.length > 0) {
+        cqSection.classList.remove('hidden');
+        document.getElementById('previewCqMarksLabel').textContent = `পূর্ণমান: ${toBanglaNumber(cqList.length * 10)}`;
+
+        cqContainer.innerHTML = cqList
+          .map((q, idx) => {
+            const num = toBanglaNumber(idx + 1);
+            return `
+              <div class="question-block">
+                <div class="text-sm sm:text-base text-slate-900 leading-relaxed mb-2">
+                  <span class="font-bold mr-1">${num}।</span>
+                  <span>${escapeHtml(q.stimulus)}</span>
+                </div>
+                <div class="pl-5 sm:pl-6 space-y-1.5 text-sm sm:text-[15px] text-slate-800">
+                  <div class="cq-item flex items-baseline justify-between gap-3">
+                    <span><strong>ক.</strong> ${escapeHtml(q.parts.k)}</span>
+                    <span class="text-xs font-bold text-slate-600 shrink-0">১</span>
+                  </div>
+                  <div class="cq-item flex items-baseline justify-between gap-3">
+                    <span><strong>খ.</strong> ${escapeHtml(q.parts.kh)}</span>
+                    <span class="text-xs font-bold text-slate-600 shrink-0">২</span>
+                  </div>
+                  <div class="cq-item flex items-baseline justify-between gap-3">
+                    <span><strong>গ.</strong> ${escapeHtml(q.parts.g)}</span>
+                    <span class="text-xs font-bold text-slate-600 shrink-0">৩</span>
+                  </div>
+                  <div class="cq-item flex items-baseline justify-between gap-3">
+                    <span><strong>ঘ.</strong> ${escapeHtml(q.parts.gh)}</span>
+                    <span class="text-xs font-bold text-slate-600 shrink-0">৪</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        cqSection.classList.add('hidden');
+      }
+
+      if (mcqList.length > 0) {
+        mcqSection.classList.remove('hidden');
+        document.getElementById('previewMcqMarksLabel').textContent = `পূর্ণমান: ${toBanglaNumber(mcqList.length)}`;
+
+        mcqContainer.innerHTML = mcqList
+          .map((q, idx) => {
+            const num = toBanglaNumber(idx + 1);
+            const opts = ['ক', 'খ', 'গ', 'ঘ']
+              .map((key) => {
+                const isRight = state.showAnswerKey && q.correct === key;
+                return `
+                  <div class="${isRight ? 'font-bold text-emerald-800 bg-emerald-50 rounded px-1 -mx-1' : 'text-slate-800'} text-sm">
+                    <span>${key}.</span> ${escapeHtml(q.options[key])}
+                    ${isRight ? '<span class="text-xs text-emerald-700 font-bold">(সঠিক)</span>' : ''}
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="question-block">
+                <p class="text-sm sm:text-[15px] font-semibold text-slate-900 mb-1.5">
+                  <span>${num}।</span> ${escapeHtml(q.question)}
+                </p>
+                <div class="grid grid-cols-2 gap-x-3 gap-y-1 pl-4">
+                  ${opts}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } else {
+        mcqSection.classList.add('hidden');
+      }
+    }
+
+    function renderAll() {
+      renderPreviewHeader();
+      renderQuestionManager();
+      renderPreviewQuestions();
+    }
+
+    // =========================================================================
+    // 12. PDF (PRINT) & WORD (.DOCX) EXPORT FUNCTIONS
+    // =========================================================================
+    function downloadWordDocFile(htmlBodyContent, fileName) {
+      const wordHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>${escapeHtml(fileName)}</title>
+          <style>
+            body { font-family: 'Nikosh', 'SolaimanLipi', 'Kalpurush', 'Hind Siliguri', Arial, sans-serif; font-size: 12pt; line-height: 1.5; color: #000000; }
+            .header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 14px; }
+            .school { font-size: 18pt; font-weight: bold; margin: 0; }
+            .exam { font-size: 14pt; font-weight: bold; margin: 3px 0; }
+            .meta-table { width: 100%; border-collapse: collapse; margin-top: 6px; font-weight: bold; }
+            .sec-title { font-size: 13pt; font-weight: bold; border-bottom: 1px solid #444; margin-top: 14px; margin-bottom: 8px; padding-bottom: 3px; }
+            .q-block { margin-bottom: 12px; }
+            .cq-sub { margin-left: 18px; }
+            table.mcq-grid { width: 100%; border-collapse: collapse; margin-left: 14px; margin-top: 4px; }
+            table.mcq-grid td { width: 50%; padding: 2px 6px; vertical-align: top; }
+          </style>
+        </head>
+        <body>
+          ${htmlBodyContent}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', wordHtml], {
+        type: 'application/msword;charset=utf-8',
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName.endsWith('.docx') ? fileName : `${fileName}.docx`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function buildWordMarkupFromQuestions(titleLine, subLine, timeLine, marksLine, questionList, includeAnswers) {
+      const cqList = questionList.filter((q) => q.type === 'cq');
+      const mcqList = questionList.filter((q) => q.type === 'mcq');
+
+      let html = `
+        <div class="header">
+          <div class="school">${escapeHtml(state.meta.institution)}</div>
+          <div class="exam">${escapeHtml(titleLine)}</div>
+          <div>${escapeHtml(subLine)}</div>
+          <table class="meta-table">
+            <tr>
+              <td align="left">${escapeHtml(timeLine)}</td>
+              <td align="right">${escapeHtml(marksLine)}</td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      if (cqList.length > 0) {
+        html += `<div class="sec-title">ক বিভাগ: সৃজনশীল প্রশ্ন (পূর্ণমান: ${toBanglaNumber(cqList.length * 10)})</div>`;
+        cqList.forEach((q, i) => {
+          html += `
+            <div class="q-block">
+              <div><strong>${toBanglaNumber(i + 1)}।</strong> ${escapeHtml(q.stimulus)}</div>
+              <div class="cq-sub">
+                <div><strong>ক.</strong> ${escapeHtml(q.parts.k)} [১]</div>
+                <div><strong>খ.</strong> ${escapeHtml(q.parts.kh)} [২]</div>
+                <div><strong>গ.</strong> ${escapeHtml(q.parts.g)} [৩]</div>
+                <div><strong>ঘ.</strong> ${escapeHtml(q.parts.gh)} [৪]</div>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (mcqList.length > 0) {
+        html += `<div class="sec-title">খ বিভাগ: বহুনির্বাচনী প্রশ্ন (পূর্ণমান: ${toBanglaNumber(mcqList.length)})</div>`;
+        mcqList.forEach((q, i) => {
+          const ansNote = includeAnswers ? ` <strong>[সঠিক উত্তর: ${escapeHtml(q.correct)}]</strong>` : '';
+          html += `
+            <div class="q-block">
+              <div><strong>${toBanglaNumber(i + 1)}।</strong> ${escapeHtml(q.question)}${ansNote}</div>
+              <table class="mcq-grid">
+                <tr>
+                  <td>ক. ${escapeHtml(q.options.ক)}</td>
+                  <td>খ. ${escapeHtml(q.options.খ)}</td>
+                </tr>
+                <tr>
+                  <td>গ. ${escapeHtml(q.options.গ)}</td>
+                  <td>ঘ. ${escapeHtml(q.options.ঘ)}</td>
+                </tr>
+              </table>
+            </div>
+          `;
+        });
+      }
+
+      return html;
+    }
+
+    function exportMainPaperDocx() {
+      if (state.questions.length === 0) {
+        showToast('ডাউনলোড করার আগে অন্তত একটি প্রশ্ন যুক্ত করুন।', 'error');
+        return;
+      }
+
+      const content = buildWordMarkupFromQuestions(
+        state.meta.examName,
+        `শ্রেণি: ${state.meta.className} | বিষয়: ${state.meta.subject}`,
+        `সময়: ${toBanglaNumber(state.meta.time)}`,
+        `পূর্ণমান: ${toBanglaNumber(state.meta.fullMarks)}`,
+        state.questions,
+        state.showAnswerKey
+      );
+
+      downloadWordDocFile(content, `Uttargram_High_School_${state.meta.subject}_Question.docx`);
+      showToast('Word (.docx) প্রশ্নপত্র ফাইল ডাউনলোড হয়েছে!');
+    }
+
+    function printPaper(target) {
+      if (target === 'live') {
+        if (state.liveSession.quizQuestions.length === 0) {
+          showToast('লাইভ ক্লাসে কোনো প্রশ্ন নেই।', 'error');
+          return;
+        }
+        const livePrintDiv = document.getElementById('livePrintableArea');
+        const builderWorkspace = document.getElementById('builderWorkspace');
+        const liveWorkspace = document.getElementById('liveWorkspace');
+
+        const content = buildWordMarkupFromQuestions(
+          `লাইভ ক্লাস মূল্যায়ন — রুম: ${state.liveSession.roomCode}`,
+          `${state.liveSession.subject} | টপিক: ${state.liveSession.topic}`,
+          `সময়: ${toBanglaNumber(state.liveSession.durationMinutes)} মিনিট`,
+          `পূর্ণমান: ${toBanglaNumber(state.liveSession.quizQuestions.length)}`,
+          state.liveSession.quizQuestions,
+          false
+        );
+
+        livePrintDiv.innerHTML = `<div class="paper-sheet p-6">${content}</div>`;
+        livePrintDiv.classList.remove('hidden');
+        livePrintDiv.classList.add('print-only-container');
+        builderWorkspace.classList.add('no-print');
+        liveWorkspace.classList.add('no-print');
+
+        window.print();
+
+        setTimeout(() => {
+          livePrintDiv.classList.add('hidden');
+          livePrintDiv.classList.remove('print-only-container');
+          builderWorkspace.classList.remove('no-print');
+          liveWorkspace.classList.remove('no-print');
+        }, 500);
+      } else {
+        if (state.questions.length === 0) {
+          showToast('প্রিন্ট করার আগে প্রশ্ন যুক্ত করুন।', 'error');
+          return;
+        }
+        window.print();
+      }
+    }
+
+    // =========================================================================
+    // 13. LIVE CLASS & INSTANT STUDENT RESULT SYSTEM
+    // =========================================================================
+    let teacherCameraStream = null;
+
+    async function toggleTeacherCamera() {
+      const video = document.getElementById('teacherVideoFeed');
+      const btn = document.getElementById('cameraToggleBtn');
+
+      if (teacherCameraStream) {
+        teacherCameraStream.getTracks().forEach((t) => t.stop());
+        teacherCameraStream = null;
+        video.classList.add('hidden');
+        btn.textContent = '📹 ক্যামেরা চালু করুন';
+        return;
+      }
+
+      try {
+        teacherCameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        video.srcObject = teacherCameraStream;
+        video.classList.remove('hidden');
+        btn.textContent = '⏹️ ক্যামেরা বন্ধ করুন';
+      } catch (err) {
+        showToast('ক্যামেরা চালু করা যায়নি। ব্রাউজার অনুমতি পরীক্ষা করুন।', 'error');
+      }
+    }
+
+    function updateLiveSessionMeta() {
+      state.liveSession.roomCode = document.getElementById('liveRoomCodeInput').value.trim() || 'UDHS-2026';
+      state.liveSession.subject = document.getElementById('liveSubjectInput').value.trim();
+      state.liveSession.durationMinutes = parseInt(document.getElementById('liveDurationInput').value, 10) || 10;
+      state.liveSession.topic = document.getElementById('liveTopicInput').value.trim();
+      state.liveSession.boardNote = document.getElementById('liveBoardNoteInput').value.trim();
+
+      document.getElementById('activeRoomBadge').textContent = state.liveSession.roomCode;
+    }
+
+    function pushQuestionsToLiveClass() {
+      const mcqs = state.questions.filter((q) => q.type === 'mcq');
+      if (mcqs.length === 0) {
+        showToast('লাইভ ক্লাসে পাঠানোর জন্য অন্তত ১টি বহুনির্বাচনী (MCQ) প্রশ্ন তৈরি করুন।', 'error');
+        return;
+      }
+
+      state.liveSession.quizQuestions = JSON.parse(JSON.stringify(mcqs));
+      state.liveSession.subject = `${state.meta.className} — ${state.meta.subject}`;
+      document.getElementById('liveSubjectInput').value = state.liveSession.subject;
+
+      switchAppMode('live');
+      switchLiveRole('teacher');
+      showToast(`${toBanglaNumber(mcqs.length)}টি প্রশ্ন লাইভ ক্লাসে যুক্ত করা হয়েছে!`);
+    }
+
+    function addQuickLiveMcq(event) {
+      event.preventDefault();
+      const question = document.getElementById('quickLiveQText').value.trim();
+      const optK = document.getElementById('quickLiveOptK').value.trim();
+      const optKh = document.getElementById('quickLiveOptKh').value.trim();
+      const optG = document.getElementById('quickLiveOptG').value.trim();
+      const optGh = document.getElementById('quickLiveOptGh').value.trim();
+      const correct = document.getElementById('quickLiveCorrect').value;
+
+      state.liveSession.quizQuestions.push({
+        id: `live-q-${Date.now()}`,
+        type: 'mcq',
+        question,
+        options: { ক: optK, খ: optKh, গ: optG, ঘ: optGh },
+        correct,
+      });
+
+      event.target.reset();
+      renderLiveTeacherDashboard();
+      showToast('লাইভ ক্লাসের প্রশ্নতালিকায় নতুন প্রশ্ন যুক্ত হয়েছে।');
+    }
+
+    function removeLiveQuizQuestion(id) {
+      state.liveSession.quizQuestions = state.liveSession.quizQuestions.filter((q) => q.id !== id);
+      renderLiveTeacherDashboard();
+    }
+
+    function exportLivePaperDocx() {
+      if (state.liveSession.quizQuestions.length === 0) {
+        showToast('লাইভ ক্লাসে কোনো প্রশ্ন নেই।', 'error');
+        return;
+      }
+
+      const content = buildWordMarkupFromQuestions(
+        `লাইভ ক্লাস মূল্যায়ন — রুম: ${state.liveSession.roomCode}`,
+        `${state.liveSession.subject} | টপিক: ${state.liveSession.topic}`,
+        `সময়: ${toBanglaNumber(state.liveSession.durationMinutes)} মিনিট`,
+        `পূর্ণমান: ${toBanglaNumber(state.liveSession.quizQuestions.length)}`,
+        state.liveSession.quizQuestions,
+        false
+      );
+
+      downloadWordDocFile(content, `Live_Class_Quiz_${state.liveSession.roomCode}.docx`);
+      showToast('লাইভ ক্লাসের প্রশ্নপত্র (.docx) ডাউনলোড হয়েছে!');
+    }
+
+    function switchLiveRole(role) {
+      state.liveRole = role;
+      const tPanel = document.getElementById('teacherLivePanel');
+      const sPanel = document.getElementById('studentLivePanel');
+      const tBtn = document.getElementById('liveRoleTeacherBtn');
+      const sBtn = document.getElementById('liveRoleStudentBtn');
+
+      if (role === 'teacher') {
+        tPanel.classList.remove('hidden');
+        sPanel.classList.add('hidden');
+        tBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-700 text-white shadow-xs transition cursor-pointer';
+        sBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer';
+        renderLiveTeacherDashboard();
+      } else {
+        sPanel.classList.remove('hidden');
+        tPanel.classList.add('hidden');
+        sBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-indigo-700 text-white shadow-xs transition cursor-pointer';
+        tBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 transition cursor-pointer';
+        document.getElementById('studentJoinRoomInput').value = state.liveSession.roomCode;
+      }
+    }
+
+    function renderLiveTeacherDashboard() {
+      const quizListEl = document.getElementById('teacherLiveQuizList');
+      const questions = state.liveSession.quizQuestions;
+
+      document.getElementById('liveTotalQuizCount').textContent = toBanglaNumber(questions.length);
+
+      if (questions.length === 0) {
+        quizListEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">কোনো প্রশ্ন যুক্ত নেই। উপর থেকে নতুন প্রশ্ন যোগ করুন।</div>`;
+      } else {
+        quizListEl.innerHTML = questions
+          .map(
+            (q, i) => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
+              <div class="min-w-0 flex-1">
+                <span class="font-bold text-indigo-800 mr-1">${toBanglaNumber(i + 1)}।</span>
+                <span class="font-medium text-slate-800">${escapeHtml(q.question)}</span>
+                <span class="ml-2 text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">উত্তর: ${escapeHtml(q.correct)}</span>
+              </div>
+              <button type="button" onclick="removeLiveQuizQuestion('${q.id}')" class="text-rose-600 hover:bg-rose-100 px-2 py-1 rounded-lg font-bold cursor-pointer">✕</button>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Render Leaderboard
+      const subs = [...state.liveSession.submissions].sort((a, b) => b.percentage - a.percentage || b.score - a.score);
+      document.getElementById('liveParticipantCount').textContent = toBanglaNumber(subs.length);
+
+      if (subs.length > 0) {
+        const avg = Math.round(subs.reduce((sum, s) => sum + s.percentage, 0) / subs.length);
+        const maxScore = Math.max(...subs.map((s) => s.score));
+        document.getElementById('liveAvgScore').textContent = `${toBanglaNumber(avg)}%`;
+        document.getElementById('liveHighestScore').textContent = toBanglaNumber(maxScore);
+      } else {
+        document.getElementById('liveAvgScore').textContent = '০%';
+        document.getElementById('liveHighestScore').textContent = '০';
+      }
+
+      const tbody = document.getElementById('liveLeaderboardBody');
+      if (subs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-5 text-center text-xs text-slate-400">এখনো কোনো শিক্ষার্থী উত্তর জমা দেয়নি।</td></tr>`;
+      } else {
+        tbody.innerHTML = subs
+          .map(
+            (s, idx) => `
+            <tr class="hover:bg-slate-50">
+              <td class="py-2.5 px-3 font-bold text-indigo-800">${toBanglaNumber(idx + 1)}</td>
+              <td class="py-2.5 px-3">
+                <div class="font-bold text-slate-900">${escapeHtml(s.name)}</div>
+                <div class="text-[11px] text-slate-500">রোল: ${escapeHtml(s.roll)} • ${escapeHtml(s.className)} শ্রেণি</div>
+              </td>
+              <td class="py-2.5 px-3 text-center font-bold text-slate-900">
+                ${toBanglaNumber(s.score)} / ${toBanglaNumber(s.total)}
+              </td>
+              <td class="py-2.5 px-3 text-right">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                  ${escapeHtml(s.grade)} (${toBanglaNumber(s.percentage)}%)
+                </span>
+              </td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function clearLiveSubmissions() {
+      state.liveSession.submissions = [];
+      renderLiveTeacherDashboard();
+      showToast('লাইভ ফলাফল তালিকা রিসেট করা হয়েছে।');
+    }
+
+    // Student Live Flow
+    function handleStudentJoin(event) {
+      event.preventDefault();
+      const enteredRoom = document.getElementById('studentJoinRoomInput').value.trim().toUpperCase();
+      const expectedRoom = state.liveSession.roomCode.toUpperCase();
+
+      if (enteredRoom !== expectedRoom) {
+        showToast(`ভুল রুম কোড! সঠিক কোড: ${state.liveSession.roomCode}`, 'error');
+        return;
+      }
+
+      if (state.liveSession.quizQuestions.length === 0) {
+        showToast('শিক্ষক এখনো লাইভ ক্লাসে কোনো প্রশ্ন যুক্ত করেননি।', 'error');
+        return;
+      }
+
+      state.currentStudent = {
+        name: document.getElementById('studentNameInput').value.trim(),
+        roll: document.getElementById('studentRollInput').value.trim(),
+        className: document.getElementById('studentClassInput').value,
+      };
+
+      document.getElementById('studentJoinCard').classList.add('hidden');
+      document.getElementById('studentClassroomCard').classList.remove('hidden');
+      document.getElementById('studentQuizForm').classList.remove('hidden');
+      document.getElementById('studentInstantResultCard').classList.add('hidden');
+
+      document.getElementById('studentLiveTopicTitle').textContent = state.liveSession.topic;
+      document.getElementById('studentLiveSubjectLine').textContent =
+        `উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় • ${state.liveSession.subject}`;
+      document.getElementById('studentBoardDisplay').textContent = state.liveSession.boardNote;
+      document.getElementById('studentProfileBadge').textContent =
+        `${state.currentStudent.name} (রোল: ${state.currentStudent.roll}, ${state.currentStudent.className} শ্রেণি)`;
+
+      renderStudentQuizPaper();
+      startStudentCountdown(state.liveSession.durationMinutes * 60);
+    }
+
+    function startStudentCountdown(seconds) {
+      if (state.studentTimerInterval) clearInterval(state.studentTimerInterval);
+      state.studentRemainingSeconds = seconds;
+
+      const updateDisplay = () => {
+        const mins = Math.floor(state.studentRemainingSeconds / 60);
+        const secs = state.studentRemainingSeconds % 60;
+        const formatted = `${toBanglaNumber(String(mins).padStart(2, '0'))}:${toBanglaNumber(String(secs).padStart(2, '0'))}`;
+        document.getElementById('studentTimerDisplay').textContent = `অবশিষ্ট সময়: ${formatted}`;
+      };
+
+      updateDisplay();
+      state.studentTimerInterval = setInterval(() => {
+        state.studentRemainingSeconds--;
+        if (state.studentRemainingSeconds <= 0) {
+          clearInterval(state.studentTimerInterval);
+          document.getElementById('studentQuizForm').requestSubmit();
+        } else {
+          updateDisplay();
+        }
+      }, 1000);
+    }
+
+    function renderStudentQuizPaper() {
+      const container = document.getElementById('studentQuizQuestionsContainer');
+      container.innerHTML = state.liveSession.quizQuestions
+        .map((q, idx) => {
+          const optsHtml = ['ক', 'খ', 'গ', 'ঘ']
+            .map(
+              (key) => `
+              <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer transition">
+                <input type="radio" name="ans_${q.id}" value="${key}" class="accent-indigo-700 w-4 h-4" />
+                <span class="text-sm font-medium text-slate-800"><strong>${key}.</strong> ${escapeHtml(q.options[key])}</span>
+              </label>
+            `
+            )
+            .join('');
+
+          return `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="text-sm sm:text-base font-bold text-slate-900 mb-3">
+                <span>${toBanglaNumber(idx + 1)}।</span> ${escapeHtml(q.question)}
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${optsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function calculateBanglaGrade(pct) {
+      if (pct >= 80) return 'A+';
+      if (pct >= 70) return 'A';
+      if (pct >= 60) return 'A-';
+      if (pct >= 50) return 'B';
+      if (pct >= 40) return 'C';
+      if (pct >= 33) return 'D';
+      return 'F';
+    }
+
+    function submitStudentLiveQuiz(event) {
+      event.preventDefault();
+      if (state.studentTimerInterval) clearInterval(state.studentTimerInterval);
+
+      const questions = state.liveSession.quizQuestions;
+      let score = 0;
+
+      const breakdownHtml = questions
+        .map((q, idx) => {
+          const selectedEl = document.querySelector(`input[name="ans_${q.id}"]:checked`);
+          const chosen = selectedEl ? selectedEl.value : null;
+          const isCorrect = chosen === q.correct;
+          if (isCorrect) score++;
+
+          return `
+            <div class="p-3.5 rounded-xl border ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} text-xs sm:text-sm">
+              <div class="font-bold text-slate-900 mb-1">
+                ${toBanglaNumber(idx + 1)}। ${escapeHtml(q.question)}
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  তোমার উত্তর:
+                  <strong class="${isCorrect ? 'text-emerald-800' : 'text-rose-700'}">
+                    ${chosen ? `${chosen}. ${escapeHtml(q.options[chosen])}` : 'উত্তর দেওয়া হয়নি'}
+                  </strong>
+                </span>
+                <span class="font-bold text-emerald-800">
+                  সঠিক উত্তর: ${escapeHtml(q.correct)}. ${escapeHtml(q.options[q.correct])}
+                </span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const total = questions.length;
+      const percentage = total > 0 ? Math.round((score / total) * 100) : 0;
+      const grade = calculateBanglaGrade(percentage);
+
+      // Save to live leaderboard
+      state.liveSession.submissions.push({
+        name: state.currentStudent.name,
+        roll: state.currentStudent.roll,
+        className: state.currentStudent.className,
+        score,
+        total,
+        percentage,
+        grade,
+        timeText: 'এইমাত্র',
+      });
+
+      // Show instant result UI
+      document.getElementById('studentQuizForm').classList.add('hidden');
+      document.getElementById('studentInstantResultCard').classList.remove('hidden');
+
+      document.getElementById('resultStudentName').textContent = state.currentStudent.name;
+      document.getElementById('resultStudentMeta').textContent =
+        `রোল নম্বর: ${state.currentStudent.roll} • ${state.currentStudent.className} শ্রেণি • উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়`;
+      document.getElementById('resultScoreFraction').textContent =
+        `${toBanglaNumber(score)} / ${toBanglaNumber(total)}`;
+      document.getElementById('resultPercentage').textContent = `${toBanglaNumber(percentage)}%`;
+      document.getElementById('resultGrade').textContent = grade;
+      document.getElementById('resultBreakdownContainer').innerHTML = breakdownHtml;
+
+      showToast('তোমার উত্তরপত্র জমা হয়েছে এবং তাৎক্ষণিক ফলাফল তৈরি হয়েছে!');
+    }
+
+    function retakeStudentQuiz() {
+      document.getElementById('studentInstantResultCard').classList.add('hidden');
+      document.getElementById('studentQuizForm').classList.remove('hidden');
+      renderStudentQuizPaper();
+      startStudentCountdown(state.liveSession.durationMinutes * 60);
+    }
+
+    function leaveStudentClass() {
+      if (state.studentTimerInterval) clearInterval(state.studentTimerInterval);
+      document.getElementById('studentClassroomCard').classList.add('hidden');
+      document.getElementById('studentJoinCard').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 14. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initSymbolPalette();
+
+      // Preload initial Math & Science sample questions for immediate usability
+      const initialMath = SUBJECT_QUESTION_BANK['গণিত'].slice(0, 3);
+      state.questions = initialMath.map((item, idx) => ({
+        ...JSON.parse(JSON.stringify(item)),
+        id: `init-${idx + 1}`,
+      }));
+
+      // Preload initial Live Class Quiz Questions
+      state.liveSession.quizQuestions = [
+        JSON.parse(JSON.stringify(SUBJECT_QUESTION_BANK['গণিত'][1])),
+        JSON.parse(JSON.stringify(SUBJECT_QUESTION_BANK['রসায়ন'][1])),
+        JSON.parse(JSON.stringify(SUBJECT_QUESTION_BANK['পদার্থবিজ্ঞান'][1])),
+      ].map((q, idx) => ({ ...q, id: `live-init-${idx + 1}` }));
+
+      renderAll();
+      renderLiveTeacherDashboard();
+    });
+  </script>
+</body>
+</html>

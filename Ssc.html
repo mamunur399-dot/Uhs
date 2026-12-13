@@ -1,0 +1,515 @@
+HTML icon
+SSC_Exam_Routine_2027
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>২০২৭ সালের এসএসসি পরীক্ষার সময়সূচি - উত্তরগ্রাম দ্বি-মুখী উচ্চ বিদ্যালয়</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --secondary: #0d6efd;
+      --accent: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc3545;
+    }
+    * { box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* Official Header */
+    header {
+      background: linear-gradient(135deg, #064e3b, #0f766e);
+      color: #fff;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+    }
+    header .board-title { font-size: 1.25rem; font-weight: 700; margin: 0; }
+    header .boards-list { font-size: 0.86rem; opacity: 0.92; margin: 3px 0; }
+    header .exam-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .memo-bar {
+      background: #ecfdf5;
+      border-bottom: 1px solid #a7f3d0;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      color: #065f46;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .container { max-width: 1050px; margin: 14px auto; padding: 0 12px 30px; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Filter Bar */
+    .filter-card {
+      background: var(--card);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .filter-group { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 0.84rem; font-weight: 600; color: #334155; }
+    select, input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    /* Cards & Tables */
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: middle; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; text-align: center; }
+    td.center { text-align: center; }
+
+    .code-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin: 2px 0;
+    }
+    .date-box {
+      font-weight: 700;
+      color: #0f5132;
+      white-space: nowrap;
+    }
+    .day-sub {
+      display: block;
+      font-size: 0.82rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .group-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .tag-common { background: #f1f5f9; color: #334155; }
+    .tag-sci { background: #dcfce7; color: #166534; }
+    .tag-arts { background: #fef3c7; color: #92400e; }
+    .tag-bus { background: #e0e7ff; color: #3730a3; }
+
+    /* Instructions List */
+    .inst-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .inst-list li { margin-bottom: 8px; }
+
+    .sig-box {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: right;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
+    .hidden { display: none !important; }
+
+    @media print {
+      .no-print, .nav-tabs, .filter-card { display: none !important; }
+      body { background: #fff; }
+      header { background: #fff !important; color: #000 !important; border-bottom: 2px solid #000; box-shadow: none; }
+      header .exam-badge { border: 1px solid #000; color: #000; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="board-title">মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড</p>
+  <p class="boards-list">ঢাকা / রাজশাহী / কুমিল্লা / যশোর / চট্টগ্রাম / বরিশাল / সিলেট / দিনাজপুর / ময়মনসিংহ</p>
+  <div class="exam-badge">২০২৭ সালের মাধ্যমিক স্কুল সার্টিফিকেট (এসএসসি) পরীক্ষার সময়সূচি</div>
+</header>
+
+<div class="memo-bar">
+  <span><strong>স্মারক নং:</strong> আশিবো/প্রশা/২০১০/১১৬</span>
+  <span><strong>তারিখ:</strong> ২৪/০৮/২০২৬ খ্রি.</span>
+  <span><strong>পরীক্ষা শুরুর সময়:</strong> প্রতিদিন সকাল ১০:০০টা</span>
+</div>
+
+<div class="container">
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('theoryTab', this)">১. তত্ত্বীয় পরীক্ষার রুটিন</button>
+    <button class="tab-btn" onclick="switchTab('practicalTab', this)">২. ব্যাবহারিক পরীক্ষার সময়সূচি</button>
+    <button class="tab-btn" onclick="switchTab('rulesTab', this)">৩. বিশেষ নির্দেশাবলি (১–১৪)</button>
+  </div>
+
+  <!-- TAB 1: THEORY EXAM ROUTINE -->
+  <div id="theoryTab" class="tab-content">
+    <div class="filter-card no-print">
+      <div class="filter-group">
+        <label>বিভাগ / গ্রুপ অনুযায়ী রুটিন দেখুন</label>
+        <select id="groupSelect" onchange="renderRoutine()">
+          <option value="all">সকল বিভাগ (সাধারণ, বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা)</option>
+          <option value="science">বিজ্ঞান বিভাগ (Science)</option>
+          <option value="arts">মানবিক বিভাগ (Humanities)</option>
+          <option value="business">ব্যবসায় শিক্ষা বিভাগ (Business Studies)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>বিষয় বা বিষয় কোড খুঁজুন</label>
+        <input type="text" id="searchBox" placeholder="যেমন: গণিত, ১৩৬, রসায়ন, ইংরেজি..." oninput="renderRoutine()" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" onclick="window.print()">প্রিন্ট / PDF সেভ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>তত্ত্বীয় পরীক্ষার সময়সূচি (১৪/০৩/২০২৭ – ১৫/০৪/২০২৭)</h2>
+      <p style="font-size:0.88rem; color:#475569; margin:0 0 12px;">
+        এতদ্দ্বারা সংশ্লিষ্ট সকলের অবগতির জন্য জানানো যাচ্ছে, ২০২৭ সালের মাধ্যমিক স্কুল সার্টিফিকেট (এসএসসি) পরীক্ষা নিম্নোক্ত সময়সূচি অনুযায়ী অনুষ্ঠিত হবে। বিশেষ প্রয়োজনে বোর্ড কর্তৃপক্ষ এ সময়সূচি পরিবর্তন করতে পারবেন।
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 145px;">তারিখ ও দিন</th>
+              <th>বিষয়</th>
+              <th style="width: 110px;">বিষয় কোড</th>
+            </tr>
+          </thead>
+          <tbody id="routineTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PRACTICAL EXAM SCHEDULE -->
+  <div id="practicalTab" class="tab-content hidden">
+    <div class="card">
+      <h2>ব্যাবহারিক পরীক্ষার সময়সূচি (২২/০৪/২০২৭ পর্যন্ত)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>বিষয়</th>
+              <th>তারিখ ও দিন</th>
+              <th>সময়</th>
+              <th>স্থান</th>
+              <th>মন্তব্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>সঙ্গীত (১৪৯) সহ সকল বিষয়ের ব্যাবহারিক পরীক্ষা</strong></td>
+              <td>
+                <strong>২২/০৪/২০২৭ তারিখের মধ্যে</strong> ব্যাবহারিক পরীক্ষা সম্পন্ন করে নম্বর অনলাইনে এন্ট্রি সম্পন্ন করতে হবে এবং কেন্দ্রসচিব অথবা তাঁর প্রতিনিধিকে হাতে হাতে ব্যবহারিক উত্তরপত্র, স্বাক্ষরলিপি ও অন্যান্য কাগজপত্রাদি রোল নম্বরের ক্রমানুসারে সাজিয়ে বোর্ডের পরীক্ষা নিয়ন্ত্রকের নির্দেশনা অনুযায়ী জমা দিতে হবে।
+              </td>
+              <td class="center"><strong>প্রতিদিন সকাল ১০:০০টা হতে শুরু হবে</strong></td>
+              <td class="center"><strong>স্ব স্ব পরীক্ষা কেন্দ্রে পরীক্ষা অনুষ্ঠিত হবে</strong></td>
+              <td>
+                <ul style="margin:0; padding-left:16px; font-size:0.86rem;">
+                  <li>সঙ্গীত বিষয়ের সঙ্গীত অংশের ব্যাবহারিক পরীক্ষায় পরীক্ষার্থীকে প্রবেশপত্র, নিবন্ধনপত্র, বাদ্যযন্ত্র, তবলাবাদক ও সনাক্তকারী শিক্ষকসহ নিজ খরচে নির্ধারিত তারিখে <strong>সকাল ৯.৩০ মিনিটের মধ্যে</strong> কেন্দ্রে উপস্থিত হতে হবে।</li>
+                  <li>ব্যাবহারিক পরীক্ষার জন্য শুধু ব্যাবহারিক উত্তরপত্র ব্যবহার করতে হবে। কোনোক্রমেই তত্ত্বীয় পরীক্ষার মূল উত্তরপত্র ব্যবহার করা যাবে না।</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SPECIAL INSTRUCTIONS -->
+  <div id="rulesTab" class="tab-content hidden">
+    <div class="card">
+      <h2>পরীক্ষার্থী ও কেন্দ্র সংশ্লিষ্ট বিশেষ নির্দেশাবলি</h2>
+      <ol class="inst-list">
+        <li>পরীক্ষা শুরুর <strong>৩০ (ত্রিশ) মিনিট পূর্বে</strong> অবশ্যই পরীক্ষার্থীদেরকে পরীক্ষা কক্ষে আসন গ্রহণ করতে হবে।</li>
+        <li>প্রশ্নপত্রে উল্লিখিত সময় অনুযায়ী পরীক্ষা গ্রহণ করতে হবে।</li>
+        <li>প্রথমে বহুনির্বাচনি ও পরে সৃজনশীল/রচনামূলক (তত্ত্বীয়) পরীক্ষা অনুষ্ঠিত হবে এবং উভয় পরীক্ষার মধ্যে কোনো বিরতি থাকবে না।</li>
+        <li>পরীক্ষার্থীগণ তাদের প্রবেশপত্র নিজ নিজ প্রতিষ্ঠান প্রধানের নিকট হতে পরীক্ষা আরম্ভের <strong>অন্ততঃ ৭ দিন পূর্বে</strong> সংগ্রহ করবে।</li>
+        <li>শারীরিক শিক্ষা, স্বাস্থ্য বিজ্ঞান ও খেলাধুলা এবং ক্যারিয়ার শিক্ষা বিষয়সমূহ জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড-এর নির্দেশনা অনুসারে ধারাবাহিক মূল্যায়নের মাধ্যমে প্রাপ্ত নম্বর শিক্ষা প্রতিষ্ঠানসমূহ সংশ্লিষ্ট কেন্দ্রকে সরবরাহ করবে। সংশ্লিষ্ট কেন্দ্র ব্যাবহারিক পরীক্ষার নম্বরের সাথে ধারাবাহিক মূল্যায়নে প্রাপ্ত নম্বর বোর্ডের ওয়েবসাইটে অনলাইনে প্রেরণ করবে।</li>
+        <li>পরীক্ষার্থীগণ তাদের নিজ নিজ উত্তরপত্রের OMR ফরমে তার পরীক্ষার রোল নম্বর, রেজিস্ট্রেশন নম্বর, বিষয় কোড ইত্যাদি যথাযথভাবে লিখে বৃত্ত ভরাট করবে। কোনো অবস্থাতেই উত্তরপত্র ভাঁজ করা যাবে না।</li>
+        <li>পরীক্ষার্থীকে সৃজনশীল/রচনামূলক (তত্ত্বীয়), বহুনির্বাচনি ও ব্যাবহারিক অংশে <strong>পৃথকভাবে পাস</strong> করতে হবে।</li>
+        <li>প্রত্যেক পরীক্ষার্থী কেবল নিবন্ধনপত্রে বর্ণিত বিষয়/বিষয়সমূহের পরীক্ষায় অংশগ্রহণ করতে পারবে। কোনো অবস্থাতেই ভিন্ন বিষয়ে পরীক্ষায় অংশগ্রহণ করার অনুমতি প্রদান করা যাবে না।</li>
+        <li>পরীক্ষা শুরুর অন্ততঃ ০৭ দিন পূর্বে পরীক্ষার্থীদের মাঝে প্রবেশপত্র বিতরণ নিশ্চিত করতে হবে। এ বিষয়ে কোনো জটিলতা তৈরি হলে প্রতিষ্ঠান প্রধান দায়ী থাকবেন।</li>
+        <li>পরীক্ষার্থীগণ পরীক্ষায় শিক্ষা বোর্ড কর্তৃক অনুমোদিত ক্যালকুলেটর ব্যবহার করতে পারবে।</li>
+        <li>কেন্দ্রসচিব ছাড়া অন্য কোনো ব্যক্তি/পরীক্ষার্থী পরীক্ষা কেন্দ্রে <strong>মোবাইল ফোন</strong> আনতে এবং ব্যবহার করতে পারবেন না।</li>
+        <li>সৃজনশীল/রচনামূলক (তত্ত্বীয়), বহুনির্বাচনি ও ব্যাবহারিক পরীক্ষায় পরীক্ষার্থীর উপস্থিতির জন্য একই উপস্থিতি পত্র ব্যবহার করতে হবে।</li>
+        <li>ব্যবহারিক পরীক্ষা স্ব স্ব কেন্দ্রে অনুষ্ঠিত হবে।</li>
+        <li>পরীক্ষার ফলাফল প্রকাশের <strong>০৭ (সাত) দিনের মধ্যে</strong> পুনঃনিরীক্ষণের জন্য অনলাইনে আবেদন করতে হবে। এ বিষয়ে দৈনিক পত্রিকায় এবং শিক্ষা বোর্ডসমূহের ওয়েবসাইটে বিজ্ঞপ্তির মাধ্যমে আবেদন প্রক্রিয়া, তারিখ ও সময় জানিয়ে দেওয়া হবে।</li>
+      </ol>
+
+      <div class="sig-box">
+        <strong>প্রফেসর জেসমিন তাসলিমা বানু</strong><br>
+        আহবায়ক, আন্তঃশিক্ষা বোর্ড পরীক্ষা নিয়ন্ত্রক কমিটি<br>
+        ও পরীক্ষা নিয়ন্ত্রক, মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, ঢাকা
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const EXAM_SCHEDULE = [
+    {
+      date: "১৪/০৩/২০২৭",
+      day: "রবিবার",
+      items: [
+        { name: "১। বাংলা (আবশ্যিক)-১ম পত্র", code: "১০১", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" },
+        { name: "২। সহজ বাংলা-১ম পত্র", code: "১০৩", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" }
+      ]
+    },
+    {
+      date: "১৬/০৩/২০২৭",
+      day: "মঙ্গলবার",
+      items: [
+        { name: "১। বাংলা (আবশ্যিক)-২য় পত্র", code: "১০২", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" },
+        { name: "২। সহজ বাংলা-২য় পত্র", code: "১০৪", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" }
+      ]
+    },
+    {
+      date: "১৮/০৩/২০২৭",
+      day: "বৃহস্পতিবার",
+      items: [
+        { name: "১। ইংরেজি (আবশ্যিক)-১ম পত্র", code: "১০৭", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" }
+      ]
+    },
+    {
+      date: "২১/০৩/২০২৭",
+      day: "রবিবার",
+      items: [
+        { name: "১। ইংরেজি (আবশ্যিক)-২য় পত্র", code: "১০৮", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" }
+      ]
+    },
+    {
+      date: "২২/০৩/২০২৭",
+      day: "সোমবার",
+      items: [
+        { name: "১। তথ্য ও যোগাযোগ প্রযুক্তি", code: "১৫৪", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" }
+      ]
+    },
+    {
+      date: "২৫/০৩/২০২৭",
+      day: "বৃহস্পতিবার",
+      items: [
+        { name: "১। গণিত (আবশ্যিক)", code: "১০৯", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" }
+      ]
+    },
+    {
+      date: "২৮/০৩/২০২৭",
+      day: "রবিবার",
+      items: [
+        { name: "১। বাংলাদেশ ও বিশ্ব পরিচয়", code: "১৫০", groups: ["science"], tag: "বিজ্ঞান", tagClass: "tag-sci" }
+      ]
+    },
+    {
+      date: "৩০/০৩/২০২৭",
+      day: "মঙ্গলবার",
+      items: [
+        { name: "১। পদার্থবিজ্ঞান (তত্ত্বীয়)", code: "১৩৬", groups: ["science"], tag: "বিজ্ঞান", tagClass: "tag-sci" },
+        { name: "২। বাংলাদেশের ইতিহাস ও বিশ্বসভ্যতা", code: "১৫৩", groups: ["arts"], tag: "মানবিক", tagClass: "tag-arts" },
+        { name: "৩। ফিন্যান্স ও ব্যাংকিং", code: "১৫২", groups: ["business"], tag: "ব্যবসায় শিক্ষা", tagClass: "tag-bus" }
+      ]
+    },
+    {
+      date: "০১/০৪/২০২৭",
+      day: "বৃহস্পতিবার",
+      items: [
+        { name: "১। ভূগোল ও পরিবেশ", code: "১১০", groups: ["arts"], tag: "মানবিক", tagClass: "tag-arts" }
+      ]
+    },
+    {
+      date: "০৪/০৪/২০২৭",
+      day: "রবিবার",
+      items: [
+        { name: "১। রসায়ন (তত্ত্বীয়)", code: "১৩৭", groups: ["science"], tag: "বিজ্ঞান", tagClass: "tag-sci" },
+        { name: "২। পৌরনীতি ও নাগরিকতা", code: "১৪০", groups: ["arts"], tag: "মানবিক", tagClass: "tag-arts" },
+        { name: "৩। ব্যবসায় উদ্যোগ", code: "১৪৩", groups: ["business"], tag: "ব্যবসায় শিক্ষা", tagClass: "tag-bus" }
+      ]
+    },
+    {
+      date: "০৬/০৪/২০২৭",
+      day: "মঙ্গলবার",
+      items: [
+        { name: "১। গার্হস্থ্যবিজ্ঞান (তত্ত্বীয়)", code: "১৫১", groups: ["science", "arts", "business"], tag: "ঐচ্ছিক", tagClass: "tag-common" },
+        { name: "২। কৃষিশিক্ষা (তত্ত্বীয়)", code: "১৩৪", groups: ["science", "arts", "business"], tag: "ঐচ্ছিক", tagClass: "tag-common" },
+        { name: "৩। সঙ্গীত (তত্ত্বীয়)", code: "১৪৯", groups: ["science", "arts", "business"], tag: "ঐচ্ছিক", tagClass: "tag-common" },
+        { name: "৪। আরবি", code: "১২১", groups: ["arts"], tag: "ঐচ্ছিক", tagClass: "tag-common" },
+        { name: "৫। সংস্কৃত", code: "১২৩", groups: ["arts"], tag: "ঐচ্ছিক", tagClass: "tag-common" },
+        { name: "৬। পালি", code: "১২৪", groups: ["arts"], tag: "ঐচ্ছিক", tagClass: "tag-common" },
+        { name: "৭। শারীরিক শিক্ষা ও ক্রীড়া (তত্ত্বীয়)/শারীরিক শিক্ষা, স্বাস্থ্যবিজ্ঞান ও খেলাধুলা", code: "১৩৩", groups: ["science", "arts", "business"], tag: "ঐচ্ছিক", tagClass: "tag-common" },
+        { name: "৮। চারু ও কারুকলা (তত্ত্বীয়)", code: "১৪৮", groups: ["science", "arts", "business"], tag: "ঐচ্ছিক", tagClass: "tag-common" }
+      ]
+    },
+    {
+      date: "০৮/০৪/২০২৭",
+      day: "বৃহস্পতিবার",
+      items: [
+        { name: "১। হিসাববিজ্ঞান", code: "১৪৬", groups: ["business"], tag: "ব্যবসায় শিক্ষা", tagClass: "tag-bus" }
+      ]
+    },
+    {
+      date: "১১/০৪/২০২৭",
+      day: "রবিবার",
+      items: [
+        { name: "১। উচ্চতর গণিত (তত্ত্বীয়)", code: "১২৬", groups: ["science"], tag: "বিজ্ঞান", tagClass: "tag-sci" },
+        { name: "২। বিজ্ঞান", code: "১২৭", groups: ["arts", "business"], tag: "মানবিক/ব্যবসায়", tagClass: "tag-arts" }
+      ]
+    },
+    {
+      date: "১৩/০৪/২০২৭",
+      day: "মঙ্গলবার",
+      items: [
+        { name: "১। জীববিজ্ঞান (তত্ত্বীয়)", code: "১৩৮", groups: ["science"], tag: "বিজ্ঞান", tagClass: "tag-sci" },
+        { name: "২। অর্থনীতি", code: "১৪১", groups: ["arts"], tag: "মানবিক", tagClass: "tag-arts" }
+      ]
+    },
+    {
+      date: "১৫/০৪/২০২৭",
+      day: "বৃহস্পতিবার",
+      items: [
+        { name: "১। ইসলাম ও নৈতিক শিক্ষা/ইসলাম শিক্ষা", code: "১১১", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" },
+        { name: "২। হিন্দুধর্ম ও নৈতিক শিক্ষা/হিন্দুধর্ম শিক্ষা", code: "১১২", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" },
+        { name: "৩। বৌদ্ধধর্ম ও নৈতিক শিক্ষা/বৌদ্ধধর্ম শিক্ষা", code: "১১৩", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" },
+        { name: "৪। খ্রিষ্টধর্ম ও নৈতিক শিক্ষা/খ্রিষ্টধর্ম শিক্ষা", code: "১১৪", groups: ["science", "arts", "business"], tag: "আবশ্যিক", tagClass: "tag-common" }
+      ]
+    }
+  ];
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.remove("hidden");
+    btn.classList.add("active");
+  }
+
+  function renderRoutine() {
+    const group = document.getElementById("groupSelect").value;
+    const query = document.getElementById("searchBox").value.trim().toLowerCase();
+    const tbody = document.getElementById("routineTableBody");
+    tbody.innerHTML = "";
+
+    EXAM_SCHEDULE.forEach(slot => {
+      const filtered = slot.items.filter(item => {
+        const groupMatch = group === "all" || item.groups.includes(group);
+        const searchMatch = !query || item.name.toLowerCase().includes(query) || item.code.includes(query) || slot.date.includes(query);
+        return groupMatch && searchMatch;
+      });
+
+      if (filtered.length === 0) return;
+
+      const subjectsHtml = filtered.map(i => `
+        <div style="padding: 3px 0;">
+          ${i.name} <span class="group-tag ${i.tagClass}">${i.tag}</span>
+        </div>
+      `).join("");
+
+      const codesHtml = filtered.map(i => `<div><span class="code-badge">${i.code}</span></div>`).join("");
+
+      tbody.innerHTML += `
+        <tr>
+          <td class="center">
+            <span class="date-box">${slot.date}</span>
+            <span class="day-sub">${slot.day}</span>
+          </td>
+          <td>${subjectsHtml}</td>
+          <td class="center">${codesHtml}</td>
+        </tr>
+      `;
+    });
+
+    if (!tbody.innerHTML) {
+      tbody.innerHTML = `<tr><td colspan="3" class="center" style="color:#64748b; padding:18px;">কোনো পরীক্ষা পাওয়া যায়নি।</td></tr>`;
+    }
+  }
+
+  renderRoutine();
+</script>
+</body>
+</html>

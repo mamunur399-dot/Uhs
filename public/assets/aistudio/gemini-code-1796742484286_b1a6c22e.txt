@@ -1,0 +1,29 @@
+Build a complete, responsive Bangla web application (single-file HTML/CSS/JS) ready to be wrapped into a downloadable Android APK for Uttargram Dwimukhi High School (উত্তরগ্রাম দ্বি-মুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ), incorporating the 2027 Class Routine PDF data and all exact operational rules below:
+
+1. Dedicated "এসএসসি পরীক্ষার্থী ২০২৭" Option & Post-Annual-Exam Class Promotion:
+   - Add a dedicated option/section labeled "এসএসসি পরীক্ষার্থী ২০২৭" for current Class 10 students.
+   - Add a controlled "বার্ষিক পরীক্ষার রেজাল্টের পর শ্রেণি পরিবর্তন" (Class Promotion after Annual Exam Result) feature that promotes:
+     * Class 9 -> Class 10
+     * Class 7 -> Class 8
+     * Class 6 -> Class 7
+     * Current Class 10 -> "এসএসসি পরীক্ষার্থী ২০২৭"
+   - Include confirmation prompts, promotion history/log, and an Undo/Rollback option so accidental changes can be reverted safely.
+
+2. Class 6–10 Regular Routine (Starting 10:15 AM) vs. Extra Class / Coaching (Starting 10:00 AM):
+   - Keep the existing routine structure intact without altering prior schedules.
+   - Regular classes for Class 6 to Class 10 start at 10:15 AM (সকাল ১০:১৫ থেকে) with daily assembly from 10:00–10:15 AM (পরিচালনায়: কায়েম উদ্দিন), followed by periods 1 to 7 (1:20–2:00 break) based on the 2027 class routine (রবি ও সোম, মঙ্গল, বুধ, বৃহস্পতি) for teachers including ফজলুর রহমান, সেলিনা বেগম, কায়েম উদ্দীন শাহ, ছবি রানী মন্ডল, মাহফুজার রহমান, নয়ন কুমার মন্ডল, মাহবুবা খানম, অসিত চন্দ্র মন্ডল, সুমন কুমার মন্ডল, রিপন কুমার, রাশেদুল ইসলাম, মামুনুর রশিদ, আফরোজা নূরুজামাল / সুলতানা হোসেন, and রেজাউল ইসলাম.
+   - Extra classes / coaching start at 10:00 AM (সকাল ১০:০০ থেকে) on their separate schedule without changing regular class timings or routines.
+   - Provide clean views to check Class 6–10 routines, period times, and SSC 2027 extra/coaching classes separately.
+
+3. Dashboard Notifications with On/Off Toggle & Up/Down Movement:
+   - Show the extra class / coaching routine and live notices as notifications on the Dashboard.
+   - Include a master On/Off toggle to turn dashboard notifications ON or OFF.
+   - Allow moving/reordering each notification item UP and DOWN (উপরে-নিচে স্থানান্তর / মুভমেন্ট) as well as removing/dismissing individual notifications, persisting order and toggle state in localStorage.
+
+4. Role-Based Access: Block Question Paper Creation for Students & Guardians, Keep Live Class Active:
+   - Support role switching/login for Admin/Teacher, Student (শিক্ষার্থী), and Guardian/Parent (অভিভাবক).
+   - Completely block/hide/disable the Question Paper Creation / Generator (প্রশ্নপত্র তৈরি অপশন) for Student and Guardian roles (displaying a clear restriction message if restricted, while keeping it accessible to authorized teachers/admin).
+   - Keep the Live Class (লাইভ ক্লাস) module active and accessible so students and teachers can join/host live sessions.
+
+5. UI, Persistence & Android APK Packaging Readiness:
+   - Use clean Bangla typography (Hind Siliguri), mobile-first responsive design, localStorage persistence with JSON backup/restore, and clean structure compatible with Android WebView / Capacitor / PWA / Website-to-APK packaging.

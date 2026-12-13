@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>উত্তরগ্রাম দ্বি-মুখী উচ্চ বিদ্যালয় - রুটিন ও নম্বর এন্ট্রি</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --secondary: #0d6efd;
+      --accent: #b45309;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc3545;
+    }
+    * { box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 1.45rem; font-weight: 700; }
+    header p { margin: 4px 0 12px; font-size: 0.9rem; opacity: 0.95; }
+
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .nav-main-btn {
+      flex: 1;
+      min-width: 210px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-main-btn.active {
+      background: #fff;
+      color: var(--primary);
+      border-color: #fff;
+    }
+
+    .container { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .sub-tab-btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .sub-tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    label { font-size: 0.85rem; font-weight: 600; color: #334155; }
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .day-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .day-head {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 12px;
+      font-weight: 700;
+    }
+    .day-head.blue { background: #1e40af; }
+    .day-head.teal { background: #047857; }
+    .day-head.brown { background: #7c2d12; }
+
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+    .center-table th, .center-table td { text-align: center; }
+    td.text-left { text-align: left !important; }
+    th { background: #f8fafc; font-weight: 700; }
+
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+
+    .teacher-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mark-input {
+      width: 72px;
+      padding: 6px;
+      text-align: center;
+      font-weight: 600;
+      border: 1px solid #94a3b8;
+      border-radius: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .btn {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-blue { background: var(--secondary); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.82rem; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      z-index: 999;
+    }
+
+    @media print {
+      .no-print, header, .sub-tabs, .teacher-banner { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>উত্তরগ্রাম দ্বি-মুখী উচ্চ বিদ্যালয়</h1>
+    <p>মহাদেবপুর, নওগাঁ — ডিজিটাল ড্যাশবোর্ড, রুটিন ও নম্বর এন্ট্রি সিস্টেম</p>
+    <div class="main-nav">
+      <button id="btnDashboard" class="nav-main-btn active" onclick="switchSection('dashboardSec', this)">১. ড্যাশবোর্ড</button>
+      <button id="btnRoutine" class="nav-main-btn" onclick="switchSection('routineSec', this)">২. রুটিন (মডেল টেস্ট ও অতিরিক্ত ক্লাস)</button>
+      <button id="btnMarks" class="nav-main-btn" onclick="switchSection('marksSec', this)">৩. নম্বর এন্ট্রি (ওয়েবসাইট প্যানেল)</button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. CLEAN DASHBOARD ==================== -->
+  <section id="dashboardSec" class="container">
+    <div class="card">
+      <h2>বিদ্যালয় ড্যাশবোর্ড</h2>
+      <p style="margin:0 0 12px; color:#475569;">
+        পূর্বের এসএসসি মডেল টেস্ট ও অতিরিক্ত ক্লাস রুটিন ড্যাশবোর্ড থেকে সরানো হয়েছে। নতুন রুটিন দেখতে <strong>“রুটিন”</strong> মেনু এবং নম্বর এন্ট্রির জন্য <strong>“নম্বর এন্ট্রি”</strong> মেনু ব্যবহার করুন।
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+        <button class="btn btn-primary" onclick="document.getElementById('btnRoutine').click()">নতুন রুটিন দেখুন</button>
+        <button class="btn btn-blue" onclick="document.getElementById('btnMarks').click()">নম্বর এন্ট্রি শুরু করুন</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ROUTINE MENU ==================== -->
+  <section id="routineSec" class="container hidden">
+    <div class="sub-tabs no-print">
+      <button class="sub-tab-btn active" onclick="switchRoutineSub('modelTestTab', this)">এসএসসি ২০২৭ মডেল টেস্ট পরীক্ষার রুটিন</button>
+      <button class="sub-tab-btn" onclick="switchRoutineSub('extraClassTab', this)">২০২৭ এসএসসি অতিরিক্ত ক্লাস রুটিন</button>
+    </div>
+
+    <!-- A. SSC 2027 Model Test Exam Routine -->
+    <div id="modelTestTab" class="rt-sub-content">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0; border:none; padding:0;">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় — এসএসসি ২০২৭ মডেল টেস্ট পরীক্ষার রুটিন</h2>
+          <button class="btn btn-outline no-print" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button>
+        </div>
+        <p style="margin:6px 0 12px; font-weight:600; color:#334155;">পরীক্ষার সময়: সকাল ১০:০০ টা – দুপুর ০১:০০ টা</p>
+        <div class="table-wrap">
+          <table class="center-table">
+            <thead>
+              <tr>
+                <th>তারিখ</th>
+                <th>বার</th>
+                <th>সময়</th>
+                <th class="text-left">বিষয়</th>
+              </tr>
+            </thead>
+            <tbody id="modelTestBody"></tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>বিঃদ্রঃ</strong> সকল পরীক্ষার্থীকে পরীক্ষা শুরুর অন্তত ১৫ মিনিট পূর্বে নিজ নিজ আসন গ্রহণ করতে হবে।
+        </div>
+      </div>
+    </div>
+
+    <!-- B. 2027 SSC Extra Class Routine -->
+    <div id="extraClassTab" class="rt-sub-content hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0; border:none; padding:0;">২০২৭ সালের এস.এস.সি পরীক্ষার্থীদের অতিরিক্ত ক্লাস রুটিন (দৈনিক ৬টি পিরিয়ড)</h2>
+          <button class="btn btn-outline no-print" onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button>
+        </div>
+        <p style="margin:6px 0 14px; font-weight:600; color:#334155;">সময়কাল: সকাল ১০.০০ ঘটিকা – দুপুর ২.০০ ঘটিকা (রবিবার থেকে বৃহস্পতিবার)</p>
+
+        <div id="extraRoutineGrid" class="routine-grid"></div>
+
+        <div class="note-box">
+          <strong>বিঃদ্রঃ</strong> মূল রুটিনে ২য় ও ৩য় ঘণ্টা একত্রে দেখানো হয়েছে; প্রতিটি ঘণ্টাকে আলাদা ১টি করে ক্লাস ধরে মোট ৬টি ক্লাস সাজানো হয়েছে। কোনো পিরিয়ডে একাধিক বিষয় থাকলে শিক্ষার্থীরা নিজ নিজ শাখা/গ্রুপ ও ঐচ্ছিক বিষয় অনুযায়ী ক্লাসে অংশ নেবে।
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. WEBSITE-STYLE MARKS ENTRY ==================== -->
+  <section id="marksSec" class="container hidden">
+    <div class="sub-tabs no-print">
+      <button class="sub-tab-btn active" onclick="switchMarksSub('entryPanel', this)">১. নম্বর এন্ট্রি (শিক্ষক লগইন)</button>
+      <button class="sub-tab-btn" onclick="switchMarksSub('assignPanel', this)">২. বিষয় বরাদ্দ ও শিক্ষক পিন (Admin)</button>
+      <button class="sub-tab-btn" onclick="switchMarksSub('studentPanel', this)">৩. শিক্ষার্থী ও ফলাফল সারসংক্ষেপ</button>
+    </div>
+
+    <div id="entryPanel" class="mk-sub-content">
+      <div class="card">
+        <h2>নম্বর এন্ট্রি প্যানেল (UttargramBLhighschool.edu.bd আদলে)</h2>
+        <div class="grid-form no-print">
+          <div class="form-group">
+            <label>শিক্ষক নির্বাচন করুন</label>
+            <select id="loginTeacherSelect">
+              <option value="">-- শিক্ষক নির্বাচন করুন --</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>শিক্ষকের পিন (PIN)</label>
+            <input type="password" id="loginPinInput" placeholder="যেমন: 1234" />
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary" onclick="loginTeacher()">লগইন করুন</button>
+          </div>
+        </div>
+
+        <div id="teacherWorkspace" class="hidden">
+          <div class="teacher-banner">
+            <div>
+              <strong id="activeTeacherTitle" style="color:#065f46;"></strong>
+              <div style="font-size:0.85rem; color:#047857;">শুধুমাত্র আপনার নামে বরাদ্দকৃত শ্রেণি ও বিষয়ে নম্বর এন্ট্রি ও সংরক্ষণ করা যাবে।</div>
+            </div>
+            <button class="btn btn-danger no-print" onclick="logoutTeacher()">লগআউট</button>
+          </div>
+
+          <div class="grid-form no-print">
+            <div class="form-group">
+              <label>পরীক্ষার নাম</label>
+              <select id="examTypeSelect" onchange="renderMarksTable()">
+                <option value="মডেল টেস্ট পরীক্ষা - ২০২৭">মডেল টেস্ট পরীক্ষা - ২০২৭</option>
+                <option value="বার্ষিক পরীক্ষা - ২০২৬">বার্ষিক পরীক্ষা - ২০২৬</option>
+                <option value="অর্ধ-বার্ষিক পরীক্ষা - ২০২৬">অর্ধ-বার্ষিক পরীক্ষা - ২০২৬</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>শাখা / গ্রুপ</label>
+              <select id="groupSelect">
+                <option value="সাধারণ">সাধারণ</option>
+                <option value="বিজ্ঞান">বিজ্ঞান</option>
+                <option value="মানবিক">মানবিক</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>বরাদ্দকৃত শ্রেণি ও বিষয় নির্বাচন করুন</label>
+              <select id="assignedSubjectSelect" onchange="renderMarksTable()">
+                <option value="">-- শ্রেণি ও বিষয় নির্বাচন করুন --</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="marksSheetArea" class="hidden">
+            <div class="table-wrap">
+              <table class="center-table">
+                <thead>
+                  <tr>
+                    <th>রোল</th>
+                    <th>শিক্ষার্থীর নাম</th>
+                    <th>লিখিত / CQ</th>
+                    <th>বহুনির্বাচনি / MCQ</th>
+                    <th>ব্যবহারিক</th>
+                    <th>মোট নম্বর</th>
+                    <th>গ্রেড</th>
+                  </tr>
+                </thead>
+                <tbody id="marksTableBody"></tbody>
+              </table>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-primary" onclick="saveAllMarks()">নম্বর সংরক্ষণ করুন</button>
+              <button class="btn btn-blue" onclick="exportSubjectCSV()">CSV ডাউনলোড</button>
+              <button class="btn btn-outline" onclick="window.print()">প্রিন্ট / PDF করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="assignPanel" class="mk-sub-content hidden">
+      <div class="card">
+        <h2>শিক্ষক যুক্ত করুন</h2>
+        <div class="grid-form">
+          <div class="form-group">
+            <label>শিক্ষকের নাম</label>
+            <input type="text" id="newTeacherName" placeholder="শিক্ষকের নাম" />
+          </div>
+          <div class="form-group">
+            <label>পদবি</label>
+            <input type="text" id="newTeacherDesig" placeholder="সহকারী শিক্ষক" />
+          </div>
+          <div class="form-group">
+            <label>লগইন পিন (PIN)</label>
+            <input type="text" id="newTeacherPin" value="1234" />
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary" onclick="addTeacher()">শিক্ষক যোগ করুন</button>
+          </div>
+        </div>
+
+        <h2>শিক্ষককে শ্রেণি ও বিষয় বরাদ্দ দিন</h2>
+        <div class="grid-form">
+          <div class="form-group">
+            <label>শিক্ষক</label>
+            <select id="assignTeacherSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>শ্রেণি</label>
+            <select id="assignClassSelect">
+              <option value="ষষ্ঠ">ষষ্ঠ শ্রেণি</option>
+              <option value="সপ্তম">সপ্তম শ্রেণি</option>
+              <option value="অষ্টম">অষ্টম শ্রেণি</option>
+              <option value="নবম">নবম শ্রেণি</option>
+              <option value="দশম">দশম শ্রেণি</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>বিষয়</label>
+            <input type="text" id="assignSubjectName" placeholder="যেমন: গণিত / বাংলা ১ম পত্র" />
+          </div>
+          <div class="form-group">
+            <button class="btn btn-blue" onclick="assignSubject()">বরাদ্দ দিন</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="center-table">
+            <thead>
+              <tr>
+                <th>শিক্ষক</th>
+                <th>PIN</th>
+                <th>বরাদ্দকৃত শ্রেণি ও বিষয়</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="teacherListBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="studentPanel" class="mk-sub-content hidden">
+      <div class="card">
+        <h2>শিক্ষার্থী তালিকা ও ফলাফল</h2>
+        <div class="grid-form">
+          <div class="form-group">
+            <label>শ্রেণি</label>
+            <select id="stuClassSelect" onchange="renderStudentList()">
+              <option value="ষষ্ঠ">ষষ্ঠ শ্রেণি</option>
+              <option value="সপ্তম">সপ্তম শ্রেণি</option>
+              <option value="অষ্টম">অষ্টম শ্রেণি</option>
+              <option value="নবম">নবম শ্রেণি</option>
+              <option value="দশম" selected>দশম শ্রেণি</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>রোল</label>
+            <input type="number" id="stuRollInput" placeholder="রোল নম্বর" />
+          </div>
+          <div class="form-group">
+            <label>শিক্ষার্থীর নাম</label>
+            <input type="text" id="stuNameInput" placeholder="শিক্ষার্থীর নাম" />
+          </div>
+          <div class="form-group">
+            <button class="btn btn-primary" onclick="addStudent()">শিক্ষার্থী যোগ করুন</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="center-table">
+            <thead>
+              <tr>
+                <th>শ্রেণি</th>
+                <th>রোল</th>
+                <th>নাম</th>
+                <th>এন্ট্রিকৃত নম্বর সারসংক্ষেপ</th>
+                <th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="studentListBody"></tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="exportFullBackupJSON()">সম্পূর্ণ ব্যাকআপ (JSON)</button>
+          <label class="btn btn-blue" style="cursor:pointer;">
+            ব্যাকআপ রিস্টোর (JSON)
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const MODEL_TEST_2027 = [
+      { date: "১৭/১২/২৬", day: "বৃহস্পতিবার", time: "১০.০০ - ০১.০০", subject: "বাংলা ১ম পত্র" },
+      { date: "১৯/১২/২৬", day: "শনিবার", time: "১০.০০ - ০১.০০", subject: "বাংলা ২য় পত্র" },
+      { date: "২০/১২/২৬", day: "রবিবার", time: "১০.০০ - ০১.০০", subject: "ইংরেজি ১ম পত্র" },
+      { date: "২১/১২/২৬", day: "সোমবার", time: "১০.০০ - ০১.০০", subject: "ইংরেজি ২য় পত্র" },
+      { date: "২২/১২/২৬", day: "মঙ্গলবার", time: "১০.০০ - ০১.০০", subject: "ইসলাম ধর্ম / হিন্দু ধর্ম" },
+      { date: "২৩/১২/২৬", day: "বুধবার", time: "১০.০০ - ০১.০০", subject: "বাং. ও বিশ্বপরিচয় / বিজ্ঞান" },
+      { date: "২৪/১২/২৬", day: "বৃহস্পতিবার", time: "১০.০০ - ০১.০০", subject: "পদার্থবিজ্ঞান / ইতিহাস" },
+      { date: "২৬/১২/২৬", day: "শনিবার", time: "১০.০০ - ০১.০০", subject: "গণিত" },
+      { date: "২৭/১২/২৬", day: "রবিবার", time: "১০.০০ - ০১.০০", subject: "রসায়ন / ভূগোল" },
+      { date: "২৮/১২/২৬", day: "সোমবার", time: "১০.০০ - ০১.০০", subject: "জীববিজ্ঞান / পৌরনীতি" },
+      { date: "২৯/১২/২৬", day: "মঙ্গলবার", time: "১০.০০ - ০১.০০", subject: "উচ্চতর গণিত / কৃষি শিক্ষা" },
+      { date: "৩০/১২/২৬", day: "বুধবার", time: "১০.০০ - ০১.০০", subject: "তথ্য ও যোগাযোগ প্রযুক্তি" }
+    ];
+
+    const EXTRA_CLASS_2027 = [
+      {
+        title: "১. রবিবার ও সোমবার",
+        headClass: "",
+        periods: [
+          { p: "১ম", t: "১০.০০ – ১০.৪৫", s: "গণিত" },
+          { p: "২য়", t: "১০.৪৫ – ১১.২৫", s: "বাংলা ১ম" },
+          { p: "৩য়", t: "১১.২৫ – ১২.০৫", s: "ইংরেজি ১ম" },
+          { p: "৪র্থ", t: "১২.০৫ – ১২.৪৫", s: "বিজ্ঞান / বাংলাদেশ ও বিশ্বপরিচয় (বাংঃবিঃপরিঃ)" },
+          { p: "৫ম", t: "১২.৪৫ – ১.২৫", s: "ভূগোল / পদার্থবিজ্ঞান" },
+          { p: "৬ষ্ঠ", t: "১.২৫ – ২.০০", s: "পৌরনীতি / জীববিজ্ঞান" }
+        ]
+      },
+      {
+        title: "২. মঙ্গলবার",
+        headClass: "blue",
+        periods: [
+          { p: "১ম", t: "১০.০০ – ১০.৩৫", s: "আইসিটি" },
+          { p: "২য়", t: "১০.৩৫ – ১১.১৫", s: "ইতিহাস / রসায়ন" },
+          { p: "৩য়", t: "১১.১৫ – ১১.৫৫", s: "ইতিহাস / রসায়ন" },
+          { p: "৪র্থ", t: "১১.৫৫ – ১২.৩৫", s: "হিন্দুধর্ম / ইসলাম ধর্ম" },
+          { p: "৫ম", t: "১২.৩৫ – ১.১৫", s: "বাংলা ২য়" },
+          { p: "৬ষ্ঠ", t: "১.১৫ – ২.০০", s: "কৃষিশিক্ষা / উচ্চতর গণিত" }
+        ]
+      },
+      {
+        title: "৩. বুধবার",
+        headClass: "teal",
+        periods: [
+          { p: "১ম", t: "১০.০০ – ১০.৩৫", s: "গণিত" },
+          { p: "২য়", t: "১০.৩৫ – ১১.১৫", s: "ইতিহাস / রসায়ন" },
+          { p: "৩য়", t: "১১.১৫ – ১১.৫৫", s: "ইতিহাস / রসায়ন" },
+          { p: "৪র্থ", t: "১১.৫৫ – ১২.৩৫", s: "হিন্দুধর্ম / ইসলাম ধর্ম" },
+          { p: "৫ম", t: "১২.৩৫ – ১.১৫", s: "বাংলা ২য়" },
+          { p: "৬ষ্ঠ", t: "১.১৫ – ২.০০", s: "কৃষিশিক্ষা / উচ্চতর গণিত" }
+        ]
+      },
+      {
+        title: "৪. বৃহস্পতিবার",
+        headClass: "brown",
+        periods: [
+          { p: "১ম", t: "১০.০০ – ১০.৩৫", s: "গণিত" },
+          { p: "২য়", t: "১০.৩৫ – ১১.১৫", s: "ইতিহাস / রসায়ন" },
+          { p: "৩য়", t: "১১.১৫ – ১১.৫৫", s: "ইতিহাস / রসায়ন" },
+          { p: "৪র্থ", t: "১১.৫৫ – ১২.৩৫", s: "হিন্দুধর্ম / ইসলাম ধর্ম" },
+          { p: "৫ম", t: "১২.৩৫ – ১.১৫", s: "বাংলা ২য়" },
+          { p: "৬ষ্ঠ", t: "১.১৫ – ২.০০", s: "কৃষিশিক্ষা / উচ্চতর গণিত" }
+        ]
+      }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function switchSection(secId, btn) {
+      ["dashboardSec", "routineSec", "marksSec"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      document.getElementById(secId).classList.remove("hidden");
+      document.querySelectorAll(".nav-main-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function switchRoutineSub(tabId, btn) {
+      document.querySelectorAll(".rt-sub-content").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll("#routineSec .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.remove("hidden");
+      btn.classList.add("active");
+    }
+
+    function renderRoutines() {
+      const mtBody = document.getElementById("modelTestBody");
+      mtBody.innerHTML = MODEL_TEST_2027.map(r => `
+        <tr>
+          <td><strong>${r.date}</strong></td>
+          <td>${r.day}</td>
+          <td>${r.time}</td>
+          <td class="text-left"><strong>${r.subject}</strong></td>
+        </tr>
+      `).join("");
+
+      const ecGrid = document.getElementById("extraRoutineGrid");
+      ecGrid.innerHTML = EXTRA_CLASS_2027.map(d => `
+        <div class="day-box">
+          <div class="day-head ${d.headClass}">${d.title}</div>
+          <table>
+            <thead>
+              <tr><th>ঘণ্টা</th><th>সময়কাল</th><th>বিষয়সমূহ</th></tr>
+            </thead>
+            <tbody>
+              ${d.periods.map(p => `
+                <tr>
+                  <td><strong>${p.p}</strong></td>
+                  <td>${p.t}</td>
+                  <td>${p.s}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `).join("");
+    }
+
+    const DEFAULT_DATA = {
+      teachers: [
+        { id: "t1", name: "ফজলুর রহমান", desig: "প্রধান শিক্ষক", pin: "1111", assignments: [{ class: "দশম", subject: "বিজ্ঞান" }] },
+        { id: "t2", name: "মামুনুর রশিদ", desig: "সহকারী শিক্ষক", pin: "1234", assignments: [{ class: "দশম", subject: "রসায়ন" }, { class: "দশম", subject: "পদার্থবিজ্ঞান" }] },
+        { id: "t3", name: "আসগার আলী", desig: "সহকারী শিক্ষক", pin: "1234", assignments: [{ class: "দশম", subject: "গণিত" }, { class: "দশম", subject: "উচ্চতর গণিত" }] }
+      ],
+      students: [
+        { id: "s1", class: "দশম", roll: 1, name: "মোঃ রাফি ইসলাম" },
+        { id: "s2", class: "দশম", roll: 2, name: "সাদিয়া আক্তার" },
+        { id: "s3", class: "দশম", roll: 3, name: "তানভীর হাসান" }
+      ],
+      marks: {}
+    };
+
+    let appData = JSON.parse(localStorage.getItem("uttargram_portal_marks_2027")) || DEFAULT_DATA;
+    let loggedInTeacher = null;
+
+    function saveData() {
+      localStorage.setItem("uttargram_portal_marks_2027", JSON.stringify(appData));
+    }
+
+    function switchMarksSub(panelId, btn) {
+      document.querySelectorAll(".mk-sub-content").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll("#marksSec .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(panelId).classList.remove("hidden");
+      btn.classList.add("active");
+      refreshDropdowns();
+    }
+
+    function refreshDropdowns() {
+      const loginSel = document.getElementById("loginTeacherSelect");
+      const assignSel = document.getElementById("assignTeacherSelect");
+      const cur = loginSel.value;
+
+      loginSel.innerHTML = '<option value="">-- শিক্ষক নির্বাচন করুন --</option>';
+      assignSel.innerHTML = '<option value="">-- শিক্ষক নির্বাচন করুন --</option>';
+
+      appData.teachers.forEach(t => {
+        loginSel.innerHTML += `<option value="${t.id}">${t.name} (${t.desig})</option>`;
+        assignSel.innerHTML += `<option value="${t.id}">${t.name} (${t.desig})</option>`;
+      });
+      if (cur) loginSel.value = cur;
+
+      renderTeacherTable();
+      renderStudentList();
+    }
+
+    function loginTeacher() {
+      const tId = document.getElementById("loginTeacherSelect").value;
+      const pin = document.getElementById("loginPinInput").value.trim();
+      const teacher = appData.teachers.find(t => t.id === tId);
+      if (!teacher || teacher.pin !== pin) return showToast("সঠিক শিক্ষক ও পিন দিন।");
+
+      loggedInTeacher = teacher;
+      document.getElementById("teacherWorkspace").classList.remove("hidden");
+      document.getElementById("activeTeacherTitle").textContent = `লগইনকৃত শিক্ষক: ${teacher.name} (${teacher.desig})`;
+
+      const subSel = document.getElementById("assignedSubjectSelect");
+      subSel.innerHTML = '<option value="">-- শ্রেণি ও বিষয় নির্বাচন করুন --</option>';
+      teacher.assignments.forEach((a, i) => {
+        subSel.innerHTML += `<option value="${i}">${a.class} শ্রেণি — ${a.subject}</option>`;
+      });
+      document.getElementById("marksSheetArea").classList.add("hidden");
+      showToast("লগইন সফল হয়েছে!");
+    }
+
+    function logoutTeacher() {
+      loggedInTeacher = null;
+      document.getElementById("teacherWorkspace").classList.add("hidden");
+      document.getElementById("loginPinInput").value = "";
+    }
+
+    function getGrade(tot) {
+      if (tot >= 80) return "A+";
+      if (tot >= 70) return "A";
+      if (tot >= 60) return "A-";
+      if (tot >= 50) return "B";
+      if (tot >= 40) return "C";
+      if (tot >= 33) return "D";
+      return "F";
+    }
+
+    function renderMarksTable() {
+      if (!loggedInTeacher) return;
+      const idx = document.getElementById("assignedSubjectSelect").value;
+      const exam = document.getElementById("examTypeSelect").value;
+      const area = document.getElementById("marksSheetArea");
+      if (idx === "") return area.classList.add("hidden");
+
+      const assign = loggedInTeacher.assignments[idx];
+      const students = appData.students.filter(s => s.class === assign.class).sort((a, b) => a.roll - b.roll);
+      const tbody = document.getElementById("marksTableBody");
+
+      tbody.innerHTML = students.length ? students.map(stu => {
+        const key = `${exam}|${assign.class}|${assign.subject}|${stu.id}`;
+        const rec = appData.marks[key] || { cq: "", mcq: "", prac: "" };
+        const has = rec.cq !== "" || rec.mcq !== "" || rec.prac !== "";
+        const tot = (Number(rec.cq) || 0) + (Number(rec.mcq) || 0) + (Number(rec.prac) || 0);
+        return `
+          <tr data-stuid="${stu.id}">
+            <td><strong>${stu.roll}</strong></td>
+            <td class="text-left">${stu.name}</td>
+            <td><input type="number" min="0" max="100" class="mark-input cq-inp" value="${rec.cq}" oninput="recalcRow(this)" /></td>
+            <td><input type="number" min="0" max="50" class="mark-input mcq-inp" value="${rec.mcq}" oninput="recalcRow(this)" /></td>
+            <td><input type="number" min="0" max="50" class="mark-input prac-inp" value="${rec.prac}" oninput="recalcRow(this)" /></td>
+            <td class="row-total"><strong>${has ? tot : "-"}</strong></td>
+            <td class="row-grade">${has ? getGrade(tot) : "-"}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="7">এই শ্রেণিতে কোনো শিক্ষার্থী নেই।</td></tr>`;
+
+      area.classList.remove("hidden");
+    }
+
+    function recalcRow(inp) {
+      const tr = inp.closest("tr");
+      const cq = tr.querySelector(".cq-inp").value;
+      const mcq = tr.querySelector(".mcq-inp").value;
+      const prac = tr.querySelector(".prac-inp").value;
+      const has = cq !== "" || mcq !== "" || prac !== "";
+      const tot = (Number(cq) || 0) + (Number(mcq) || 0) + (Number(prac) || 0);
+      tr.querySelector(".row-total").innerHTML = `<strong>${has ? tot : "-"}</strong>`;
+      tr.querySelector(".row-grade").textContent = has ? getGrade(tot) : "-";
+    }
+
+    function saveAllMarks() {
+      if (!loggedInTeacher) return;
+      const idx = document.getElementById("assignedSubjectSelect").value;
+      const exam = document.getElementById("examTypeSelect").value;
+      const assign = loggedInTeacher.assignments[idx];
+
+      document.querySelectorAll("#marksTableBody tr[data-stuid]").forEach(tr => {
+        const stuId = tr.getAttribute("data-stuid");
+        const cq = tr.querySelector(".cq-inp").value;
+        const mcq = tr.querySelector(".mcq-inp").value;
+        const prac = tr.querySelector(".prac-inp").value;
+        const key = `${exam}|${assign.class}|${assign.subject}|${stuId}`;
+        if (cq === "" && mcq === "" && prac === "") delete appData.marks[key];
+        else appData.marks[key] = { cq, mcq, prac, by: loggedInTeacher.name };
+      });
+      saveData();
+      renderStudentList();
+      showToast(`${assign.subject} বিষয়ের নম্বর সংরক্ষিত হয়েছে!`);
+    }
+
+    function addTeacher() {
+      const name = document.getElementById("newTeacherName").value.trim();
+      const desig = document.getElementById("newTeacherDesig").value.trim() || "সহকারী শিক্ষক";
+      const pin = document.getElementById("newTeacherPin").value.trim() || "1234";
+      if (!name) return showToast("শিক্ষকের নাম লিখুন।");
+      appData.teachers.push({ id: "t_" + Date.now(), name, desig, pin, assignments: [] });
+      saveData();
+      document.getElementById("newTeacherName").value = "";
+      refreshDropdowns();
+      showToast("শিক্ষক যুক্ত হয়েছে!");
+    }
+
+    function assignSubject() {
+      const tId = document.getElementById("assignTeacherSelect").value;
+      const cls = document.getElementById("assignClassSelect").value;
+      const sub = document.getElementById("assignSubjectName").value.trim();
+      if (!tId || !sub) return showToast("শিক্ষক ও বিষয় দিন।");
+      const t = appData.teachers.find(x => x.id === tId);
+      if (!t.assignments.some(a => a.class === cls && a.subject === sub)) {
+        t.assignments.push({ class: cls, subject: sub });
+        saveData();
+        document.getElementById("assignSubjectName").value = "";
+        refreshDropdowns();
+        showToast("বিষয় বরাদ্দ দেওয়া হয়েছে।");
+      }
+    }
+
+    function removeAssignment(tId, i) {
+      const t = appData.teachers.find(x => x.id === tId);
+      t.assignments.splice(i, 1);
+      saveData();
+      refreshDropdowns();
+    }
+
+    function renderTeacherTable() {
+      document.getElementById("teacherListBody").innerHTML = appData.teachers.map(t => `
+        <tr>
+          <td class="text-left"><strong>${t.name}</strong><br><small>${t.desig}</small></td>
+          <td><code>${t.pin}</code></td>
+          <td class="text-left">${t.assignments.length ? t.assignments.map((a, i) => `<span class="badge" style="margin:2px;">${a.class}: ${a.subject} <b style="cursor:pointer;color:#dc3545;" onclick="removeAssignment('${t.id}',${i})">×</b></span>`).join(" ") : "নেই"}</td>
+          <td><button class="btn btn-danger" onclick="deleteTeacher('${t.id}')">মুছুন</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function deleteTeacher(tId) {
+      if (!confirm("শিক্ষককে মুছে ফেলতে চান?")) return;
+      appData.teachers = appData.teachers.filter(x => x.id !== tId);
+      saveData();
+      refreshDropdowns();
+    }
+
+    function addStudent() {
+      const cls = document.getElementById("stuClassSelect").value;
+      const roll = Number(document.getElementById("stuRollInput").value);
+      const name = document.getElementById("stuNameInput").value.trim();
+      if (!roll || !name) return showToast("রোল ও নাম দিন।");
+      appData.students.push({ id: "s_" + Date.now(), class: cls, roll, name });
+      saveData();
+      document.getElementById("stuRollInput").value = "";
+      document.getElementById("stuNameInput").value = "";
+      renderStudentList();
+      showToast("শিক্ষার্থী যুক্ত হয়েছে!");
+    }
+
+    function renderStudentList() {
+      const cls = document.getElementById("stuClassSelect").value;
+      const list = appData.students.filter(s => s.class === cls).sort((a, b) => a.roll - b.roll);
+      document.getElementById("studentListBody").innerHTML = list.map(s => {
+        const sum = [];
+        Object.keys(appData.marks).forEach(k => {
+          const p = k.split("|");
+          if (p[3] === s.id) {
+            const m = appData.marks[k];
+            const tot = (Number(m.cq) || 0) + (Number(m.mcq) || 0) + (Number(m.prac) || 0);
+            sum.push(`${p[2]}: ${tot} (${getGrade(tot)})`);
+          }
+        });
+        return `
+          <tr>
+            <td>${s.class}</td>
+            <td><strong>${s.roll}</strong></td>
+            <td class="text-left">${s.name}</td>
+            <td class="text-left">${sum.length ? sum.join(" | ") : "<small style='color:#64748b'>নম্বর নেই</small>"}</td>
+            <td><button class="btn btn-danger" onclick="deleteStudent('${s.id}')">মুছুন</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function deleteStudent(sId) {
+      if (!confirm("শিক্ষার্থীকে মুছে ফেলতে চান?")) return;
+      appData.students = appData.students.filter(x => x.id !== sId);
+      saveData();
+      renderStudentList();
+    }
+
+    function exportSubjectCSV() {
+      const idx = document.getElementById("assignedSubjectSelect").value;
+      const exam = document.getElementById("examTypeSelect").value;
+      const assign = loggedInTeacher.assignments[idx];
+      const students = appData.students.filter(s => s.class === assign.class).sort((a, b) => a.roll - b.roll);
+      let csv = "\uFEFFরোল,শিক্ষার্থীর নাম,লিখিত (CQ),বহুনির্বাচনি (MCQ),ব্যবহারিক,মোট নম্বর,গ্রেড\n";
+      students.forEach(s => {
+        const r = appData.marks[`${exam}|${assign.class}|${assign.subject}|${s.id}`] || { cq: "", mcq: "", prac: "" };
+        const tot = (Number(r.cq) || 0) + (Number(r.mcq) || 0) + (Number(r.prac) || 0);
+        csv += `${s.roll},"${s.name}",${r.cq || 0},${r.mcq || 0},${r.prac || 0},${tot},${getGrade(tot)}\n`;
+      });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `${assign.class}_${assign.subject}_Marks.csv`;
+      a.click();
+    }
+
+    function exportFullBackupJSON() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" }));
+      a.download = `Uttargram_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importBackupJSON(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = ev => {
+        try {
+          const p = JSON.parse(ev.target.result);
+          if (p.teachers && p.students && p.marks) {
+            appData = p;
+            saveData();
+            refreshDropdowns();
+            showToast("ব্যাকআপ রিস্টোর হয়েছে!");
+          }
+        } catch { showToast("ফাইল লোড করা যায়নি।"); }
+      };
+      rd.readAsText(f);
+    }
+
+    renderRoutines();
+    refreshDropdowns();
+  </script>
+</body>
+</html>
+```[cite: 6, 7, 8, 9, 10, 11]
+
+কপি করে সেভ করার পর এটি ব্রাউজারে খুললে বা Google AI Studio-তে দিলে কোনো ডাউনলোড লিংকের ওপর নির্ভর করতে হবে না।

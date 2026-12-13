@@ -1,0 +1,686 @@
+{
+  "entities": {
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authorized school staff member (Head Teacher admin or Assistant Teacher) managed by Admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Lowercase verified Google email address." },
+        "name": { "type": "string", "description": "Staff full name." },
+        "designation": { "type": "string", "description": "Staff designation (e.g., সহকারী শিক্ষক, প্রধান শিক্ষক)." },
+        "assignedClass": { "type": "string", "description": "Assigned class ('all' or '৬'..'১০')." },
+        "role": { "type": "string", "enum": ["admin", "teacher"] },
+        "addedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "designation", "assignedClass", "role", "addedByUid", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student academic profile enrolled in Classes 6 to 10 (no guardian phone exposed to non-admin staff).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Admin UID who created this record." },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "roll": { "type": "string" },
+        "name": { "type": "string" },
+        "admissionDate": { "type": "string", "format": "date" },
+        "guardian": { "type": "string" },
+        "phone": { "type": "string", "description": "Blank for non-admins; actual guardian phone isolated in student_contacts." },
+        "relation": { "type": "string", "enum": ["পিতা", "মাতা", "অভিভাবক"] },
+        "father": { "type": "string" },
+        "photoBase64": { "type": "string", "description": "Optional compact Base64 JPEG passport photo for Admit Card and directory." },
+        "photoUrl": { "type": "string", "description": "Optional verified HTTPS photo URL (e.g., from school website)." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "roll", "name", "guardian", "phone", "relation", "father", "createdAt", "updatedAt"]
+    },
+    "StudentContact": {
+      "title": "StudentContact",
+      "description": "Admin-only isolated collection containing guardian mobile numbers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "phone": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "phone", "updatedAt"]
+    },
+    "SchoolNotice": {
+      "title": "SchoolNotice",
+      "description": "Official school notices published by Admin and readable by every signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["সাধারণ", "পরীক্ষা", "ভর্তি", "ছুটি", "জরুরি"] },
+        "noticeDate": { "type": "string", "format": "date" },
+        "publishedByName": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "category", "noticeDate", "publishedByName", "pinned", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Shared live daily attendance sheet for a specific class and date with staff attribution.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "date": { "type": "string" },
+        "statuses": { "type": "object" },
+        "markedByUid": { "type": "string" },
+        "markedByName": { "type": "string" },
+        "markedByEmail": { "type": "string" },
+        "markedByRole": { "type": "string", "enum": ["admin", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "date", "statuses", "markedByUid", "markedByName", "markedByEmail", "markedByRole", "createdAt", "updatedAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Class 6 admission application managed exclusively by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "applicantUid": { "type": "string" },
+        "applicantEmail": { "type": "string" },
+        "name": { "type": "string" },
+        "englishName": { "type": "string" },
+        "dob": { "type": "string" },
+        "gender": { "type": "string" },
+        "father": { "type": "string" },
+        "mother": { "type": "string" },
+        "guardian": { "type": "string" },
+        "phone": { "type": "string" },
+        "relation": { "type": "string" },
+        "previousSchool": { "type": "string" },
+        "birthRegNo": { "type": "string" },
+        "applicationDate": { "type": "string" },
+        "address": { "type": "string" },
+        "fatherNid": { "type": "string" },
+        "motherNid": { "type": "string" },
+        "studentPhotoBase64": { "type": "string" },
+        "photoPdfName": { "type": "string" },
+        "parentsNidPdfName": { "type": "string" },
+        "birthRegPdfName": { "type": "string" },
+        "class5CertPdfName": { "type": "string" },
+        "testimonialPdfName": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "applicantUid", "applicantEmail", "name", "englishName", "dob", "gender", "father", "mother", "guardian", "phone", "relation", "previousSchool", "birthRegNo", "applicationDate", "address", "status", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Published exam marks for a student across up to 14 subjects with written (CQ), MCQ, and practical breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "examType": { "type": "string", "enum": ["অর্ধবার্ষিক", "বার্ষিক", "প্রাক-নির্বাচনী", "নির্বাচনী", "মডেল টেস্ট"] },
+        "subjectMarks": { "type": "object" },
+        "subjectCount": { "type": "integer" },
+        "total": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "resultDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentId", "examType", "subjectMarks", "subjectCount", "total", "published", "resultDate", "createdAt", "updatedAt"]
+    },
+    "ClassRoutineSlot": {
+      "title": "ClassRoutineSlot",
+      "description": "Weekly class routine slot readable by all signed-in school members, editable only by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "dayOfWeek": { "type": "string", "enum": ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শনিবার"] },
+        "periodNumber": { "type": "integer" },
+        "timeRange": { "type": "string" },
+        "subject": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string", "description": "Lowercase Gmail of the assigned teacher for targeted class period notifications." },
+        "room": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "dayOfWeek", "periodNumber", "timeRange", "subject", "teacherName", "room", "createdAt", "updatedAt"]
+    },
+    "SscCoachingSlot": {
+      "title": "SscCoachingSlot",
+      "description": "SSC examinees special coaching schedule readable by all verified signed-in users, editable only by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dayOfWeek": { "type": "string", "enum": ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শনিবার"] },
+        "batchName": { "type": "string", "enum": ["সকল ব্যাচ", "বিজ্ঞান", "মানবিক"] },
+        "timeRange": { "type": "string" },
+        "subject": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "room": { "type": "string" },
+        "topicNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dayOfWeek", "batchName", "timeRange", "subject", "teacherName", "room", "topicNote", "createdAt", "updatedAt"]
+    },
+    "SscCoachingLog": {
+      "title": "SscCoachingLog",
+      "description": "Extra-class completion log recorded by Staff/Admin so Admin can monitor when and whose coaching class occurred.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "slotId": { "type": "string" },
+        "coachingDate": { "type": "string" },
+        "dayOfWeek": { "type": "string", "enum": ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শনিবার"] },
+        "timeRange": { "type": "string" },
+        "subject": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "status": { "type": "string", "enum": ["completed", "ongoing", "cancelled"] },
+        "note": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "slotId", "coachingDate", "dayOfWeek", "timeRange", "subject", "teacherName", "status", "note", "recordedByName", "createdAt", "updatedAt"]
+    },
+    "ExamRoutineEntry": {
+      "title": "ExamRoutineEntry",
+      "description": "Exam timetable entry readable by all signed-in users and triggering local reminders.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "examType": { "type": "string", "enum": ["অর্ধবার্ষিক", "বার্ষিক", "প্রাক-নির্বাচনী", "নির্বাচনী", "মডেল টেস্ট"] },
+        "examDate": { "type": "string" },
+        "timeRange": { "type": "string" },
+        "subject": { "type": "string" },
+        "room": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "examType", "examDate", "timeRange", "subject", "room", "createdAt", "updatedAt"]
+    },
+    "ExamSyllabusEntry": {
+      "title": "ExamSyllabusEntry",
+      "description": "Exam syllabus entry readable by all signed-in users and triggering syllabus update notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "examType": { "type": "string", "enum": ["অর্ধবার্ষিক", "বার্ষিক", "প্রাক-নির্বাচনী", "নির্বাচনী", "মডেল টেস্ট"] },
+        "subject": { "type": "string" },
+        "topics": { "type": "string" },
+        "marksDistribution": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "examType", "subject", "topics", "marksDistribution", "createdAt", "updatedAt"]
+    },
+    "PortalLookupIndex": {
+      "title": "PortalLookupIndex",
+      "description": "Zero-trust SHA-256 lookup index mapping hashed guardian mobile or class+roll/name to matching studentIds.",
+      "type": "object",
+      "properties": {
+        "studentIds": { "type": "array", "items": { "type": "string" } },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentIds", "updatedAt"]
+    },
+    "ParentPortalProjection": {
+      "title": "ParentPortalProjection",
+      "description": "Sanitized per-student projection for parent/student read-only lookup without guardian phone exposure.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "roll": { "type": "string" },
+        "name": { "type": "string" },
+        "guardian": { "type": "string" },
+        "father": { "type": "string" },
+        "maskedPhone": { "type": "string" },
+        "publishedResults": { "type": "object" },
+        "photoBase64": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "schoolClass", "roll", "name", "guardian", "father", "maskedPhone", "publishedResults", "updatedAt"]
+    },
+    "HeadTeacherProfile": {
+      "title": "HeadTeacherProfile",
+      "description": "Public Head Teacher profile including office contact phone, email, and photo.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "designation": { "type": "string" },
+        "subject": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "messageBn": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "designation", "subject", "phone", "email", "photoBase64", "messageBn", "updatedAt"]
+    },
+    "PublicStaffProfile": {
+      "title": "PublicStaffProfile",
+      "description": "Public directory entry for school teachers and staff with photo, designation, and subject.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "designation": { "type": "string" },
+        "subject": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "displayOrder": { "type": "integer" },
+        "isHeadTeacher": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "designation", "subject", "phone", "email", "photoBase64", "displayOrder", "isHeadTeacher", "createdAt", "updatedAt"]
+    },
+    "DailyLessonTopic": {
+      "title": "DailyLessonTopic",
+      "description": "Daily class lesson title/topic posted by teachers or admin per class and period.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "lessonDate": { "type": "string" },
+        "periodNumber": { "type": "integer" },
+        "subject": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "details": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "lessonDate", "periodNumber", "subject", "lessonTitle", "details", "teacherName", "teacherEmail", "createdAt", "updatedAt"]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "School photo gallery entry uploaded by Admin and viewable by all signed-in users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "caption": { "type": "string" },
+        "photoDate": { "type": "string" },
+        "imageBase64": { "type": "string" },
+        "uploadedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "caption", "photoDate", "imageBase64", "uploadedByName", "createdAt", "updatedAt"]
+    },
+    "AppUpdateConfig": {
+      "title": "AppUpdateConfig",
+      "description": "Remote app update metadata & force-sync trigger stored under school_config/app_update.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "latestVersionCode": { "type": "integer" },
+        "latestVersionName": { "type": "string" },
+        "apkDownloadUrl": { "type": "string" },
+        "releaseNotesBn": { "type": "string" },
+        "forceSyncNonce": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "latestVersionCode", "latestVersionName", "apkDownloadUrl", "releaseNotesBn", "forceSyncNonce", "updatedAt"]
+    },
+    "PaymentAccountsConfig": {
+      "title": "PaymentAccountsConfig",
+      "description": "Official school fee collection accounts for bKash, Nagad, Rocket, and Bangladesh Krishi Bank stored under school_config/payment_accounts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bkashNumber": { "type": "string" },
+        "bkashType": { "type": "string" },
+        "nagadNumber": { "type": "string" },
+        "nagadType": { "type": "string" },
+        "rocketNumber": { "type": "string" },
+        "rocketType": { "type": "string" },
+        "krishiBankAccountName": { "type": "string" },
+        "krishiBankAccountNumber": { "type": "string" },
+        "krishiBankBranch": { "type": "string" },
+        "krishiBankRouting": { "type": "string" },
+        "examFeeDefault": { "type": "integer" },
+        "sessionFeeDefault": { "type": "integer" },
+        "admissionFeeDefault": { "type": "integer" },
+        "formFillupFeeDefault": { "type": "integer" },
+        "registrationFeeDefault": { "type": "integer" },
+        "utilityFeeDefault": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bkashNumber", "bkashType", "nagadNumber", "nagadType", "rocketNumber", "rocketType", "krishiBankAccountName", "krishiBankAccountNumber", "krishiBankBranch", "krishiBankRouting", "examFeeDefault", "sessionFeeDefault", "admissionFeeDefault", "formFillupFeeDefault", "registrationFeeDefault", "utilityFeeDefault", "updatedAt"]
+    },
+    "FeePaymentRecord": {
+      "title": "FeePaymentRecord",
+      "description": "Fee payment claim submitted by guardian/student with TrxID/slip number (never storing MFS PIN) and verified by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "payerEmail": { "type": "string" },
+        "studentName": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "roll": { "type": "string" },
+        "feeType": { "type": "string", "enum": ["পরীক্ষার ফি", "সেশন ফি", "ভর্তি ফি", "ফরম ফিলাপ ফি", "রেজিস্ট্রেশন ফি", "বিদ্যুৎ ও বিদ্যালয় ফি"] },
+        "paymentMethod": { "type": "string", "enum": ["বিকাশ", "নগদ", "রকেট", "কৃষি ব্যাংক"] },
+        "amountBdt": { "type": "integer" },
+        "transactionId": { "type": "string" },
+        "payerAccountMasked": { "type": "string" },
+        "paymentDate": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "verifiedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "payerEmail", "studentName", "schoolClass", "roll", "feeType", "paymentMethod", "amountBdt", "transactionId", "payerAccountMasked", "paymentDate", "receiptNumber", "note", "status", "verifiedByName", "createdAt", "updatedAt"]
+    },
+    "OnlineClassSession": {
+      "title": "OnlineClassSession",
+      "description": "Live online class session scheduled by staff/admin with HTTPS meeting link.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "meetingUrl": { "type": "string" },
+        "scheduledDate": { "type": "string" },
+        "timeRange": { "type": "string" },
+        "liveNow": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "subject", "title", "teacherName", "teacherEmail", "meetingUrl", "scheduledDate", "timeRange", "liveNow", "createdAt", "updatedAt"]
+    },
+    "RecordedClassVideo": {
+      "title": "RecordedClassVideo",
+      "description": "Recorded video class lecture uploaded by staff/admin (compact synced clip, HTTPS link, or local device lecture ref).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "subject": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailBase64": { "type": "string" },
+        "videoBase64": { "type": "string" },
+        "localFileRef": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "recordedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "subject", "title", "description", "teacherName", "teacherEmail", "videoUrl", "durationLabel", "recordedDate", "createdAt", "updatedAt"]
+    },
+    "LiveQuizSession": {
+      "title": "LiveQuizSession",
+      "description": "Live classroom interactive quiz session with digital board note and room code.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "subjectLine": { "type": "string" },
+        "topic": { "type": "string" },
+        "durationMinutes": { "type": "number" },
+        "boardNote": { "type": "string" },
+        "active": { "type": "boolean" },
+        "questionsJson": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "roomCode", "subjectLine", "topic", "durationMinutes", "boardNote", "active", "questionsJson", "teacherName", "teacherEmail", "createdAt", "updatedAt"]
+    },
+    "LiveQuizSubmission": {
+      "title": "LiveQuizSubmission",
+      "description": "Student instant quiz submission with calculated score, grade, and answer breakdown.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "studentName": { "type": "string" },
+        "roll": { "type": "string" },
+        "schoolClass": { "type": "string" },
+        "score": { "type": "number" },
+        "total": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string" },
+        "answersJson": { "type": "string" },
+        "submittedByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "roomCode", "studentName", "roll", "schoolClass", "score", "total", "percentage", "grade", "answersJson", "submittedByEmail", "createdAt"]
+    },
+    "SavedQuestionPaper": {
+      "title": "SavedQuestionPaper",
+      "description": "Staff-authored Bangla CQ/MCQ exam question paper saved for reuse and DOCX/PDF export.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "schoolClass": { "type": "string" },
+        "subject": { "type": "string" },
+        "examName": { "type": "string" },
+        "fullMarks": { "type": "string" },
+        "timeLabel": { "type": "string" },
+        "questionsJson": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "schoolClass", "subject", "examName", "fullMarks", "timeLabel", "questionsJson", "creatorName", "creatorEmail", "createdAt", "updatedAt"]
+    },
+    "TeacherSubjectAssignment": {
+      "title": "TeacherSubjectAssignment",
+      "description": "Explicit Admin-managed mapping authorizing a specific teacher to enter marks for a class and subject.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "subjectKey": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "teacherEmail", "teacherName", "schoolClass", "subjectKey", "subjectName", "createdAt", "updatedAt"]
+    },
+    "SubjectMarksSheet": {
+      "title": "SubjectMarksSheet",
+      "description": "Teacher-isolated subject-wise exam marks sheet with CQ, MCQ, Practical breakdown and lock state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "examType": { "type": "string" },
+        "subjectKey": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "updatedByEmail": { "type": "string" },
+        "locked": { "type": "boolean" },
+        "maxTotal": { "type": "number" },
+        "entryCount": { "type": "number" },
+        "resultDate": { "type": "string" },
+        "entries": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "examType", "subjectKey", "subjectName", "teacherEmail", "teacherName", "updatedByEmail", "locked", "maxTotal", "entryCount", "resultDate", "entries", "createdAt", "updatedAt"]
+    },
+    "ExamInstructionsConfig": {
+      "title": "ExamInstructionsConfig",
+      "description": "Editable common instructions displayed below Exam Routine and Admit Card (including exported PDFs), stored under school_config/exam_instructions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "routineInstructions": { "type": "string" },
+        "admitInstructions": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "routineInstructions", "admitInstructions", "updatedAt"]
+    },
+    "ChapterNote": {
+      "title": "ChapterNote",
+      "description": "Chapter-wise lecture note and optional study attachment (PDF/Doc/Image) filtered by class, subject, and date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "schoolClass": { "type": "string", "enum": ["৬", "৭", "৮", "৯", "১০", "এসএসসি পরীক্ষার্থী ২০২৭"] },
+        "subject": { "type": "string" },
+        "noteDate": { "type": "string" },
+        "chapterTitle": { "type": "string" },
+        "noteContent": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentMime": { "type": "string" },
+        "attachmentBase64": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "schoolClass", "subject", "noteDate", "chapterTitle", "noteContent", "attachmentName", "attachmentMime", "attachmentBase64", "teacherName", "teacherEmail", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/staff_directory/{emailId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Authorized Assistant Teachers & Admins keyed by lowercase email."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Shared school student academic directory (Classes 6-10). Admin writes; Staff reads (no phone PII)."
+    },
+    "/student_contacts/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentContact" },
+      "description": "Admin-only private guardian mobile numbers keyed by studentId."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/SchoolNotice" },
+      "description": "Official school notices. Admin writes; all signed-in users (Admin, Teacher, Guardian) read."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Shared live daily attendance per class & date. Admin & Assistant Teachers write; Parents get own child's date doc."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Class 6 admission applications managed by Admin only."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Shared up to 18-subject exam results (with CQ, MCQ, Practical). Admin writes; Staff reads."
+    },
+    "/teacher_assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/TeacherSubjectAssignment" },
+      "description": "Admin-assigned class+subject authorization per teacher; teachers read only their own assignments."
+    },
+    "/subject_marks_sheets/{sheetId}": {
+      "schema": { "$ref": "#/entities/SubjectMarksSheet" },
+      "description": "Subject-wise marks entry sheets isolated per teacher until locked; Admin reviews, unlocks, and merges into /results."
+    },
+    "/class_routines/{slotId}": {
+      "schema": { "$ref": "#/entities/ClassRoutineSlot" },
+      "description": "Shared weekly class routine. Admin writes; all signed-in users read."
+    },
+    "/ssc_coaching_routines/{slotId}": {
+      "schema": { "$ref": "#/entities/SscCoachingSlot" },
+      "description": "Shared SSC examinees special coaching routine. Admin writes; all signed-in users read."
+    },
+    "/ssc_coaching_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SscCoachingLog" },
+      "description": "Extra-class session occurrence and completion log; Staff record, Admin tracks and manages."
+    },
+    "/exam_routines/{entryId}": {
+      "schema": { "$ref": "#/entities/ExamRoutineEntry" },
+      "description": "Shared exam timetable. Admin writes; all signed-in users read."
+    },
+    "/exam_syllabi/{syllabusId}": {
+      "schema": { "$ref": "#/entities/ExamSyllabusEntry" },
+      "description": "Shared exam syllabi. Admin writes; all signed-in users read."
+    },
+    "/portal_index/{lookupHash}": {
+      "schema": { "$ref": "#/entities/PortalLookupIndex" },
+      "description": "SHA-256 lookup keys for parent child lookup (get-only, list denied)."
+    },
+    "/parent_portals/{studentId}": {
+      "schema": { "$ref": "#/entities/ParentPortalProjection" },
+      "description": "Sanitized child card & results for parent lookup (zero phone PII; readable by signed-in users)."
+    },
+    "/school_config/{configId}": {
+      "schema": { "$ref": "#/entities/HeadTeacherProfile" },
+      "description": "Public school config including Head Teacher profile (head_teacher), App Update metadata (app_update), payment accounts (payment_accounts), and editable exam/admit instructions (exam_instructions)."
+    },
+    "/staff_profiles/{staffId}": {
+      "schema": { "$ref": "#/entities/PublicStaffProfile" },
+      "description": "Public Teachers & Staff directory with photo, designation, and subject."
+    },
+    "/lesson_topics/{topicId}": {
+      "schema": { "$ref": "#/entities/DailyLessonTopic" },
+      "description": "Daily class lesson titles per class and period. Staff/Admin write; all signed-in users read."
+    },
+    "/photo_gallery/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "School photo gallery items. Admin writes; all signed-in users read."
+    },
+    "/fee_payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/FeePaymentRecord" },
+      "description": "Student fee payment submissions & digital receipts. Users submit pending claims & read their own; Admin verifies/rejects."
+    },
+    "/online_classes/{sessionId}": {
+      "schema": { "$ref": "#/entities/OnlineClassSession" },
+      "description": "Live online classes scheduled by school staff/admin. Readable by all signed-in users."
+    },
+    "/recorded_classes/{videoId}": {
+      "schema": { "$ref": "#/entities/RecordedClassVideo" },
+      "description": "Recorded video class lectures uploaded by school staff/admin. Readable by all signed-in users."
+    },
+    "/live_quiz_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/LiveQuizSession" },
+      "description": "Live classroom quiz sessions hosted by teachers/admin; readable by all signed-in users."
+    },
+    "/live_quiz_submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/LiveQuizSubmission" },
+      "description": "Live classroom quiz student submissions; staff read/reset all, guardians create and read own."
+    },
+    "/question_papers/{paperId}": {
+      "schema": { "$ref": "#/entities/SavedQuestionPaper" },
+      "description": "Exam question papers authored and managed by school staff/admin."
+    },
+    "/chapter_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/ChapterNote" },
+      "description": "Chapter-wise lecture notes and attached study files uploaded by staff/admin per class, subject, and date; readable by all verified signed-in users."
+    }
+  }
+}

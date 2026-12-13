@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় — স্কুল অ্যাপ</title>
+<style>
+:root{--navy:#12345a;--blue:#1769aa;--pale:#eef5fb;--green:#16834a;--red:#b42318;--ink:#172536}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#12345a,#1769aa);color:white;padding:22px 16px;text-align:center}
+header h1{font-size:clamp(21px,4vw,30px);margin:0 0 5px}header p{margin:0}
+.wrap{max-width:1150px;margin:auto;padding:16px}.panel{background:white;border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 3px 15px #132b4610}
+h2{font-size:20px;color:var(--navy);margin:0 0 14px}h3{font-size:17px;margin:10px 0}
+label{display:block;font-size:14px;font-weight:600;margin:8px 0 4px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}
+textarea{min-height:85px}button,.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;margin:5px 3px 5px 0}
+button.secondary{background:#e6edf5;color:var(--navy)}button.green{background:var(--green)}button.danger{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.tabs button{background:#dce8f4;color:#12345a}.tabs button.active{background:#12345a;color:white}
+.page{display:none}.page.active{display:block}.muted{color:#64748b;font-size:13px}.notice{background:#fff8e6;border:1px solid #f2d28a;padding:10px;border-radius:8px;font-size:14px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}th,td{border:1px solid #d8e0e9;padding:8px;text-align:left}th{background:#edf3f8}
+footer{text-align:center;color:#334e68;padding:22px 10px;font-weight:650;background:#e7eef6;margin-top:25px}
+.login{max-width:420px;margin:35px auto}.hidden{display:none!important}.pill{display:inline-block;background:#e4f2e9;color:#17623a;padding:3px 8px;border-radius:20px;font-size:12px}
+@media print{header,.tabs,.no-print,footer{display:none!important}.panel{box-shadow:none;border:0}.page{display:none!important}#questionPrint{display:block!important}.qcols{column-gap:24px}.qcols[data-cols="2"]{column-count:2}.qcols[data-cols="3"]{column-count:3}.qcols[data-cols="4"]{column-count:4}}
+</style></head>
+<body>
+<header><h1>উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়</h1><p>মহাদেবপুর, নওগাঁ | স্মার্ট স্কুল ব্যবস্থাপনা</p></header>
+<div class="wrap">
+<section id="login" class="panel login">
+<h2>লগইন</h2>
+<div class="notice">এটি পরীক্ষামূলক HTML ডেমো। নমুনা লগইন: <b>admin / admin123</b>, <b>teacher / teach123</b>। বাস্তব ব্যবহারে এগুলো বদলে সার্ভারভিত্তিক নিরাপদ লগইন বসাতে হবে।</div>
+<label>ব্যবহারকারীর নাম</label><input id="username" value="admin">
+<label>পাসওয়ার্ড</label><input id="password" type="password" value="admin123">
+<button onclick="login()">লগইন করুন</button><p id="loginMsg" class="muted"></p>
+</section>
+<div id="app" class="hidden">
+<div class="panel"><b id="who"></b><button class="secondary no-print" style="float:right" onclick="logout()">লগআউট</button><div style="clear:both"></div>
+<div class="tabs no-print" id="tabs">
+<button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">ড্যাশবোর্ড</button>
+<button data-page="marks" onclick="showPage('marks',this)">নম্বর এন্ট্রি</button>
+<button data-page="routine" onclick="showPage('routine',this)">SSC ২০২৭ রুটিন</button>
+<button data-page="notes" onclick="showPage('notes',this)">নোট ও আগামীকালের পড়া</button>
+<button data-page="question" onclick="showPage('question',this)">প্রশ্নপত্র জেনারেটর</button>
+<button data-page="schooldocs" class="admin-only" onclick="showPage('schooldocs',this)">স্কুল প্যাড/সনদ</button>
+<button data-page="settings" class="admin-only" onclick="showPage('settings',this)">অ্যাডমিন সেটিংস</button>
+</div></div>
+
+<section id="dashboard" class="page active panel"><h2>ড্যাশবোর্ড</h2>
+<div class="grid"><div class="panel"><b>নম্বর এন্ট্রি</b><p class="muted">শিক্ষকভিত্তিক নির্ধারিত বিষয় অনুযায়ী প্রবেশাধিকার।</p></div>
+<div class="panel"><b>কোচিং সময়</b><p>সকাল ১০:০০ – দুপুর ২:০০</p></div>
+<div class="panel"><b>শিক্ষাসামগ্রী</b><p class="muted">নোট, PDF ও আগামীকালের পড়া।</p></div></div>
+<p class="notice">নিরাপত্তা নোট: এই একক HTML ফাইলে ভূমিকা-ভিত্তিক নিয়ন্ত্রণটি কেবল ডেমো পর্যায়ের। ব্যবহারকারী ব্রাউজারের ডেটা/কোড পরিবর্তন করতে পারেন। প্রকৃত সুরক্ষার জন্য সার্ভার ও ডেটাবেজে একই অনুমতি যাচাই বাধ্যতামূলক।</p>
+</section>
+
+<section id="marks" class="page panel"><h2>বিষয়ভিত্তিক নম্বর এন্ট্রি</h2>
+<div class="grid"><div><label>শ্রেণি</label><select id="mClass"><option>দশম</option><option>নবম</option><option>অষ্টম</option><option>সপ্তম</option><option>ষষ্ঠ</option></select></div>
+<div><label>পরীক্ষা</label><select id="exam"><option>অর্ধবার্ষিক</option><option>বার্ষিক</option><option>নির্বাচনী</option><option>মডেল টেস্ট</option></select></div>
+<div><label>বিষয়</label><select id="subject"></select></div>
+<div><label>রোল</label><input id="roll" placeholder="শিক্ষার্থীর রোল"></div>
+<div><label>শিক্ষার্থীর নাম</label><input id="studentName" placeholder="নাম"></div>
+<div><label>প্রাপ্ত নম্বর</label><input id="score" type="number" min="0" max="100"></div></div>
+<button onclick="saveMark()">নম্বর সংরক্ষণ</button>
+<h3>সংরক্ষিত নম্বর</h3><div id="marksList"></div>
+<p class="muted">শিক্ষকের বিষয় নির্ধারণ অ্যাডমিন সেটিংসে করা হবে। শিক্ষক অন্য বিষয়ের নম্বর দেখতে/এন্ট্রি করতে পারবেন না—এই HTML ডেমোতে নির্বাচিত বিষয় সীমাবদ্ধ করে দেখানো হয়।</p>
+</section>
+
+<section id="routine" class="page panel"><h2>২০২৭ এসএসসি কোচিং রুটিন</h2>
+<p><b>সময়:</b> সকাল ১০:০০টা থেকে দুপুর ২:০০টা</p><div id="routineTable"></div>
+<p class="muted">প্রথম ৩টি পিরিয়ড ৪৫ মিনিট; পরবর্তী পিরিয়ড ৪০ মিনিট। বিরতির সময়সূচি মোট সময়ের মধ্যে রাখা হয়েছে।</p>
+<button class="secondary" onclick="notifyTest()">ক্লাস শুরুর নোটিফিকেশন পরীক্ষা</button><span id="notifyMsg" class="muted"></span>
+</section>
+
+<section id="notes" class="page panel"><h2>গুরুত্বপূর্ণ নোটস / আগামীকালের পড়া</h2>
+<div class="grid"><div><label>শ্রেণি</label><select id="nClass"><option>সব শ্রেণি</option><option>দশম</option><option>নবম</option><option>অষ্টম</option><option>সপ্তম</option><option>ষষ্ঠ</option></select></div>
+<div><label>বিষয়</label><input id="nSubject" placeholder="যেমন: রসায়ন"></div></div>
+<label>শিরোনাম</label><input id="nTitle" placeholder="আগামীকালের পড়া / গুরুত্বপূর্ণ নোট">
+<label>বিস্তারিত</label><textarea id="nBody" placeholder="পড়ার অধ্যায়, পৃষ্ঠা, কাজ বা নির্দেশনা লিখুন"></textarea>
+<label>ফাইল (PDF/ছবি/ডকুমেন্ট)</label><input id="nFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+<button onclick="addNote()">নোট প্রকাশ করুন</button><div id="notesList"></div>
+<p class="muted">এই ডেমোতে নোট ব্রাউজারের localStorage-এ থাকে। বড় ফাইল/সবার কাছে প্রকাশের জন্য সার্ভার স্টোরেজ প্রয়োজন।</p>
+</section>
+
+<section id="question" class="page panel"><h2>এআই প্রশ্নপত্র জেনারেটর</h2>
+<div class="notice">Gemini API কী HTML ফাইলে লিখে প্রকাশ করবেন না। নিরাপদ ব্যবহারে API কল সার্ভার/ব্যাকএন্ড থেকে করতে হবে। নিচের অংশটি প্রশ্নের খসড়া তৈরি ও প্রিন্ট লেআউটের ডেমো।</div>
+<div class="grid"><div><label>শ্রেণি</label><select id="qClass"><option>দশম</option><option>নবম</option><option>অষ্টম</option></select></div><div><label>বিষয়</label><input id="qSubject" value="রসায়ন"></div><div><label>অধ্যায়/বিষয়বস্তু</label><input id="qTopic" placeholder="যেমন: রাসায়নিক বন্ধন"></div><div><label>প্রিন্ট কলাম</label><select id="columns"><option value="2">২ কলাম</option><option value="3">৩ কলাম</option><option value="4">৪ কলাম</option></select></div></div>
+<label>প্রশ্ন/নির্দেশনা</label><textarea id="qPrompt" placeholder="কতটি MCQ, সংক্ষিপ্ত ও সৃজনশীল প্রশ্ন চান লিখুন"></textarea>
+<button onclick="draftQuestions()">প্রশ্নের খসড়া তৈরি</button><button class="green" onclick="window.print()">প্রিন্ট / PDF</button>
+<div id="questionPrint" class="panel"><h3 id="qHeading">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়</h3><div id="qOutput" class="qcols" data-cols="2">প্রশ্নের খসড়া এখানে দেখা যাবে।</div></div>
+</section>
+
+<section id="schooldocs" class="page panel"><h2>স্কুল প্যাড ও সনদ সম্পাদনা</h2>
+<div class="notice">শুধুমাত্র Admin-এর জন্য। বাস্তব ব্যবস্থায় এই অনুমতি সার্ভারেও যাচাই করতে হবে।</div>
+<label>প্যাড/সনদের শিরোনাম</label><input id="docTitle" value="উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়">
+<label>ঠিকানা</label><input id="docAddress" value="মহাদেবপুর, নওগাঁ">
+<label>নমুনা লেখা</label><textarea id="docText">এই মর্মে প্রত্যয়ন করা যাচ্ছে যে...</textarea>
+<button onclick="saveDocs()">পরিবর্তন সংরক্ষণ</button><p id="docMsg" class="muted"></p>
+</section>
+
+<section id="settings" class="page panel"><h2>অ্যাডমিন সেটিংস — শিক্ষক ও বিষয় নির্ধারণ</h2>
+<div class="grid"><div><label>শিক্ষকের ইউজারনেম</label><input id="newTeacher" placeholder="যেমন teacher2"></div><div><label>পাসওয়ার্ড</label><input id="newPass" placeholder="অস্থায়ী পাসওয়ার্ড"></div><div><label>নির্ধারিত বিষয়</label><select id="assignedSubject"><option>বাংলা</option><option>ইংরেজি</option><option>গণিত</option><option>ভৌত বিজ্ঞান</option><option>রসায়ন</option><option>জীববিজ্ঞান</option><option>বাংলাদেশ ও বিশ্বপরিচয়</option><option>ধর্ম</option></select></div></div>
+<button onclick="addTeacher()">শিক্ষক যুক্ত করুন</button>
+<hr>
+<h3>বিষয় নির্বাচন ও শিক্ষক নির্ধারণ</h3>
+<div class="grid">
+  <div><label>বিষয় নির্বাচন করুন</label><select id="adminSubjectChooser" onchange="renderSubjectAssignments()"></select></div>
+  <div><label>শিক্ষক নির্বাচন করুন</label><select id="teacherChooser"></select></div>
+</div>
+<button onclick="assignExistingTeacher()">নির্বাচিত বিষয়ে শিক্ষক নির্ধারণ করুন</button>
+<div id="subjectAssignmentList"></div>
+<div id="teacherList"></div>
+<h3>অ্যাপ প্রস্তুতকারক পরিচিতি</h3><p><b>মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান) — উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ</b></p>
+</section>
+</div></div>
+<footer>মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান) — উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ</footer>
+<script>
+const defaultUsers={admin:{password:'admin123',role:'admin',subject:'সব বিষয়'},teacher:{password:'teach123',role:'teacher',subject:'ভৌত বিজ্ঞান'}};
+let users=JSON.parse(localStorage.getItem('ug_users')||'null')||defaultUsers;
+let currentUser=null,marks=JSON.parse(localStorage.getItem('ug_marks')||'[]'),notes=JSON.parse(localStorage.getItem('ug_notes')||'[]');
+const subjects=['বাংলা','ইংরেজি','গণিত','ভৌত বিজ্ঞান','রসায়ন','জীববিজ্ঞান','বাংলাদেশ ও বিশ্বপরিচয়','ধর্ম'];
+function persist(){localStorage.setItem('ug_users',JSON.stringify(users));localStorage.setItem('ug_marks',JSON.stringify(marks));localStorage.setItem('ug_notes',JSON.stringify(notes))}
+function login(){let u=document.getElementById('username').value.trim(),p=document.getElementById('password').value;if(users[u]&&users[u].password===p){currentUser={name:u,...users[u]};document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('who').textContent='লগইন: '+u+' | '+(currentUser.role==='admin'?'অ্যাডমিন':'শিক্ষক — '+currentUser.subject);document.querySelectorAll('.admin-only').forEach(e=>e.classList.toggle('hidden',currentUser.role!=='admin'));let s=document.getElementById('subject');s.innerHTML='';(currentUser.role==='admin'?subjects:[currentUser.subject]).forEach(x=>s.add(new Option(x,x)));renderMarks();renderNotes();renderRoutine();renderTeachers()}else document.getElementById('loginMsg').textContent='ইউজারনেম বা পাসওয়ার্ড সঠিক নয়।'}
+function logout(){currentUser=null;document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden')}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='marks')renderMarks();if(id==='notes')renderNotes();if(id==='routine')renderRoutine()}
+function saveMark(){let sub=document.getElementById('subject').value;if(currentUser.role==='teacher'&&sub!==currentUser.subject){alert('আপনি শুধু নিজের নির্ধারিত বিষয়ে নম্বর দিতে পারবেন।');return}let item={cls:mClass.value,exam:exam.value,subject:sub,roll:roll.value,name:studentName.value,score:score.value,by:currentUser.name};if(!item.roll||!item.name||item.score===''){alert('সব তথ্য পূরণ করুন');return}marks.push(item);persist();renderMarks();score.value=''}
+function renderMarks(){let arr=marks.filter(m=>currentUser.role==='admin'||m.subject===currentUser.subject);document.getElementById('marksList').innerHTML=arr.length?'<table><tr><th>শ্রেণি</th><th>রোল</th><th>নাম</th><th>বিষয়</th><th>পরীক্ষা</th><th>নম্বর</th></tr>'+arr.map(m=>`<tr><td>${m.cls}</td><td>${m.roll}</td><td>${esc(m.name)}</td><td>${m.subject}</td><td>${m.exam}</td><td>${m.score}</td></tr>`).join('')+'</table>':'<p class="muted">এখনও কোনো নম্বর নেই।</p>'}
+function renderRoutine(){let starts=['১০:০০','১০:৪৫','১১:৩০','১২:১৫','১২:৫৫','১:৩৫'];let ends=['১০:৪৫','১১:৩০','১২:১৫','১২:৫৫','১:৩৫','২:১৫'];let durations=[45,45,45,40,40,40];let rows=starts.map((s,i)=>`<tr><td>${i+1}</td><td>${s}</td><td>${ends[i]}</td><td>${durations[i]} মিনিট</td><td><input placeholder="বিষয় / শিক্ষক"></td></tr>`).join('');document.getElementById('routineTable').innerHTML='<table><tr><th>পিরিয়ড</th><th>শুরু</th><th>শেষ</th><th>সময়</th><th>বিষয় / শিক্ষক</th></tr>'+rows+'</table><p class="muted">দ্রষ্টব্য: ১০টা–২টার মধ্যে ৬টি পিরিয়ডের হিসাব করলে ৪৫+৪৫+৪৫+৪০+৪০+৪০ = ২৫৫ মিনিট; ৪ ঘণ্টায় ২৪০ মিনিট। তাই ৬টি পিরিয়ড একসঙ্গে সম্ভব নয়। নিচের ডেমোতে সময়ের অসামঞ্জস্য দেখানো হয়েছে—চূড়ান্ত রুটিনের জন্য পিরিয়ড সংখ্যা/বিরতি ঠিক করতে হবে।</p>'}
+function notifyTest(){let el=document.getElementById('notifyMsg');if('Notification'in window){Notification.requestPermission().then(p=>{if(p==='granted')new Notification('কোচিং ক্লাস শুরু',{body:'উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় — ক্লাস শুরু হয়েছে।'});else el.textContent='ব্রাউজারে নোটিফিকেশন অনুমতি দেওয়া হয়নি।'})}else el.textContent='এই ব্রাউজারে নোটিফিকেশন সমর্থিত নয়।'}
+function addNote(){let title=nTitle.value.trim(),body=nBody.value.trim(),f=nFile.files[0];if(!title||!body){alert('শিরোনাম ও বিস্তারিত লিখুন');return}if(f&&f.size>500000){alert('ডেমোতে ফাইল ৫০০KB-এর কম রাখুন।');return}let note={cls:nClass.value,subject:nSubject.value,title,body,fileName:f?f.name:'',date:new Date().toLocaleString('bn-BD'),by:currentUser.name};notes.unshift(note);persist();renderNotes();nTitle.value='';nBody.value='';nFile.value=''}
+function renderNotes(){document.getElementById('notesList').innerHTML=notes.map(n=>`<div class="panel"><span class="pill">${n.cls}</span> <b>${esc(n.title)}</b><p>${esc(n.subject)} · ${n.date}</p><p>${esc(n.body)}</p>${n.fileName?'<small>সংযুক্ত ফাইল: '+esc(n.fileName)+'</small>':''}<p class="muted">প্রকাশক: ${esc(n.by)}</p></div>`).join('')||'<p class="muted">কোনো নোট প্রকাশ করা হয়নি।</p>'}
+function draftQuestions(){let c=qClass.value,s=qSubject.value,t=qTopic.value,p=qPrompt.value;document.getElementById('qHeading').textContent=`উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় | ${c} | ${s} | ${t}`;let out=`${p||'নির্দেশনা অনুযায়ী প্রশ্নের খসড়া তৈরি করুন।'}\n\n১. ${t||s} বিষয়ে একটি সংজ্ঞা লেখ।\n\n২. ${t||s} বিষয়টির দুটি বৈশিষ্ট্য লেখ।\n\n৩. বিষয়টির বাস্তব প্রয়োগ ব্যাখ্যা কর।\n\n৪. একটি উদাহরণসহ বিশ্লেষণ কর।\n\n[এটি নমুনা খসড়া; Gemini AI থেকে তৈরি উত্তর নয়। Gemini সংযোগের জন্য নিরাপদ ব্যাকএন্ড প্রয়োজন।}`;document.getElementById('qOutput').textContent=out;document.getElementById('qOutput').dataset.cols=columns.value}
+function addTeacher(){if(currentUser.role!=='admin')return;let u=newTeacher.value.trim(),p=newPass.value,sub=assignedSubject.value;if(!u||!p){alert('ইউজারনেম ও পাসওয়ার্ড দিন');return}if(users[u]){alert('এই ইউজারনেম আছে');return}users[u]={password:p,role:'teacher',subject:sub};persist();renderTeachers();newTeacher.value='';newPass.value=''}
+function renderTeachers(){let el=document.getElementById('teacherList');if(!el)return;el.innerHTML='<h3>শিক্ষক তালিকা</h3><table><tr><th>ইউজারনেম</th><th>নির্ধারিত বিষয়</th><th>ভূমিকা</th></tr>'+Object.entries(users).map(([u,v])=>`<tr><td>${esc(u)}</td><td>${esc(v.subject||'—')}</td><td>${esc(v.role)}</td></tr>`).join('')+'</table>';renderSubjectControls()}
+function renderSubjectControls(){let sub=document.getElementById('adminSubjectChooser'),teacher=document.getElementById('teacherChooser');if(!sub||!teacher)return;let oldSub=sub.value,oldTeacher=teacher.value;sub.innerHTML=subjects.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(subjects.includes(oldSub))sub.value=oldSub;let names=Object.entries(users).filter(([u,v])=>v.role==='teacher').map(([u])=>u);teacher.innerHTML=names.map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join('');if(names.includes(oldTeacher))teacher.value=oldTeacher;renderSubjectAssignments()}
+function assignExistingTeacher(){if(!currentUser||currentUser.role!=='admin'){alert('শুধু Admin এই কাজ করতে পারবেন।');return}let sub=document.getElementById('adminSubjectChooser').value,u=document.getElementById('teacherChooser').value;if(!u||!users[u]||users[u].role!=='teacher'){alert('আগে শিক্ষক যুক্ত করুন।');return}users[u].subject=sub;persist();renderTeachers();document.getElementById('who').textContent='লগইন: '+currentUser.name+' | অ্যাডমিন';alert(u+' শিক্ষককে '+sub+' বিষয়ে নির্ধারণ করা হয়েছে।')}
+function renderSubjectAssignments(){let el=document.getElementById('subjectAssignmentList'),sub=document.getElementById('adminSubjectChooser')?.value;if(!el||!sub)return;let assigned=Object.entries(users).filter(([u,v])=>v.role==='teacher'&&v.subject===sub).map(([u])=>u);el.innerHTML='<p><b>'+esc(sub)+' :</b> '+(assigned.length?assigned.map(esc).join(', '):'এখনও কোনো শিক্ষক নির্ধারণ করা হয়নি।')+'</p>'}
+function saveDocs(){if(currentUser.role!=='admin'){alert('শুধু Admin');return}localStorage.setItem('ug_doc_title',docTitle.value);localStorage.setItem('ug_doc_address',docAddress.value);localStorage.setItem('ug_doc_text',docText.value);docMsg.textContent='ডেমো ব্রাউজারে সংরক্ষিত হয়েছে।'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script></body></html>

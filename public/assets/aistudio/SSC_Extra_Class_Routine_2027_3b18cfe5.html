@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>উত্তরগ্রাম দ্বি-মুখী উচ্চ বিদ্যালয় - এস.এস.সি অতিরিক্ত ক্লাস রুটিন ২০২৭</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --secondary: #0d6efd;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc3545;
+    }
+    * { box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 1.4rem; font-weight: 700; }
+    header p { margin: 4px 0 0; font-size: 0.9rem; opacity: 0.95; }
+
+    .container { max-width: 1050px; margin: 16px auto; padding: 0 12px; }
+
+    /* Live Status Banner */
+    .live-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .live-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .filter-group { flex: 1; min-width: 170px; display: flex; flex-direction: column; gap: 3px; }
+    label { font-size: 0.84rem; font-weight: 600; color: #334155; }
+    select, input {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    /* Routine Cards */
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .day-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .day-header {
+      background: #0f5132;
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .day-header.alt { background: #1e40af; }
+    .day-header.alt2 { background: #047857; }
+    .day-header.alt3 { background: #7c2d12; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 9px 10px; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; font-size: 0.85rem; }
+    tr:last-child td { border-bottom: none; }
+    .period-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .time-text { font-size: 0.84rem; color: #475569; white-space: nowrap; }
+    .sub-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    .teacher-tag {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .highlight-row { background: #fef9c3 !important; }
+
+    /* Note Box */
+    .note-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: #78350f;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-blue { background: var(--secondary); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-danger { background: var(--danger); color: #fff; padding: 5px 10px; font-size: 0.8rem; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      z-index: 999;
+    }
+
+    @media print {
+      .no-print, .nav-tabs, .filter-bar, .live-banner { display: none !important; }
+      body { background: #fff; }
+      .day-card { break-inside: avoid; box-shadow: none; border: 1px solid #000; }
+      .day-header { background: #eee !important; color: #000 !important; border-bottom: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>উত্তরগ্রাম দ্বি-মুখী উচ্চ বিদ্যালয়</h1>
+  <p>২০২৭ সালের এস.এস.সি পরীক্ষার্থীদের অতিরিক্ত ক্লাস রুটিন (দৈনিক ৬টি পিরিয়ড | সকাল ১০:০০ – দুপুর ২:০০)</p>
+</header>
+
+<div class="container">
+  <!-- Live Status Banner -->
+  <div class="live-banner">
+    <div>
+      <span class="live-badge" id="todayNameBadge">আজকের সময়সূচি</span>
+      <strong id="liveStatusText" style="margin-left: 8px; font-size: 0.95rem;">লোড হচ্ছে...</strong>
+    </div>
+    <div class="no-print" style="display:flex; gap:8px;">
+      <button class="btn btn-outline" onclick="window.print()">প্রিন্ট রুটিন</button>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('viewTab', this)">১. অতিরিক্ত ক্লাস রুটিন</button>
+    <button class="tab-btn" onclick="switchTab('masterTableTab', this)">২. পূর্ণাঙ্গ সাপ্তাহিক ছক</button>
+    <button class="tab-btn" onclick="switchTab('editTab', this)">৩. রুটিন ও শিক্ষক সম্পাদনা</button>
+  </div>
+
+  <!-- TAB 1: CARD VIEW WITH GROUP & DAY FILTER -->
+  <div id="viewTab" class="tab-content">
+    <div class="filter-bar no-print">
+      <div class="filter-group">
+        <label>বার নির্বাচন করুন</label>
+        <select id="dayFilter" onchange="renderRoutineCards()">
+          <option value="all">সকল বার (রবিবার - বৃহস্পতিবার)</option>
+          <option value="রবি ও সোম">রবিবার ও সোমবার</option>
+          <option value="মঙ্গলবার">মঙ্গলবার</option>
+          <option value="বুধবার">বুধবার</option>
+          <option value="বৃহস্পতিবার">বৃহস্পতিবার</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>শাখা / গ্রুপ অনুযায়ী ফিল্টার</label>
+        <select id="groupFilter" onchange="renderRoutineCards()">
+          <option value="all">সকল বিভাগ (বিজ্ঞান ও মানবিক)</option>
+          <option value="science">বিজ্ঞান বিভাগ (পদার্থ, রসায়ন, জীববিজ্ঞান, উচ্চতর গণিত)</option>
+          <option value="arts">মানবিক বিভাগ (বাংঃবিঃপরিঃ, ভূগোল, পৌরনীতি, ইতিহাস, কৃষি)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>বিষয় বা শিক্ষক খুঁজুন</label>
+        <input type="text" id="searchInput" placeholder="যেমন: গণিত, রসায়ন, আসগার..." oninput="renderRoutineCards()" />
+      </div>
+    </div>
+
+    <div id="routineCardsContainer" class="routine-grid"></div>
+
+    <div class="note-box">
+      <strong>বিশেষ দ্রষ্টব্য:</strong>
+      <ul style="margin: 6px 0 0; padding-left: 18px;">
+        <li>মূল রুটিনে ২য় ও ৩য় ঘণ্টা একত্রে দেখানো হয়েছে; প্রতিটি ঘণ্টাকে আলাদা ১টি করে ক্লাস ধরে মোট ৬টি ক্লাস সাজানো হয়েছে।</li>
+        <li>কোনো পিরিয়ডে একাধিক বিষয় থাকলে শিক্ষার্থীরা নিজ নিজ শাখা/গ্রুপ ও ঐচ্ছিক বিষয় অনুযায়ী ক্লাসে অংশ নেবে।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 2: MASTER WEEKLY TABLE VIEW -->
+  <div id="masterTableTab" class="tab-content hidden">
+    <div class="card">
+      <h3 style="margin: 0 0 12px; color: var(--primary);">সাপ্তাহিক পূর্ণাঙ্গ সময়সূচি (একনজরে)</h3>
+      <div style="overflow-x: auto;">
+        <table style="border: 1px solid var(--border);">
+          <thead>
+            <tr>
+              <th style="border:1px solid var(--border);">পিরিয়ড</th>
+              <th style="border:1px solid var(--border);">রবি ও সোম (সময় ও বিষয়)</th>
+              <th style="border:1px solid var(--border);">মঙ্গলবার (সময় ও বিষয়)</th>
+              <th style="border:1px solid var(--border);">বুধবার (সময় ও বিষয়)</th>
+              <th style="border:1px solid var(--border);">বৃহস্পতিবার (সময় ও বিষয়)</th>
+            </tr>
+          </thead>
+          <tbody id="masterTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: EDIT ROUTINE & ASSIGN TEACHERS -->
+  <div id="editTab" class="tab-content hidden">
+    <div class="card">
+      <h3 style="margin: 0 0 12px; color: var(--primary);">রুটিন ও বিষয়ভিত্তিক শিক্ষক পরিবর্তন করুন</h3>
+      <div class="filter-bar" style="padding: 10px;">
+        <div class="filter-group">
+          <label>বার নির্বাচন করুন</label>
+          <select id="editDaySelect" onchange="renderEditTable()">
+            <option value="রবি ও সোম">রবিবার ও সোমবার</option>
+            <option value="মঙ্গলবার">মঙ্গলবার</option>
+            <option value="বুধবার">বুধবার</option>
+            <option value="বৃহস্পতিবার">বৃহস্পতিবার</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <button class="btn btn-primary" onclick="saveRoutineChanges()">পরিবর্তন সেভ করুন</button>
+          <button class="btn btn-outline" onclick="resetDefaultRoutine()">ডিফল্ট রুটিন ফিরিয়ে আনুন</button>
+        </div>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ঘণ্টা</th>
+              <th>সময়কাল</th>
+              <th>বিষয়সমূহ</th>
+              <th>নির্ধারিত শিক্ষক (ঐচ্ছিক)</th>
+            </tr>
+          </thead>
+          <tbody id="editTableBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-blue" onclick="exportRoutineJSON()">রুটিন ব্যাকআপ (JSON)</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          রুটিন রিস্টোর (JSON)
+          <input type="file" accept=".json" onchange="importRoutineJSON(event)" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  // Exact 2027 SSC Extra Class Routine Data from PDF
+  const DEFAULT_ROUTINE = {
+    "রবি ও সোম": [
+      { period: "১ম", time: "১০.০০ – ১০.৪৫", subject: "গণিত", teacher: "আসগার আলী" },
+      { period: "২য়", time: "১০.৪৫ – ১১.২৫", subject: "বাংলা ১ম", teacher: "সুমন কুমার মন্ডল" },
+      { period: "৩য়", time: "১১.২৫ – ১২.০৫", subject: "ইংরেজি ১ম", teacher: "সেলিনা বেগম" },
+      { period: "৪র্থ", time: "১২.০৫ – ১২.৪৫", subject: "বিজ্ঞান / বাংলাদেশ ও বিশ্বপরিচয় (বাংঃবিঃপরিঃ)", teacher: "ফজলুর রহমান / মাহবুবা খানম" },
+      { period: "৫ম", time: "১২.৪৫ – ১.২৫", subject: "ভূগোল / পদার্থবিজ্ঞান", teacher: "নয়ন কুমার মন্ডল / মামুনুর রশিদ" },
+      { period: "৬ষ্ঠ", time: "১.২৫ – ২.০০", subject: "পৌরনীতি / জীববিজ্ঞান", teacher: "ছবি রানী মন্ডল / রাশেদুল ইসলাম" }
+    ],
+    "মঙ্গলবার": [
+      { period: "১ম", time: "১০.০০ – ১০.৩৫", subject: "আইসিটি", teacher: "নয়ন কুমার মন্ডল" },
+      { period: "২য়", time: "১০.৩৫ – ১১.১৫", subject: "ইতিহাস / রসায়ন", teacher: "কায়েম উদ্দীন শাহ্ / মামুনুর রশিদ" },
+      { period: "৩য়", time: "১১.১৫ – ১১.৫৫", subject: "ইতিহাস / রসায়ন", teacher: "কায়েম উদ্দীন শাহ্ / রাশেদুল ইসলাম" },
+      { period: "৪র্থ", time: "১১.৫৫ – ১২.৩৫", subject: "হিন্দুধর্ম / ইসলাম ধর্ম", teacher: "সুমন কুমার মন্ডল / রেজাউল করিম" },
+      { period: "৫ম", time: "১২.৩৫ – ১.১৫", subject: "বাংলা ২য়", teacher: "অসিত চন্দ্র মন্ডল" },
+      { period: "৬ষ্ঠ", time: "১.১৫ – ২.০০", subject: "কৃষিশিক্ষা / উচ্চতর গণিত", teacher: "মাহফুজার রহমান / আসগার আলী" }
+    ],
+    "বুধবার": [
+      { period: "১ম", time: "১০.০০ – ১০.৩৫", subject: "গণিত", teacher: "আসগার আলী" },
+      { period: "২য়", time: "১০.৩৫ – ১১.১৫", subject: "ইতিহাস / রসায়ন", teacher: "কায়েম উদ্দীন শাহ্ / মামুনুর রশিদ" },
+      { period: "৩য়", time: "১১.১৫ – ১১.৫৫", subject: "ইতিহাস / রসায়ন", teacher: "কায়েম উদ্দীন শাহ্ / রাশেদুল ইসলাম" },
+      { period: "৪র্থ", time: "১১.৫৫ – ১২.৩৫", subject: "হিন্দুধর্ম / ইসলাম ধর্ম", teacher: "সুমন কুমার মন্ডল / রেজাউল করিম" },
+      { period: "৫ম", time: "১২.৩৫ – ১.১৫", subject: "বাংলা ২য়", teacher: "অসিত চন্দ্র মন্ডল" },
+      { period: "৬ষ্ঠ", time: "১.১৫ – ২.০০", subject: "কৃষিশিক্ষা / উচ্চতর গণিত", teacher: "মাহফুজার রহমান / আসগার আলী" }
+    ],
+    "বৃহস্পতিবার": [
+      { period: "১ম", time: "১০.০০ – ১০.৩৫", subject: "গণিত", teacher: "আসগার আলী" },
+      { period: "২য়", time: "১০.৩৫ – ১১.১৫", subject: "ইতিহাস / রসায়ন", teacher: "কায়েম উদ্দীন শাহ্ / মামুনুর রশিদ" },
+      { period: "৩য়", time: "১১.১৫ – ১১.৫৫", subject: "ইতিহাস / রসায়ন", teacher: "কায়েম উদ্দীন শাহ্ / রাশেদুল ইসলাম" },
+      { period: "৪র্থ", time: "১১.৫৫ – ১২.৩৫", subject: "হিন্দুধর্ম / ইসলাম ধর্ম", teacher: "সুমন কুমার মন্ডল / রেজাউল করিম" },
+      { period: "৫ম", time: "১২.৩৫ – ১.১৫", subject: "বাংলা ২য়", teacher: "অসিত চন্দ্র মন্ডল" },
+      { period: "৬ষ্ঠ", time: "১.১৫ – ২.০০", subject: "কৃষিশিক্ষা / উচ্চতর গণিত", teacher: "মাহফুজার রহমান / আসগার আলী" }
+    ]
+  };
+
+  let routineData = JSON.parse(localStorage.getItem("uttargram_ssc_routine_2027")) || JSON.parse(JSON.stringify(DEFAULT_ROUTINE));
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    setTimeout(() => t.classList.add("hidden"), 2600);
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(tabId).classList.remove("hidden");
+    btn.classList.add("active");
+    if (tabId === "masterTableTab") renderMasterTable();
+    if (tabId === "editTab") renderEditTable();
+  }
+
+  // Group Filter Helper
+  function filterSubjectByGroup(subText, group) {
+    if (group === "all" || !subText.includes("/")) return subText;
+    const parts = subText.split("/").map(s => s.trim());
+    const scienceKeywords = ["পদার্থ", "রসায়ন", "জীববিজ্ঞান", "উচ্চতর গণিত", "বাংঃবিঃপরিঃ", "বাংলাদেশ ও বিশ্বপরিচয়"];
+    const artsKeywords = ["বিজ্ঞান", "ভূগোল", "পৌরনীতি", "ইতিহাস", "কৃষি"];
+
+    if (group === "science") {
+      const matched = parts.filter(p => scienceKeywords.some(k => p.includes(k)));
+      return matched.length ? matched.join(" / ") : subText;
+    }
+    if (group === "arts") {
+      const matched = parts.filter(p => artsKeywords.some(k => p.includes(k)));
+      return matched.length ? matched.join(" / ") : subText;
+    }
+    return subText;
+  }
+
+  function renderRoutineCards() {
+    const dayFilter = document.getElementById("dayFilter").value;
+    const groupFilter = document.getElementById("groupFilter").value;
+    const search = document.getElementById("searchInput").value.trim().toLowerCase();
+    const container = document.getElementById("routineCardsContainer");
+
+    const dayConfigs = [
+      { key: "রবি ও সোম", title: "১. রবিবার ও সোমবার", headerClass: "" },
+      { key: "মঙ্গলবার", title: "২. মঙ্গলবার", headerClass: "alt" },
+      { key: "বুধবার", title: "৩. বুধবার", headerClass: "alt2" },
+      { key: "বৃহস্পতিবার", title: "৪. বৃহস্পতিবার", headerClass: "alt3" }
+    ];
+
+    container.innerHTML = "";
+
+    dayConfigs.forEach(cfg => {
+      if (dayFilter !== "all" && dayFilter !== cfg.key) return;
+      const rows = routineData[cfg.key] || [];
+      let rowsHtml = "";
+
+      rows.forEach(r => {
+        const displaySub = filterSubjectByGroup(r.subject, groupFilter);
+        const matchSearch = search && (displaySub.toLowerCase().includes(search) || (r.teacher && r.teacher.toLowerCase().includes(search)));
+        rowsHtml += `
+          <tr class="${matchSearch ? 'highlight-row' : ''}">
+            <td><span class="period-badge">${r.period}</span></td>
+            <td class="time-text">${r.time}</td>
+            <td>
+              <span class="sub-pill">${displaySub}</span>
+              ${r.teacher ? `<span class="teacher-tag">শিক্ষক: ${r.teacher}</span>` : ""}
+            </td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML += `
+        <div class="day-card">
+          <div class="day-header ${cfg.headerClass}">
+            <span>${cfg.title}</span>
+            <span style="font-size:0.8rem; opacity:0.9;">৬টি পিরিয়ড</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:65px;">ঘণ্টা</th>
+                <th style="width:110px;">সময়কাল</th>
+                <th>বিষয়সমূহ</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    });
+  }
+
+  function renderMasterTable() {
+    const tbody = document.getElementById("masterTableBody");
+    const days = ["রবি ও সোম", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার"];
+    tbody.innerHTML = "";
+
+    for (let i = 0; i < 6; i++) {
+      let rowCells = `<td style="border:1px solid var(--border); font-weight:700; text-align:center;">${routineData["রবি ও সোম"][i].period}</td>`;
+      days.forEach(d => {
+        const item = routineData[d][i];
+        rowCells += `
+          <td style="border:1px solid var(--border); vertical-align:top;">
+            <div style="font-size:0.78rem; color:#64748b;">${item.time}</div>
+            <div style="font-weight:700; color:#0f5132; margin:2px 0;">${item.subject}</div>
+            ${item.teacher ? `<div style="font-size:0.78rem; color:#475569;">(${item.teacher})</div>` : ""}
+          </td>
+        `;
+      });
+      tbody.innerHTML += `<tr>${rowCells}</tr>`;
+    }
+  }
+
+  function renderEditTable() {
+    const day = document.getElementById("editDaySelect").value;
+    const tbody = document.getElementById("editTableBody");
+    const rows = routineData[day] || [];
+    tbody.innerHTML = "";
+
+    rows.forEach((r, idx) => {
+      tbody.innerHTML += `
+        <tr>
+          <td><strong>${r.period}</strong></td>
+          <td><input type="text" id="ed_time_${idx}" value="${r.time}" style="width:120px;" /></td>
+          <td><input type="text" id="ed_sub_${idx}" value="${r.subject}" style="width:100%; min-width:180px;" /></td>
+          <td><input type="text" id="ed_tea_${idx}" value="${r.teacher || ''}" placeholder="শিক্ষকের নাম" style="width:100%; min-width:160px;" /></td>
+        </tr>
+      `;
+    });
+  }
+
+  function saveRoutineChanges() {
+    const day = document.getElementById("editDaySelect").value;
+    routineData[day].forEach((r, idx) => {
+      r.time = document.getElementById(`ed_time_${idx}`).value.trim();
+      r.subject = document.getElementById(`ed_sub_${idx}`).value.trim();
+      r.teacher = document.getElementById(`ed_tea_${idx}`).value.trim();
+    });
+    localStorage.setItem("uttargram_ssc_routine_2027", JSON.stringify(routineData));
+    renderRoutineCards();
+    showToast(`${day}-এর রুটিন সফলভাবে সংরক্ষিত হয়েছে!`);
+  }
+
+  function resetDefaultRoutine() {
+    if (!confirm("আপনি কি ২০২৭ সালের মূল ডিফল্ট রুটিন ফিরিয়ে আনতে চান?")) return;
+    routineData = JSON.parse(JSON.stringify(DEFAULT_ROUTINE));
+    localStorage.setItem("uttargram_ssc_routine_2027", JSON.stringify(routineData));
+    renderEditTable();
+    renderRoutineCards();
+    showToast("মূল ডিফল্ট রুটিন ফিরিয়ে আনা হয়েছে।");
+  }
+
+  function exportRoutineJSON() {
+    const blob = new Blob([JSON.stringify(routineData, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Uttargram_SSC_Extra_Routine_2027.json";
+    link.click();
+  }
+
+  function importRoutineJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed["রবি ও সোম"]) {
+          routineData = parsed;
+          localStorage.setItem("uttargram_ssc_routine_2027", JSON.stringify(routineData));
+          renderEditTable();
+          renderRoutineCards();
+          showToast("রুটিন ফাইল রিস্টোর হয়েছে!");
+        } else {
+          showToast("সঠিক রুটিন ফাইল নয়।");
+        }
+      } catch {
+        showToast("ফাইল পড়তে সমস্যা হয়েছে।");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // Detect Today's Routine automatically
+  function updateLiveBanner() {
+    const bnDays = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+    const todayIdx = new Date().getDay();
+    const todayName = bnDays[todayIdx];
+    document.getElementById("todayNameBadge").textContent = `আজ: ${todayName}`;
+
+    if (todayIdx === 5 || todayIdx === 6) {
+      document.getElementById("liveStatusText").textContent = "আজ সাপ্তাহিক ছুটি — অতিরিক্ত ক্লাস বন্ধ রয়েছে।";
+    } else {
+      const key = (todayIdx === 0 || todayIdx === 1) ? "রবি ও সোম" : todayName;
+      const firstSub = routineData[key][0].subject;
+      document.getElementById("liveStatusText").textContent = `সকাল ১০:০০ থেকে দুপুর ২:০০ পর্যন্ত ৬টি পিরিয়ড চলবে (১ম ঘণ্টা: ${firstSub})।`;
+    }
+  }
+
+  updateLiveBanner();
+  renderRoutineCards();
+</script>
+</body>
+</html>

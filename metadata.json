@@ -1,0 +1,8 @@
+{
+  "name": "Uttargram School",
+  "description": "School Attendance & Student Admission Management System for Uttargram Dimukhi High School, Mahadevpur, Naogaon (Classes 6-10).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

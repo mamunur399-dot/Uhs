@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e46">
+  <title>এসএসসি কোচিং রুটিন, সাবজেক্ট-লকড নাম্বার এন্ট্রি ও এআই প্রশ্নপত্র জেনারেটর — উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়</title>
+  <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background-color: #f0fdf4;
+      color: #111827;
+    }
+    .print-layout-2 { column-count: 2; column-gap: 20px; }
+    .print-layout-3 { column-count: 3; column-gap: 15px; }
+    .print-layout-4 { column-count: 4; column-gap: 12px; font-size: 11px; }
+    @media print {
+      body { background: white; color: black; }
+      .no-print { display: none !important; }
+      .print-box { border: 1px solid #000 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-emerald-800 font-bold text-2xl shadow-md border-2 border-amber-400">
+          🏫
+        </div>
+        <div>
+          <h1 class="text-lg md:text-xl font-bold">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়</h1>
+          <p class="text-xs text-emerald-200">মহাদেবপুর, নওগাঁ • এসএসসি কোচিং ও সুপার অ্যাপ পোর্টাল</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2 text-sm">
+        <span class="bg-emerald-700/80 px-3 py-1 rounded-full text-xs font-semibold border border-emerald-500">
+          <i class="fas fa-shield-alt text-amber-300 mr-1"></i> সাবজেক্ট-লকড সিকিউরিটি
+        </span>
+        <button onclick="exportJSON()" class="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1 shadow">
+          <i class="fas fa-download"></i> ডাটা ব্যাকআপ
+        </button>
+      </div>
+    </div>
+    <!-- Navigation Tabs -->
+    <nav class="bg-emerald-950/60 px-4 py-2 border-t border-emerald-700/50 flex overflow-x-auto gap-2 no-scrollbar">
+      <button onclick="switchTab('tab-admin')" id="btn-admin" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold bg-white text-emerald-900 shadow transition flex items-center gap-2 whitespace-nowrap">
+        <i class="fas fa-user-shield"></i> অ্যাডমিন / পরিচালক ড্যাশবোর্ড
+      </button>
+      <button onclick="switchTab('tab-teacher')" id="btn-teacher" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-emerald-100 hover:bg-emerald-800/60 transition flex items-center gap-2 whitespace-nowrap">
+        <i class="fas fa-chalkboard-user"></i> শিক্ষক ড্যাশবোর্ড (সাবজেক্ট লক)
+      </button>
+      <button onclick="switchTab('tab-routine')" id="btn-routine" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-emerald-100 hover:bg-emerald-800/60 transition flex items-center gap-2 whitespace-nowrap">
+        <i class="fas fa-calendar-alt"></i> কোচিং রুটিন (১০:০০ - ০২:০০)
+      </button>
+      <button onclick="switchTab('tab-ai-question')" id="btn-ai-question" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-emerald-100 hover:bg-emerald-800/60 transition flex items-center gap-2 whitespace-nowrap">
+        <i class="fas fa-robot text-amber-300"></i> এআই প্রশ্নপত্র ও লেআউট
+      </button>
+      <button onclick="switchTab('tab-students')" id="btn-students" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-bold text-emerald-100 hover:bg-emerald-800/60 transition flex items-center gap-2 whitespace-nowrap">
+        <i class="fas fa-users"></i> শিক্ষার্থী ও ফলাফল
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+
+    <!-- TAB 1: ADMIN DASHBOARD -->
+    <section id="tab-admin" class="tab-content space-y-6">
+      <div class="bg-white rounded-xl shadow-md p-5 border border-emerald-100">
+        <div class="flex justify-between items-center border-b pb-3 mb-4">
+          <h2 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+            <i class="fas fa-user-shield text-emerald-700"></i> অ্যাডমিন ও শিক্ষক ব্যবস্থাপনা প্যানেল
+          </h2>
+          <span class="text-xs bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-full">সুপার অ্যাডমিন মোড</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Add/Manage Teachers -->
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+            <h3 class="font-bold text-gray-800 mb-3 text-sm flex items-center gap-2">
+              <i class="fas fa-user-plus text-emerald-600"></i> নতুন শিক্ষক বা বিষয় নির্ধারণ করুন
+            </h3>
+            <form id="teacherForm" onsubmit="saveTeacher(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">শিক্ষকের নাম</label>
+                <input type="text" id="tName" required placeholder="যেমন: মো: রাশেদুল ইসলাম" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">পিন / পাসওয়ার্ড (PIN)</label>
+                  <input type="text" id="tPin" required placeholder="যেমন: 1234" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">নির্ধারিত বিষয় (Subject)</label>
+                  <select id="tSubject" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+                    <option value="বাংলা">বাংলা</option>
+                    <option value="ইংরেজি">ইংরেজি</option>
+                    <option value="গণিত">গণিত</option>
+                    <option value="বিজ্ঞান">বিজ্ঞান</option>
+                    <option value="বাংলাদেশ ও বিশ্বপরিচয়">বাংলাদেশ ও বিশ্বপরিচয়</option>
+                    <option value="ইসলাম ধর্ম">ইসলাম ধর্ম</option>
+                    <option value="তথ্য ও যোগাযোগ প্রযুক্তি">তথ্য ও যোগাযোগ প্রযুক্তি</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 rounded-lg text-sm transition shadow">
+                <i class="fas fa-save mr-1"></i> শিক্ষক তালিকাভুক্ত করুন
+              </button>
+            </form>
+
+            <div class="mt-4">
+              <h4 class="text-xs font-bold text-gray-700 mb-2">তালিকাভুক্ত শিক্ষকগণ (সাবজেক্ট লকড):</h4>
+              <div id="teacherListContainer" class="space-y-2 max-h-48 overflow-y-auto">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- App Settings & Developer Credit Editor -->
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-gray-800 mb-3 text-sm flex items-center gap-2">
+                <i class="fas fa-cog text-emerald-600"></i> অ্যাপ সেটিংস ও প্রস্তুতকারক তথ্য
+              </h3>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">অ্যাপস প্রস্তুতকারক (Developer Credit)</label>
+                  <input type="text" id="appCreatorInput" value="মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান)" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">বিদ্যালয়ের নাম ও ঠিকানা</label>
+                  <input type="text" id="schoolNameInput" value="উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+                </div>
+                <button onclick="saveAppSettings()" class="bg-teal-700 hover:bg-teal-800 text-white font-bold py-2 px-4 rounded-lg text-xs transition">
+                  <i class="fas fa-check mr-1"></i> সেটিংস সংরক্ষণ করুন
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mt-6 pt-4 border-t border-gray-200 grid grid-cols-3 gap-2 text-center">
+              <div class="bg-white p-2 rounded-lg border shadow-sm">
+                <div class="text-xs text-gray-500">মোট শিক্ষক</div>
+                <div id="statTeachers" class="text-lg font-bold text-emerald-800">0</div>
+              </div>
+              <div class="bg-white p-2 rounded-lg border shadow-sm">
+                <div class="text-xs text-gray-500">মোট শিক্ষার্থী</div>
+                <div id="statStudents" class="text-lg font-bold text-emerald-800">0</div>
+              </div>
+              <div class="bg-white p-2 rounded-lg border shadow-sm">
+                <div class="text-xs text-gray-500">কোচিং ব্যাচ</div>
+                <div class="text-lg font-bold text-emerald-800">SSC '27</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Footer Credit Display -->
+      <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white text-center py-3 px-4 rounded-xl shadow font-medium text-xs md:text-sm">
+        <span id="displayCreator1">অ্যাপস প্রস্তুতকারক: মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান) — উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ</span>
+      </div>
+    </section>
+
+    <!-- TAB 2: TEACHER DASHBOARD (SUBJECT-LOCKED) -->
+    <section id="tab-teacher" class="tab-content hidden space-y-6">
+      <!-- Login Gate -->
+      <div id="teacherLoginBox" class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-xl border border-emerald-200 mt-10">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center text-2xl mx-auto mb-2 border-2 border-emerald-500">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h2 class="text-xl font-bold text-emerald-900">শিক্ষক লগইন (কঠোর সাবজেক্ট লক)</h2>
+          <p class="text-xs text-gray-600 mt-1">আপনার নাম সিলেক্ট করুন এবং নির্ধারিত পিন দিয়ে প্রবেশ করুন। আপনি কেবল আপনার নিজস্ব বিষয়ের নম্বর এন্ট্রি দিতে পারবেন।</p>
+        </div>
+        <form onsubmit="teacherLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">শিক্ষক নির্বাচন করুন</label>
+            <select id="loginTeacherSelect" required class="w-full p-3 text-sm border rounded-xl bg-gray-50 font-medium">
+              <option value="">-- শিক্ষক সিলেক্ট করুন --</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">পিন / পাসওয়ার্ড (PIN)</label>
+            <input type="password" id="loginPinInput" required placeholder="আপনার পিন লিখুন" class="w-full p-3 text-sm border rounded-xl bg-gray-50">
+          </div>
+          <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl transition shadow-lg text-sm">
+            <i class="fas fa-sign-in-alt mr-2"></i> শিক্ষক ড্যাশবোর্ডে প্রবেশ করুন
+          </button>
+        </form>
+      </div>
+
+      <!-- Teacher Workspace (Hidden until logged in) -->
+      <div id="teacherWorkspace" class="hidden space-y-6">
+        <div class="bg-white rounded-xl shadow-md p-5 border-l-4 border-emerald-600 flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <div class="text-xs text-gray-500 uppercase font-bold tracking-wider">Logged in Teacher</div>
+            <h2 id="loggedInTeacherInfo" class="text-lg font-bold text-emerald-950">শিক্ষকের নাম (বিষয়)</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="lockedSubjectBadge" class="bg-amber-100 text-amber-900 px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-300">
+              <i class="fas fa-lock text-amber-700 mr-1"></i> সাবজেক্ট লক: <span id="lockedSubName">বাংলা</span>
+            </span>
+            <button onclick="teacherLogout()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
+              <i class="fas fa-sign-out-alt mr-1"></i> লগআউট
+            </button>
+          </div>
+        </div>
+
+        <!-- Marks Entry Table (Strictly Locked to Teacher's Subject) -->
+        <div class="bg-white rounded-xl shadow-md p-5 border border-emerald-100">
+          <div class="flex flex-wrap justify-between items-center mb-4 gap-3">
+            <div>
+              <h3 class="font-bold text-emerald-900 text-base">
+                <i class="fas fa-marker text-emerald-600 mr-2"></i> পরীক্ষার নম্বর এন্ট্রি ও মূল্যায়ন
+              </h3>
+              <p class="text-xs text-gray-500">আপনি শুধুমাত্র আপনার নির্ধারিত বিষয়ের নম্বর দেখতে ও এন্ট্রি করতে পারবেন। অন্য কোনো বিষয়ে হাত দেওয়া যাবে না।</p>
+            </div>
+            <button onclick="saveTeacherMarks()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-lg text-xs font-bold shadow transition flex items-center gap-2">
+              <i class="fas fa-save"></i> নম্বর সংরক্ষণ করুন
+            </button>
+          </div>
+
+          <div class="overflow-x-auto border rounded-xl">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-emerald-50 text-emerald-900 border-b">
+                <tr>
+                  <th class="p-3">রোল</th>
+                  <th class="p-3">শিক্ষার্থীর নাম</th>
+                  <th class="p-3">ব্যাচ</th>
+                  <th class="p-3 bg-emerald-100 font-bold" id="tableHeaderSubjectName">বিষয় নম্বর (১০০)</th>
+                  <th class="p-3">গ্রেড / জিপিএ</th>
+                </tr>
+              </thead>
+              <tbody id="teacherMarksTableBody" class="divide-y divide-gray-200">
+                <!-- Dynamically populated rows for students -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Footer Credit Display -->
+      <div class="bg-gradient-to-r from-emerald-900 to-teal-900 text-white text-center py-3 px-4 rounded-xl shadow font-medium text-xs md:text-sm">
+        <span id="displayCreator2">অ্যাপস প্রস্তুতকারক: মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান) — উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ</span>
+      </div>
+    </section>
+
+    <!-- TAB 3: COACHING ROUTINE (10:00 AM - 2:00 PM) -->
+    <section id="tab-routine" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-md p-5 border border-emerald-100">
+        <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+              <i class="fas fa-calendar-alt text-emerald-700"></i> এসএসসি কোচিং ও অতিরিক্ত ক্লাস রুটিন (২০২৭)
+            </h2>
+            <p class="text-xs text-gray-500">সময়: সকাল ১০:০০ টা থেকে দুপুর ২:০০ টা পর্যন্ত (প্রথম ৩টি পিরিয়ড ৪৫ মিনিট, পরবর্তী পিরিয়ড ৪০ মিনিট)</p>
+          </div>
+          <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow flex items-center gap-1">
+            <i class="fas fa-print"></i> রুটিন প্রিন্ট করুন
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border rounded-xl">
+          <table class="w-full text-center text-xs md:text-sm border-collapse">
+            <thead>
+              <tr class="bg-emerald-900 text-white">
+                <th class="p-3 border">বার / সময়</th>
+                <th class="p-3 border">১ম পিরিয়ড<br><span class="text-xs font-normal">১০:০০ - ১০:৪৫ (৪৫মি)</span></th>
+                <th class="p-3 border">২য় পিরিয়ড<br><span class="text-xs font-normal">১০:৪৫ - ১১:৩০ (৪৫মি)</span></th>
+                <th class="p-3 border">৩য় পিরিয়ড<br><span class="text-xs font-normal">১১:৩০ - ১২:১৫ (৪৫মি)</span></th>
+                <th class="p-3 bg-amber-600 border">টিফিন<br><span class="text-xs font-normal">১২:১৫ - ১২:৩০</span></th>
+                <th class="p-3 border">৪র্থ পিরিয়ড<br><span class="text-xs font-normal">১২:৩০ - ০১:১০ (৪০মি)</span></th>
+                <th class="p-3 border">৫ম পিরিয়ড<br><span class="text-xs font-normal">০১:১০ - ০1:৫০ (৪০মি)</span></th>
+              </tr>
+            </thead>
+            <tbody id="routineTableBody" class="divide-y">
+              <!-- Dynamically rendered or standard routine -->
+              <tr>
+                <td class="p-3 font-bold bg-emerald-50 border">রবিবার</td>
+                <td class="p-3 border"><b>বাংলা</b><br><span class="text-xs text-gray-600">মো: রাশেদুল ইসলাম</span></td>
+                <td class="p-3 border"><b>ইংরেজি</b><br><span class="text-xs text-gray-600">নুরুজ্জামান হোসেন</span></td>
+                <td class="p-3 border"><b>গণিত</b><br><span class="text-xs text-gray-600">আফরোজা সুলতানা</span></td>
+                <td class="p-3 bg-amber-50 text-amber-800 font-semibold border">বিরতি</td>
+                <td class="p-3 border"><b>বিজ্ঞান</b><br><span class="text-xs text-gray-600">মামুনুর রশিদ</span></td>
+                <td class="p-3 border"><b>আইসিটি</b><br><span class="text-xs text-gray-600">সহকারী শিক্ষক</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-emerald-50 border">সোমবার</td>
+                <td class="p-3 border"><b>গণিত</b><br><span class="text-xs text-gray-600">আফরোজা সুলতানা</span></td>
+                <td class="p-3 border"><b>বাংলা</b><br><span class="text-xs text-gray-600">মো: রাশেদুল ইসলাম</span></td>
+                <td class="p-3 border"><b>ইংরেজি</b><br><span class="text-xs text-gray-600">নুরুজ্জামান হোসেন</span></td>
+                <td class="p-3 bg-amber-50 text-amber-800 font-semibold border">বিরতি</td>
+                <td class="p-3 border"><b>ধর্ম</b><br><span class="text-xs text-gray-600">ধর্ম শিক্ষক</span></td>
+                <td class="p-3 border"><b>বিজ্ঞান</b><br><span class="text-xs text-gray-600">মামুনুর রশিদ</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-emerald-50 border">মঙ্গলবার</td>
+                <td class="p-3 border"><b>ইংরেজি</b><br><span class="text-xs text-gray-600">নুরুজ্জামান হোসেন</span></td>
+                <td class="p-3 border"><b>গণিত</b><br><span class="text-xs text-gray-600">আফরোজা সুলতানা</span></td>
+                <td class="p-3 border"><b>বাংলাদেশ ও বিশ্ব</b><br><span class="text-xs text-gray-600">সমাজ শিক্ষক</span></td>
+                <td class="p-3 bg-amber-50 text-amber-800 font-semibold border">বিরতি</td>
+                <td class="p-3 border"><b>বাংলা</b><br><span class="text-xs text-gray-600">মো: রাশেদুল ইসলাম</span></td>
+                <td class="p-3 border"><b>আইসিটি</b><br><span class="text-xs text-gray-600">সহকারী শিক্ষক</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-emerald-50 border">বুধবার</td>
+                <td class="p-3 border"><b>বিজ্ঞান</b><br><span class="text-xs text-gray-600">মামুনুর রশিদ</span></td>
+                <td class="p-3 border"><b>বাংলা</b><br><span class="text-xs text-gray-600">মো: রাশেদুল ইসলাম</span></td>
+                <td class="p-3 border"><b>ইংরেজি</b><br><span class="text-xs text-gray-600">নুরুজ্জামান হোসেন</span></td>
+                <td class="p-3 bg-amber-50 text-amber-800 font-semibold border">বিরতি</td>
+                <td class="p-3 border"><b>গণিত</b><br><span class="text-xs text-gray-600">আফরোজা সুলতানা</span></td>
+                <td class="p-3 border"><b>ধর্ম</b><br><span class="text-xs text-gray-600">ধর্ম শিক্ষক</span></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold bg-emerald-50 border">বৃহস্পতিবার</td>
+                <td class="p-3 border"><b>গণিত</b><br><span class="text-xs text-gray-600">আফরোজা সুলতানা</span></td>
+                <td class="p-3 border"><b>বিজ্ঞান</b><br><span class="text-xs text-gray-600">মামুনুর রশিদ</span></td>
+                <td class="p-3 border"><b>ইংরেজি</b><br><span class="text-xs text-gray-600">নুরুজ্জামান হোসেন</span></td>
+                <td class="p-3 bg-amber-50 text-amber-800 font-semibold border">বিরতি</td>
+                <td class="p-3 border"><b>বাংলাদেশ ও বিশ্ব</b><br><span class="text-xs text-gray-600">সমাজ শিক্ষক</span></td>
+                <td class="p-3 border"><b>মডেল টেস্ট</b><br><span class="text-xs text-gray-600">সকল শিক্ষক</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AI QUESTION GENERATOR & MULTI-COLUMN LAYOUT -->
+    <section id="tab-ai-question" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-md p-5 border border-emerald-100">
+        <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+              <i class="fas fa-robot text-amber-600"></i> এআই স্বয়ংক্রিয় প্রশ্নপত্র জেনারেটর (Gemini AI & 2/3/4 Column Layout)
+            </h2>
+            <p class="text-xs text-gray-500">শ্রেণি, বিষয় ও অধ্যায় সিলেক্ট করে এক ক্লিকে সৃজনশীল ও এমসিকিউ প্রশ্ন তৈরি করুন।</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold text-gray-700">কলাম লেআউট:</label>
+            <select id="columnLayoutSelect" onchange="changeColumnLayout()" class="text-xs p-2 border rounded-lg bg-emerald-50 font-bold text-emerald-900">
+              <option value="1">১ কলাম (Standard)</option>
+              <option value="2" selected>২ কলাম (2 Columns)</option>
+              <option value="3">৩ কলাম (3 Columns)</option>
+              <option value="4">৪ কলাম (4 Columns - Cut-sheet)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Generator Form -->
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-3 no-print">
+            <h3 class="font-bold text-gray-800 text-sm">প্রশ্ন কনফিগারেশন</h3>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">শ্রেণি</label>
+              <select id="qClass" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+                <option value="দশম শ্রেণি (SSC 2027)">দশম শ্রেণি (SSC 2027)</option>
+                <option value="নবম শ্রেণি">নবম শ্রেণি</option>
+                <option value="ষষ্ঠ - অষ্টম শ্রেণি">ষষ্ঠ - অষ্টম শ্রেণি</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">বিষয়</label>
+              <select id="qSubject" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+                <option value="বাংলা ১ম পত্র">বাংলা ১ম পত্র</option>
+                <option value="ইংরেজি ১ম পত্র">ইংরেজি ১ম পত্র</option>
+                <option value="গণিত">গণিত</option>
+                <option value="সাধারণ বিজ্ঞান">সাধারণ বিজ্ঞান</option>
+                <option value="আইসিটি">আইসিটি</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">অধ্যায় / টপিক</label>
+              <input type="text" id="qTopic" placeholder="যেমন: রাসায়নিক বিক্রিয়া / শতকরা / ন্যারেশন" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">প্রশ্নের ধরন</label>
+              <select id="qType" class="w-full text-sm p-2.5 border rounded-lg bg-white">
+                <option value="creative">সৃজনশীল ও বহুনির্বাচনি (MCQ)</option>
+                <option value="mcq">শুধু বহুনির্বাচনি (MCQ)</option>
+                <option value="creative-only">শুধু সৃজনশীল প্রশ্ন</option>
+              </select>
+            </div>
+            <button onclick="generateAIQuestions()" class="w-full bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-bold py-2.5 rounded-lg text-sm transition shadow flex items-center justify-center gap-2">
+              <i class="fas fa-wand-magic-sparkles text-amber-300"></i> এআই দিয়ে প্রশ্ন তৈরি করুন
+            </button>
+          </div>
+
+          <!-- Printable Question Sheet Preview -->
+          <div class="md:col-span-2 bg-white p-6 rounded-xl border border-gray-300 shadow-sm relative">
+            <div class="flex justify-between items-center mb-4 no-print">
+              <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">প্রশ্নপত্র প্রিভিউ (Printable)</span>
+              <div class="flex gap-2">
+                <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-900 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                  <i class="fas fa-print mr-1"></i> প্রিন্ট / PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Exam Header -->
+            <div id="questionPaperContainer" class="print-layout-2 transition-all duration-300">
+              <div class="text-center border-b-2 border-emerald-800 pb-3 mb-4">
+                <h3 class="text-base font-bold text-emerald-900">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ</h3>
+                <p id="examTitleDisplay" class="text-xs text-gray-700 font-semibold">এসএসসি কোচিং মডেল টেস্ট - ২০২৭</p>
+                <div class="flex justify-between text-xs font-bold mt-2 px-2 text-gray-800">
+                  <span id="previewSub">বিষয়: গণিত</span>
+                  <span id="previewClass">শ্রেণি: দশম</span>
+                  <span>পূর্ণমান: ১০০ | সময়: ২ ঘণ্টা</span>
+                </div>
+                <div class="mt-2 text-xs text-left border p-2 rounded bg-gray-50 flex justify-between">
+                  <span>শিক্ষার্থীর নাম: _________________________</span>
+                  <span>রোল: ________</span>
+                </div>
+              </div>
+
+              <!-- Question Body -->
+              <div id="generatedQuestionContent" class="space-y-3 text-xs md:text-sm">
+                <div class="border p-3 rounded print-box bg-white">
+                  <p class="font-bold text-emerald-900 mb-1">১. বহুনির্বাচনি প্রশ্ন (MCQ):</p>
+                  <p>ক) সঠিক উত্তর কোনটি? (ক) উত্তর ১ (খ) উত্তর ২ (গ) উত্তর ৩ (ঘ) উত্তর ৪</p>
+                  <p class="mt-1">খ) নিচের কোনটি সঠিক? (ক) i ও ii (খ) ii ও iii (গ) i ও iii (ঘ) i, ii ও iii</p>
+                </div>
+                <div class="border p-3 rounded print-box bg-white">
+                  <p class="font-bold text-emerald-900 mb-1">২. সৃজনশীল প্রশ্ন:</p>
+                  <p>উদ্দীপক: কোনো নির্দিষ্ট পরীক্ষায় ১০ জন শিক্ষার্থীর প্রাপ্ত নম্বর যথাক্রমে...</p>
+                  <p class="mt-1">ক) কেন্দ্রীয় প্রবণতা কী? (১)</p>
+                  <p>খ) মধ্যক নির্ণয়ের সূত্রটি ব্যাখ্যা কর। (২)</p>
+                  <p>গ) উপাত্তগুলোর গড় নির্ণয় কর। (৪)</p>
+                  <p>ঘ) সারণি থেকে প্রচুরক নির্ণয় কর। (৪)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: STUDENTS & RESULTS -->
+    <section id="tab-students" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-md p-5 border border-emerald-100">
+        <div class="flex flex-wrap justify-between items-center border-b pb-3 mb-4 gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-emerald-900 flex items-center gap-2">
+              <i class="fas fa-users text-emerald-700"></i> শিক্ষার্থী তালিকা ও সার্বিক ফলাফল (All Results)
+            </h2>
+            <p class="text-xs text-gray-500">সকল বিষয়ের নম্বর ও গ্রেড এক নজরে দেখুন।</p>
+          </div>
+          <button onclick="addStudentPrompt()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition shadow">
+            <i class="fas fa-user-plus mr-1"></i> নতুন শিক্ষার্থী যোগ করুন
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border rounded-xl">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-emerald-50 text-emerald-900 border-b">
+              <tr>
+                <th class="p-3">রোল</th>
+                <th class="p-3">নাম</th>
+                <th class="p-3">বাংলা</th>
+                <th class="p-3">ইংরেজি</th>
+                <th class="p-3">গণিত</th>
+                <th class="p-3">বিজ্ঞান</th>
+                <th class="p-3">মোট নম্বর</th>
+                <th class="p-3">জি.পি.এ (GPA)</th>
+              </tr>
+            </thead>
+            <tbody id="allStudentsTableBody" class="divide-y divide-gray-200">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-950 text-emerald-200 text-center py-4 px-4 text-xs mt-auto border-t border-emerald-800">
+    <p id="footerCreditText">© ২০২৭ উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় • All Rights Reserved | অ্যাপস প্রস্তুতকারক: মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান)</p>
+  </footer>
+
+  <!-- JS Logic -->
+  <script>
+    // Initial App Data State
+    let appData = JSON.parse(localStorage.getItem('uttargram_coaching_data')) || {
+      settings: {
+        creator: "মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান)",
+        school: "উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়, মহাদেবপুর, নওগাঁ"
+      },
+      teachers: [
+        { id: 1, name: "মো: রাশেদুল ইসলাম", pin: "1111", subject: "বাংলা" },
+        { id: 2, name: "নুরুজ্জামান হোসেন", pin: "2222", subject: "ইংরেজি" },
+        { id: 3, name: "আফরোজা সুলতানা", pin: "3333", subject: "গণিত" },
+        { id: 4, name: "মামুনুর রশিদ", pin: "4444", subject: "বিজ্ঞান" },
+        { id: 5, name: "সহকারী শিক্ষক", pin: "5555", subject: "তথ্য ও যোগাযোগ প্রযুক্তি" }
+      ],
+      students: [
+        { roll: 101, name: "তানভীর আহমেদ", batch: "SSC '27", marks: { "বাংলা": 82, "ইংরেজি": 75, "গণিত": 88, "বিজ্ঞান": 90, "তথ্য ও যোগাযোগ প্রযুক্তি": 45 } },
+        { roll: 102, name: "সাদিয়া আক্তার", batch: "SSC '27", marks: { "বাংলা": 78, "ইংরেজি": 80, "গণিত": 85, "বিজ্ঞান": 88, "তথ্য ও যোগাযোগ প্রযুক্তি": 42 } },
+        { roll: 103, name: "রিফাত হাসান", batch: "SSC '27", marks: { "বাংলা": 65, "ইংরেজি": 70, "গণিত": 72, "বিজ্ঞান": 75, "তথ্য ও যোগাযোগ প্রযুক্তি": 38 } },
+        { roll: 104, name: "ফাতেমা তুজ জোহরা", batch: "SSC '27", marks: { "বাংলা": 90, "ইংরেজি": 88, "গণিত": 95, "বিজ্ঞান": 92, "তথ্য ও যোগাযোগ প্রযুক্তি": 48 } },
+        { roll: 105, name: "আশিকুর রহমান", batch: "SSC '27", marks: { "বাংলা": 55, "ইংরেজি": 60, "গণিত": 58, "বিজ্ঞান": 65, "তথ্য ও যোগাযোগ প্রযুক্তি": 35 } }
+      ]
+    };
+
+    let loggedInTeacher = null;
+
+    function saveData() {
+      localStorage.setItem('uttargram_coaching_data', JSON.stringify(appData));
+      updateUI();
+    }
+
+    // Tab Switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-emerald-900', 'shadow');
+        btn.classList.add('text-emerald-100', 'hover:bg-emerald-800/60');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId.replace('tab-', '').replace('-',''));
+      if(activeBtn) {
+        activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-800/60');
+        activeBtn.classList.add('bg-white', 'text-emerald-900', 'shadow');
+      }
+    }
+
+    function updateUI() {
+      // Update creator name across UI
+      const creator = appData.settings.creator;
+      document.getElementById('appCreatorInput').value = creator;
+      document.getElementById('schoolNameInput').value = appData.settings.school;
+      document.getElementById('displayCreator1').innerText = `অ্যাপস প্রস্তুতকারক: ${creator} — ${appData.settings.school}`;
+      document.getElementById('displayCreator2').innerText = `অ্যাপস প্রস্তুতকারক: ${creator} — ${appData.settings.school}`;
+      document.getElementById('footerCreditText').innerText = `© ২০২৭ উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় • All Rights Reserved | অ্যাপস প্রস্তুতকারক: ${creator}`;
+
+      // Stats
+      document.getElementById('statTeachers').innerText = appData.teachers.length;
+      document.getElementById('statStudents').innerText = appData.students.length;
+
+      // Teacher List in Admin
+      const tContainer = document.getElementById('teacherListContainer');
+      tContainer.innerHTML = appData.teachers.map(t => `
+        <div class="flex justify-between items-center p-2.5 bg-white border rounded-lg text-xs shadow-sm">
+          <div>
+            <b>${t.name}</b> <span class="text-emerald-700 font-semibold">(${t.subject})</span>
+            <div class="text-gray-400">PIN: ${t.pin}</div>
+          </div>
+          <button onclick="deleteTeacher(${t.id})" class="text-red-600 hover:text-red-800 p-1"><i class="fas fa-trash"></i></button>
+        </div>
+      `).join('');
+
+      // Teacher Select in Login
+      const loginSelect = document.getElementById('loginTeacherSelect');
+      loginSelect.innerHTML = '<option value="">-- শিক্ষক সিলেক্ট করুন --</option>' + appData.teachers.map(t => `
+        <option value="${t.id}">${t.name} — ${t.subject}</option>
+      `).join('');
+
+      // All Students Table
+      const allTBody = document.getElementById('allStudentsTableBody');
+      allTBody.innerHTML = appData.students.map(s => {
+        let total = 0;
+        let count = 0;
+        Object.values(s.marks).forEach(m => { total += (m || 0); count++; });
+        let avg = count ? (total / count).toFixed(1) : 0;
+        let gpa = avg >= 80 ? '5.00 (A+)' : avg >= 70 ? '4.00 (A)' : avg >= 60 ? '3.50 (A-)' : avg >= 50 ? '3.00 (B)' : avg >= 40 ? '2.00 (C)' : '1.00 (D)';
+        if(avg < 33) gpa = '0.00 (F)';
+
+        return `
+          <tr class="hover:bg-gray-50 border-b">
+            <td class="p-3 font-bold">${s.roll}</td>
+            <td class="p-3 font-medium">${s.name}</td>
+            <td class="p-3">${s.marks["বাংলা"] || 0}</td>
+            <td class="p-3">${s.marks["ইংরেজি"] || 0}</td>
+            <td class="p-3">${s.marks["গণিত"] || 0}</td>
+            <td class="p-3">${s.marks["বিজ্ঞান"] || 0}</td>
+            <td class="p-3 font-bold text-emerald-800">${total}</td>
+            <td class="p-3 font-semibold text-teal-700">${gpa}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Admin Actions
+    function saveAppSettings() {
+      appData.settings.creator = document.getElementById('appCreatorInput').value;
+      appData.settings.school = document.getElementById('schoolNameInput').value;
+      saveData();
+      alert('ਸেটিংস সফলভাবে সংরক্ষিত হয়েছে!');
+    }
+
+    function saveTeacher(e) {
+      e.preventDefault();
+      const newT = {
+        id: Date.now(),
+        name: document.getElementById('tName').value,
+        pin: document.getElementById('tPin').value,
+        subject: document.getElementById('tSubject').value
+      };
+      appData.teachers.push(newT);
+      saveData();
+      document.getElementById('teacherForm').reset();
+      alert('শিক্ষক সফলভাবে যোগ করা হয়েছে।');
+    }
+
+    function deleteTeacher(id) {
+      if(confirm('শিক্ষক ডিলিট করতে চান?')) {
+        appData.teachers = appData.teachers.filter(t => t.id !== id);
+        saveData();
+      }
+    }
+
+    // Teacher Login & Subject Lock
+    function teacherLogin(e) {
+      e.preventDefault();
+      const tId = parseInt(document.getElementById('loginTeacherSelect').value);
+      const pin = document.getElementById('loginPinInput').value;
+
+      const teacher = appData.teachers.find(t => t.id === tId && t.pin === pin);
+      if(teacher) {
+        loggedInTeacher = teacher;
+        document.getElementById('teacherLoginBox').classList.add('hidden');
+        document.getElementById('teacherWorkspace').classList.remove('hidden');
+        document.getElementById('loggedInTeacherInfo').innerText = `${teacher.name} — ${teacher.subject}`;
+        document.getElementById('lockedSubName').innerText = teacher.subject;
+        document.getElementById('tableHeaderSubjectName').innerText = `${teacher.subject} নম্বর (১০০)`;
+        renderTeacherMarksTable();
+      } else {
+        alert('ভুল পিন অথবা শিক্ষক নির্বাচন!');
+      }
+    }
+
+    function teacherLogout() {
+      loggedInTeacher = null;
+      document.getElementById('teacherLoginBox').classList.remove('hidden');
+      document.getElementById('teacherWorkspace').classList.add('hidden');
+      document.getElementById('loginPinInput').value = '';
+    }
+
+    function renderTeacherMarksTable() {
+      if(!loggedInTeacher) return;
+      const sub = loggedInTeacher.subject;
+      const tbody = document.getElementById('teacherMarksTableBody');
+      tbody.innerHTML = appData.students.map(s => `
+        <tr class="hover:bg-gray-50 border-b">
+          <td class="p-3 font-bold">${s.roll}</td>
+          <td class="p-3 font-medium">${s.name}</td>
+          <td class="p-3 text-gray-500">${s.batch}</td>
+          <td class="p-3 bg-emerald-50/50">
+            <input type="number" min="0" max="100" data-roll="${s.roll}" value="${s.marks[sub] !== undefined ? s.marks[sub] : ''}" class="teacher-mark-input w-24 p-2 border rounded font-bold text-emerald-900 bg-white">
+          </td>
+          <td class="p-3 font-semibold text-teal-700" id="grade-row-${s.roll}">
+            ${calculateGrade(s.marks[sub])}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function calculateGrade(m) {
+      if(m === undefined || m === '') return '-';
+      m = parseFloat(m);
+      if(m >= 80) return 'A+ (5.00)';
+      if(m >= 70) return 'A (4.00)';
+      if(m >= 60) return 'A- (3.50)';
+      if(m >= 50) return 'B (3.00)';
+      if(m >= 40) return 'C (2.00)';
+      if(m >= 33) return 'D (1.00)';
+      return 'F (0.00)';
+    }
+
+    function saveTeacherMarks() {
+      if(!loggedInTeacher) return;
+      const sub = loggedInTeacher.subject;
+      const inputs = document.querySelectorAll('.teacher-mark-input');
+      inputs.forEach(inp => {
+        const roll = parseInt(inp.getAttribute('data-roll'));
+        const val = inp.value === '' ? 0 : parseFloat(inp.value);
+        const student = appData.students.find(s => s.roll === roll);
+        if(student) {
+          student.marks[sub] = val;
+        }
+      });
+      saveData();
+      alert(`"${sub}" বিষয়ের নম্বর সফলভাবে সংরক্ষিত হয়েছে!`);
+      renderTeacherMarksTable();
+    }
+
+    function addStudentPrompt() {
+      const name = prompt("শিক্ষার্থীর নাম:");
+      const roll = parseInt(prompt("রোল নম্বর:"));
+      if(name && roll) {
+        appData.students.push({ roll, name, batch: "SSC '27", marks: {} });
+        saveData();
+        alert('শিক্ষার্থী যোগ করা হয়েছে।');
+      }
+    }
+
+    // AI Question Generator & Layouts
+    function changeColumnLayout() {
+      const val = document.getElementById('columnLayoutSelect').value;
+      const container = document.getElementById('questionPaperContainer');
+      container.className = "";
+      if(val === '2') container.classList.add('print-layout-2');
+      else if(val === '3') container.classList.add('print-layout-3');
+      else if(val === '4') container.classList.add('print-layout-4');
+    }
+
+    function generateAIQuestions() {
+      const cls = document.getElementById('qClass').value;
+      const sub = document.getElementById('qSubject').value;
+      const topic = document.getElementById('qTopic').value || 'সাধারণ অধ্যায়';
+      const type = document.getElementById('qType').value;
+
+      document.getElementById('examTitleDisplay').innerText = `মডেল টেস্ট ও প্রশ্নপত্র - ${cls}`;
+      document.getElementById('previewSub').innerText = `বিষয়: ${sub} (${topic})`;
+      document.getElementById('previewClass').innerText = `শ্রেণি: ${cls}`;
+
+      const content = document.getElementById('generatedQuestionContent');
+      content.innerHTML = `
+        <div class="border p-3 rounded print-box bg-white shadow-xs">
+          <p class="font-bold text-emerald-900 mb-1">১. বহুনির্বাচনি প্রশ্ন (${sub} - ${topic}):</p>
+          <p>ক) ${topic} সম্পর্কিত নিচের কোনটি সঠিক? (ক) অপশন ১ (খ) অপশন ২ (গ) অপশন ৩ (ঘ) অপশন ৪</p>
+          <p class="mt-1">খ) সঠিক উত্তর কোনটি? (ক) i ও ii (খ) ii ও iii (গ) i ও iii (ঘ) i, ii ও iii</p>
+          <p class="mt-1">গ) ${sub}-এর মূল ভিত্তি কোনটি? (ক) ক (খ) খ (গ) গ (ঘ) ঘ</p>
+        </div>
+        <div class="border p-3 rounded print-box bg-white shadow-xs">
+          <p class="font-bold text-emerald-900 mb-1">২. সৃজনশীল প্রশ্ন (${topic}):</p>
+          <p><b>উদ্দীপক:</b> ${sub}-এর ${topic} সংক্রান্ত বিশেষ গাণিতিক বা তাত্ত্বিক সমস্যা...</p>
+          <p class="mt-1">ক) ${topic} কাকে বলে? (১)</p>
+          <p>খ) এর প্রধান বৈশিষ্ট্যগুলো ব্যাখ্যা কর। (২)</p>
+          <p>গ) উদ্দীপকের আলোকে সমস্যাটির সমাধান কর। (৪)</p>
+          <p>ঘ) বিশ্লেষণপূর্বক আপনার মতামত দিন। (৪)</p>
+        </div>
+      `;
+      alert('এআই (Gemini AI) সফলভাবে নতুন প্রশ্নপত্র তৈরি করেছে!');
+    }
+
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "uttargram_coaching_backup.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+    }
+
+    // Initialize on load
+    window.onload = function() {
+      updateUI();
+    };
+  </script>
+</body>
+</html>

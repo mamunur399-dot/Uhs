@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Uttargram School</string>
+    <string name="school_title_bn">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়</string>
+    <string name="school_full_title">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়</string>
+    <string name="school_location_bn">মহাদেবপুর, নওগাঁ • EIIN ১২৩৩৫১</string>
+    <string name="appbar_subtitle">অফিশিয়াল প্যাড নির্মাতা (PDF ও DOCX)</string>
+
+    <!-- Navigation & Auth -->
+    <string name="nav_dashboard">হোম</string>
+    <string name="nav_attendance">হাজিরা</string>
+    <string name="nav_students">শিক্ষার্থী</string>
+    <string name="nav_admission">ভর্তি</string>
+    <string name="nav_results">ফলাফল</string>
+    <string name="nav_guardian">অভিভাবক</string>
+    <string name="nav_notices">নোটিশ</string>
+    <string name="nav_academics">রুটিন ও সিলেবাস</string>
+    <string name="nav_reports">রিপোর্ট</string>
+    <string name="nav_website">ওয়েবসাইট</string>
+    <string name="nav_staff">শিক্ষক ও স্টাফ</string>
+    <string name="nav_gallery">গ্যালারি</string>
+    <string name="nav_fees">ফি ও রশিদ</string>
+    <string name="nav_age_calc">বয়স হিসাব</string>
+    <string name="nav_online_classes">অনলাইন ক্লাস</string>
+    <string name="nav_letterhead_pad">স্কুল প্যাড</string>
+    <string name="nav_question_builder">প্রশ্ন ও লাইভ কুইজ</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="app_creator_credit_line">অ্যাপ প্রস্তুতকারক: মো: মামুনুর রশিদ (সহকারী শিক্ষক - ভৌত বিজ্ঞান)</string>
+    <string name="action_sign_in_google">Google দিয়ে সাইন-ইন করুন</string>
+    <string name="action_sign_out">সাইন-আউট</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_back">ফিরে যান</string>
+    <string name="cd_notices">নোটিশ বোর্ড</string>
+    <string name="cd_academics">রুটিন ও সিলেবাস</string>
+    <string name="cd_reports">উপস্থিতি রিপোর্ট</string>
+    <string name="cd_admission">অনলাইন ভর্তি</string>
+    <string name="cd_gallery">ফটো গ্যালারি</string>
+    <string name="cd_staff">শিক্ষক ও কর্মচারী তালিকা</string>
+    <string name="cd_settings">সেটিংস</string>
+    <string name="cd_notifications">বিজ্ঞপ্তি ও রিমাইন্ডার</string>
+    <string name="cd_add_notice">নতুন নোটিশ যুক্ত করুন</string>
+    <string name="cd_add_student">নতুন শিক্ষার্থী যুক্ত করুন</string>
+    <string name="cd_add_academic">রুটিন বা সিলেবাস যুক্ত করুন</string>
+    <string name="cd_edit_item">সম্পাদনা করুন</string>
+    <string name="cd_delete_item">মুছে ফেলুন</string>
+    <string name="cd_edit_student">শিক্ষার্থীর তথ্য সম্পাদনা করুন</string>
+    <string name="cd_delete_student">শিক্ষার্থী মুছে ফেলুন</string>
+    <string name="cd_call_guardian">অভিভাবককে কল করুন</string>
+    <string name="cd_download_pdf">PDF ডাউনলোড করুন</string>
+    <string name="cd_pick_date">তারিখ নির্বাচন করুন</string>
+    <string name="cd_remove_staff">শিক্ষক/স্টাফ সরিয়ে দিন</string>
+    <string name="cd_sync_roster">শিক্ষার্থী তালিকা সিঙ্ক করুন</string>
+    <string name="cd_school_crest">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়ের লোগো</string>
+    <string name="cd_school_campus">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয় প্রাঙ্গণ</string>
+    <string name="cd_website">বিদ্যালয়ের ওয়েবসাইট খুলুন</string>
+    <string name="cd_facebook">ফেসবুক পেজ খুলুন</string>
+    <string name="cd_gmail">ইমেইল পাঠান</string>
+    <string name="cd_question_builder">প্রশ্নপত্র নির্মাতা ও লাইভ কুইজ</string>
+
+    <!-- Pad Tabs & Actions -->
+    <string name="tab_editor">সম্পাদনা</string>
+    <string name="tab_preview">প্যাড প্রিভিউ</string>
+    <string name="tab_saved">সংরক্ষিত (%1$s)</string>
+    <string name="action_save">সংরক্ষণ</string>
+    <string name="action_save_current">বর্তমানটি সংরক্ষণ</string>
+    <string name="action_pdf">PDF</string>
+    <string name="action_pdf_download">PDF ডাউনলোড</string>
+    <string name="action_docx">DOCX</string>
+    <string name="action_docx_download">DOCX ডাউনলোড</string>
+    <string name="action_txt">TXT</string>
+    <string name="action_txt_download">TXT ডাউনলোড</string>
+    <string name="action_print">প্রিন্ট</string>
+    <string name="action_new_blank">নতুন খালি প্যাড</string>
+    <string name="action_open_file">ফাইল খুলুন</string>
+    <string name="action_share_file">শেয়ার করুন</string>
+    <string name="action_save_as">অন্যত্র সেভ</string>
+
+    <!-- Quick Services -->
+    <string name="quick_services_title">এক ক্লিকে দ্রুত সেবা (রেজিস্ট্রেশন, ফরম ফিলাপ ও উপবৃত্তি)</string>
+    <string name="quick_services_subtitle">এক ক্লিকে অফিসিয়াল প্যাড তৈরি করুন অথবা সরাসরি বোর্ড/উপবৃত্তি পোর্টালে যান</string>
+    <string name="quick_btn_registration">রেজিস্ট্রেশন</string>
+    <string name="quick_btn_form_fillup">ফরম ফিলাপ</string>
+    <string name="quick_btn_upobritti">উপবৃত্তির আবেদন</string>
+    <string name="portal_rajshahi_board">রাজশাহী বোর্ড পোর্টাল ↗</string>
+    <string name="portal_hsp_mis">HSP-MIS উপবৃত্তি পোর্টাল ↗</string>
+    <string name="portal_pmeat">PMEAT নোটিশ ↗</string>
+
+    <!-- Template Picker -->
+    <string name="template_section_title">প্যাডের ধরন / টেমপ্লেট (ঐচ্ছিক)</string>
+    <string name="template_section_subtitle">না দিলেও বা পরিবর্তন করলেও কোনো সমস্যা নেই</string>
+    <string name="label_pad_type_input">প্যাডের ধরন লেখা (ঐচ্ছিক)</string>
+    <string name="hint_pad_type_input">যেমন: প্রত্যয়নপত্র (খালি রাখতে পারেন)</string>
+    <string name="label_show_pad_type">প্যাডে ধরন ব্যাজ দেখান</string>
+
+    <!-- Header Section -->
+    <string name="header_section_title">হেডার ও কার্যালয়ের তথ্য (সমানভাবে সাজানো)</string>
+    <string name="label_edit">সম্পাদনা</string>
+    <string name="label_bismillah">উপরের লাইন</string>
+    <string name="label_office_title">কার্যালয়ের নাম</string>
+    <string name="label_school_name">বিদ্যালয়ের নাম</string>
+    <string name="label_school_addr">ঠিকানা</string>
+    <string name="label_school_meta">EIIN / MPO / মোবাইল</string>
+
+    <!-- Document Details -->
+    <string name="doc_details_title">নথির বিবরণ</string>
+    <string name="label_ref_no">স্মারক নং (ঐচ্ছিক)</string>
+    <string name="hint_ref_no">খালি রাখা যাবে</string>
+    <string name="label_doc_date">তারিখ (ঐচ্ছিক)</string>
+    <string name="label_select_date">তারিখ নির্বাচন</string>
+    <string name="label_clear_date">তারিখ মুছুন</string>
+    <string name="label_doc_title">শিরোনাম (ঐচ্ছিক)</string>
+    <string name="hint_doc_title">যেমন: ছাত্র/ছাত্রী প্রত্যয়নপত্র (না দিলেও চলবে)</string>
+    <string name="label_doc_subject">বিষয় (ঐচ্ছিক)</string>
+    <string name="hint_doc_subject">যেমন: প্রত্যয়নপত্র প্রদান প্রসঙ্গে (না দিলেও চলবে)</string>
+    <string name="label_recipient">প্রাপক / সম্বোধন (ঐচ্ছিক)</string>
+    <string name="hint_recipient">যেমন: সংশ্লিষ্ট সকলের অবগতির জন্য:</string>
+    <string name="label_body">মূল বক্তব্য / বিস্তারিত লেখা</string>
+    <string name="hint_body">এখানে নথির মূল বক্তব্য লিখুন...</string>
+
+    <!-- Table Builder -->
+    <string name="table_section_title">ছক / টেবিল যুক্ত করুন (ঐচ্ছিক)</string>
+    <string name="table_off">বন্ধ আছে</string>
+    <string name="table_preset_3">৩ কলাম</string>
+    <string name="table_preset_4">৪ কলাম</string>
+    <string name="table_preset_5">৫ কলাম</string>
+    <string name="table_add_col">+ কলাম</string>
+    <string name="table_rem_col">- কলাম</string>
+    <string name="table_add_row">+ রো</string>
+    <string name="table_rem_row">- রো</string>
+
+    <!-- Signature & Seal -->
+    <string name="sig_seal_section_title">প্রধান শিক্ষকের স্বাক্ষর ও সিল সম্পাদনা</string>
+    <string name="sig_part_title">স্বাক্ষর অংশ</string>
+    <string name="label_show">দেখান</string>
+    <string name="label_sig_name">স্বাক্ষরকারীর নাম</string>
+    <string name="label_sig_role">পদবি</string>
+    <string name="label_sig_org">প্রতিষ্ঠানের নাম (স্বাক্ষরের নিচে)</string>
+    <string name="sig_mode_line">খালি স্বাক্ষর রেখা</string>
+    <string name="sig_mode_draw">স্বাক্ষর আঁকুন</string>
+    <string name="sig_mode_upload">স্বাক্ষর ছবি আপলোড</string>
+    <string name="sig_draw_hint">আঙুল দিয়ে নিচে স্বাক্ষর আঁকুন:</string>
+    <string name="action_clear">মুছে ফেলুন</string>
+    <string name="action_choose_image">ছবি নির্বাচন করুন</string>
+    <string name="seal_part_title">সিল / অফিশিয়াল স্ট্যাম্প (ঐচ্ছিক)</string>
+    <string name="label_show_seal">প্যাডে সিল দেখান</string>
+    <string name="seal_mode_round">বৃত্তাকার সিল</string>
+    <string name="seal_mode_rect">আয়তাকার সিল</string>
+    <string name="seal_mode_upload">সিল ছবি আপলোড</string>
+    <string name="label_seal_top">সিলের উপরের লেখা</string>
+    <string name="label_seal_mid">বিদ্যালয়ের নাম (সিল)</string>
+    <string name="label_seal_bot">নিচের লেখা (উপজেলা/জেলা)</string>
+    <string name="label_seal_color">সিলের কালির রঙ</string>
+
+    <!-- Saved Docs -->
+    <string name="saved_list_title">সংরক্ষিত প্যাড তালিকা (%1$s)</string>
+    <string name="saved_empty">এখনো কোনো প্যাড সংরক্ষণ করা হয়নি</string>
+    <string name="saved_empty_hint">সম্পাদনা ট্যাব থেকে “সংরক্ষণ” বোতামে ট্যাপ করে প্যাড সংরক্ষণ করুন।</string>
+    <string name="action_open_doc">খুলুন</string>
+    <string name="action_delete_doc">মুছুন</string>
+    <string name="untitled_pad">শিরোনামহীন প্যাড</string>
+    <string name="no_ref">স্মারক নেই</string>
+
+    <!-- Preview & Accessibility -->
+    <string name="preview_header_title">লাইভ A4 অফিশিয়াল প্যাড প্রিভিউ</string>
+    <string name="preview_ref_prefix">স্মারক নং: %1$s</string>
+    <string name="preview_date_prefix">তারিখ: %1$s</string>
+    <string name="preview_subject_prefix">বিষয়: %1$s</string>
+    <string name="cd_school_logo">উত্তরগ্রাম দ্বিমুখী উচ্চ বিদ্যালয়ের লোগো</string>
+    <string name="cd_signature_image">প্রধান শিক্ষকের স্বাক্ষর</string>
+    <string name="cd_seal_image">অফিশিয়াল সিল</string>
+    <string name="cd_calendar_picker">তারিখ বাছাই করুন</string>
+    <string name="cd_external_link">ব্রাউজারে পোর্টাল খুলুন</string>
+    <string name="cd_expand_collapse">বিস্তারিত দেখুন বা লুকান</string>
+
+    <!-- Security & Privacy -->
+    <string name="cd_security_shield">নিরাপত্তা কেন্দ্র</string>
+    <string name="security_center_title">অ্যাপ নিরাপত্তা কেন্দ্র</string>
+    <string name="security_status_protected">এনক্রিপ্টেড ভল্ট সক্রিয় (AES-256)</string>
+    <string name="security_pin_title">অ্যাপ লক পিন (PIN)</string>
+    <string name="security_pin_active">পিন লক চালু আছে</string>
+    <string name="security_pin_inactive">পিন লক বন্ধ আছে</string>
+    <string name="security_set_pin">পিন সেট / পরিবর্তন</string>
+    <string name="security_remove_pin">পিন বন্ধ করুন</string>
+    <string name="security_lock_now">এখনই লক করুন</string>
+    <string name="security_screen_block_title">স্ক্রিনশট ও রেকর্ডিং ব্লক</string>
+    <string name="security_screen_block_desc">স্ক্রিনশট এবং রিসেন্ট অ্যাপ প্রিভিউ থেকে নথি আড়াল রাখে</string>
+    <string name="security_autolock_title">ব্যাকগ্রাউন্ড অটো-লক</string>
+    <string name="security_autolock_desc">অ্যাপ মিনিমাইজ করলে স্বয়ংক্রিয়ভাবে লক হয়ে যাবে</string>
+    <string name="security_clear_cache">অস্থায়ী এক্সপোর্ট ক্যাশ মুছুন</string>
+    <string name="lock_screen_title">সুরক্ষিত প্রবেশাধিকার</string>
+    <string name="lock_screen_subtitle">অফিশিয়াল প্যাড ও সংরক্ষিত নথি দেখতে আপনার গোপন পিন দিন</string>
+    <string name="lock_screen_unlock">আনলক করুন</string>
+</resources>
